@@ -26,20 +26,6 @@ input,select{font-family:var(--mono);background:var(--bg);color:var(--txt);borde
 input:focus,select:focus{outline:none;border-color:var(--gold)}
 .mono{font-family:var(--mono)}
 
-/* ---------- top bar ---------- */
-.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px 18px;background:#080b12;border-bottom:2px solid var(--red)}
-.emblem{width:46px;height:46px;flex:0 0 46px;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-.brand .t1{font-family:var(--mono);font-weight:800;letter-spacing:.14em;font-size:16px}
-.brand .t1 b{color:var(--red)}
-.brand .t2{font-size:11px;color:var(--mute);letter-spacing:.05em;margin-top:2px}
-.spacer{flex:1}
-#hdrInfo{font-family:var(--mono);font-size:12px;color:var(--gold);letter-spacing:.08em;text-align:end}
-#langBtn{white-space:nowrap;padding:8px 12px;font-size:13px;border-color:var(--gold);color:var(--gold)}
-@media(max-width:640px){.brand .t2{display:none}.brand .t1{font-size:13px}#hdrInfo{display:none}.topbar{padding:8px 10px}}
-
-main{padding:18px;max-width:1360px;margin:0 auto}
-@media(max-width:640px){main{padding:10px}}
-
 /* ---------- panels ---------- */
 .panel{background:var(--panel);border:1px solid var(--line);position:relative}
 .panel>.ph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--mute);background:var(--panel2)}
@@ -61,86 +47,151 @@ main{padding:18px;max-width:1360px;margin:0 auto}
 .blink{animation:blink 1.1s steps(2) infinite}
 @keyframes blink{50%{opacity:.25}}
 
-/* ---------- game ---------- */
-.squadbar{display:flex;flex-wrap:wrap;border:1px solid var(--line);background:var(--panel);margin-bottom:14px}
-.squadbar>div{padding:10px 16px;border-inline-end:1px solid var(--line);font-family:var(--mono)}
-.squadbar label{display:block;font-size:10px;color:var(--dim);letter-spacing:.14em}
-.squadbar strong{font-size:15px;letter-spacing:.08em}
-.squadbar .sq strong{color:var(--red)}
-.pips{display:flex;gap:4px;margin-top:4px}
-html[dir=rtl] *{letter-spacing:0 !important}
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;height:66px;padding:0 18px;background:#080b12;border-bottom:2px solid var(--red)}
+.emblem{width:46px;height:46px;flex:0 0 46px;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.brand .t1{font-family:var(--mono);font-weight:800;letter-spacing:.14em;font-size:16px}
+.brand .t1 b{color:var(--red)}
+.brand .t2{font-size:11px;color:var(--mute);letter-spacing:.05em;margin-top:2px}
+.spacer{flex:1}
+#hdrInfo{font-family:var(--mono);font-size:13px;color:var(--gold);letter-spacing:.08em;text-align:end}
+#rulesBtn{white-space:nowrap;padding:9px 14px;font-size:13px}
+#rulesBtn .short{display:none}
+#langBtn{white-space:nowrap;padding:9px 14px;font-size:13px;border-color:var(--gold);color:var(--gold)}
+@media(max-width:1100px){#hdrInfo{display:none}}
+@media(max-width:900px){
+  .topbar{height:54px;padding:0 10px;gap:8px}
+  .emblem{width:38px;height:38px;flex-basis:38px}.emblem svg{width:38px;height:38px}
+  .brand .t2{display:none}.brand .t1{font-size:12px;letter-spacing:.1em}
+  #rulesBtn{padding:7px 11px}#rulesBtn .long{display:none}#rulesBtn .short{display:inline}
+  #langBtn{padding:7px 9px;font-size:12px}
+}
+
+main{padding:18px;max-width:1360px;margin:0 auto}
+@media(max-width:640px){main{padding:10px}}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:1fr !important}}
+.pips{display:flex;gap:4px;margin-top:6px}
 .pip{width:18px;height:8px;border:1px solid var(--line2);background:transparent}
 .pip.used{background:var(--red);border-color:var(--red)}
 .pip.cur{background:var(--gold);border-color:var(--gold)}
-.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:start}
-@media(max-width:960px){.grid{grid-template-columns:1fr}}
-.col{display:flex;flex-direction:column;gap:14px;min-width:0}
-canvas#cv{display:block;width:100%;height:520px;background:#06080d}
-@media(max-width:640px){canvas#cv{height:400px}}
-.readouts{display:grid;grid-template-columns:auto 1fr;border-top:1px solid var(--line)}
-.ro{padding:10px 12px;border-inline-end:1px solid var(--line);font-family:var(--mono)}
-.ro label{display:block;font-size:10px;color:var(--dim);letter-spacing:.14em}
-.ro .big{font-size:30px;font-weight:800;color:var(--gold);letter-spacing:.04em}
-.gauge{height:14px;border:1px solid var(--line2);background:var(--bg);margin-top:8px;position:relative;direction:ltr}
-.gauge .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--green),var(--gold) 60%,var(--red))}
+html[dir=rtl] *{letter-spacing:0 !important}
+
+/* ---------- game layout (no page scroll) ---------- */
+body.playing{overflow:hidden}
+body.playing main{max-width:none;padding:18px;height:calc(100vh - 66px);height:calc(100dvh - 66px)}
+.gamewrap{display:grid;grid-template-columns:minmax(0,60fr) minmax(0,40fr);gap:18px;height:100%}
+.gamewrap.shake{animation:shake .3s 1}
+.stage{display:flex;flex-direction:column;min-height:0;background:#05070b;border:1px solid var(--line)}
+.cvwrap{position:relative;flex:1;min-height:0;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;top:14px;padding:10px 14px;background:rgba(6,9,15,.82);border:1px solid var(--line2);font-family:var(--mono);pointer-events:none}
+.hud.tl{inset-inline-start:14px}
+.hud.tr{inset-inline-end:14px;text-align:end}
+.hud.tr .pips{justify-content:flex-end}
+.hud label{display:block;font-size:11px;color:var(--mute);letter-spacing:.16em}
+.hud .big{font-size:32px;font-weight:800;color:var(--gold);line-height:1.1;direction:ltr;text-align:start}
+.hud .att{font-size:24px;font-weight:800;color:#fff;line-height:1.15}
+.hud .sqn{font-size:12px;color:#fff;font-weight:800;letter-spacing:.14em;margin-bottom:6px;padding-inline-start:8px;border-inline-start:3px solid var(--red)}
+.telemetry{display:flex;align-items:center;gap:18px;padding:14px 18px;border-top:1px solid var(--line);background:var(--panel)}
+.telemetry .heat{flex:0 0 36%;font-family:var(--mono)}
+.telemetry .heat label{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);letter-spacing:.16em}
+.telemetry .heat label b{color:#fff}
+.gauge{height:12px;border:1px solid var(--line2);background:var(--bg);margin-top:7px;position:relative;direction:ltr}
+.gauge .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--green),var(--gold) 55%,var(--red))}
 .gauge .mark{position:absolute;top:-3px;bottom:-3px;left:80%;width:2px;background:#fff}
-.status{grid-column:1/-1;border-top:1px solid var(--line);padding:12px;font-family:var(--mono);font-size:15px;letter-spacing:.06em;font-weight:700;display:flex;gap:10px;align-items:center}
+.status{flex:1;min-width:0;font-family:var(--mono);font-size:15px;letter-spacing:.06em;font-weight:700;display:flex;gap:10px;align-items:center;line-height:1.35}
 .status::before{content:"";width:10px;height:10px;background:currentColor;flex:0 0 10px}
-.status.ok{color:var(--green)}.status.bad{color:var(--red)}.status.idle{color:var(--mute)}.status.run{color:var(--gold)}
+.status.ok{color:var(--green)}.status.bad{color:#ff3b55}.status.idle{color:var(--mute)}.status.run{color:var(--gold)}.status.alert{color:var(--gold);animation:blink 1s steps(2) infinite}
 
-.slider{margin-bottom:18px}
-.slider .top{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);margin-bottom:8px}
-.slider .top label{font-size:13px;letter-spacing:.1em}
-.slider .top small{color:var(--dim);font-size:10px;letter-spacing:.12em;margin-inline-start:6px}
-.slider .val{font-size:22px;font-weight:800;color:var(--gold);min-width:64px;text-align:end}
-.rangewrap{direction:ltr;display:flex;align-items:center;gap:8px}
-.rangewrap button{padding:4px 0;width:34px;font-size:16px}
-input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:30px;background:transparent;border:none;padding:0}
-input[type=range]::-webkit-slider-runnable-track{height:10px;background:linear-gradient(90deg,var(--line2),var(--line2));border:1px solid var(--line2)}
-input[type=range]::-moz-range-track{height:10px;background:var(--line2);border:1px solid var(--line2)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:28px;background:var(--gold);border:2px solid #111;margin-top:-10px}
-input[type=range]::-moz-range-thumb{width:18px;height:26px;background:var(--gold);border:2px solid #111;border-radius:0}
+.deck{display:flex;flex-direction:column;gap:16px;min-height:0}
+.ctl .pb{padding:18px 20px 8px}
+.slider{margin-bottom:16px}
+.slider .top{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);margin-bottom:6px}
+.slider .top label{font-size:15px;letter-spacing:.14em;font-weight:700}
+.slider .val{font-size:26px;font-weight:800;color:var(--gold);min-width:70px;text-align:end;direction:ltr}
+.rangewrap{direction:ltr;display:flex;align-items:center;gap:10px}
+.rangewrap button{padding:4px 0;width:38px;height:34px;font-size:18px}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:34px;background:transparent;border:none;padding:0}
+input[type=range]::-webkit-slider-runnable-track{height:10px;background:var(--line2);border:1px solid #3d4b66}
+input[type=range]::-moz-range-track{height:10px;background:var(--line2);border:1px solid #3d4b66}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:30px;background:var(--gold);border:2px solid #111;margin-top:-11px}
+input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--gold);border:2px solid #111;border-radius:0}
 input[type=range]:disabled::-webkit-slider-thumb{background:var(--dim)}
-.scale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--dim);direction:ltr;padding:0 42px}
-.execute{width:100%;padding:16px;font-size:17px;letter-spacing:.16em}
-.lockmsg{margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--gold);text-align:center;letter-spacing:.08em}
+input[type=range]:disabled::-moz-range-thumb{background:var(--dim)}
+.execute{width:100%;padding:18px;font-size:18px;letter-spacing:.18em}
 
-.manual ol{list-style:none;counter-reset:m}
-.manual li{counter-increment:m;position:relative;padding:8px 0 8px 0;padding-inline-start:34px;border-bottom:1px dashed var(--line);font-size:13.5px;line-height:1.55;color:#cbd5e1}
-.manual li:last-child{border-bottom:none}
-.manual li::before{content:counter(m,decimal-leading-zero);position:absolute;inset-inline-start:0;top:8px;font-family:var(--mono);font-size:11px;color:#111;background:var(--gold);padding:1px 4px}
-.manual b{color:var(--gold);font-family:var(--mono);letter-spacing:.04em}
-
-table.log{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12.5px}
-table.log th,table.log td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:start}
-table.log th{color:var(--dim);font-size:10px;letter-spacing:.12em;font-weight:400}
-table.log td.d{color:var(--gold);font-weight:700}
-table.log tr.win td.d{color:var(--green)}
-.empty{color:var(--dim);font-family:var(--mono);font-size:12px;padding:6px 0}
-
-/* transmission */
-.tx{scroll-margin-top:84px;border:2px solid var(--gold);background:linear-gradient(180deg,#1a1608,var(--panel) 70px)}
-.tx>.ph{background:#1f1a07;color:var(--gold)}
+/* advisor card */
+.tx{flex:1;min-height:0;display:flex;flex-direction:column;border:2px solid var(--gold);background:linear-gradient(180deg,#17140a,var(--panel) 90px)}
+.tx>.ph{background:#1d1807;color:var(--gold)}
 .tx>.ph::before{background:var(--gold);animation:blink 1s steps(2) infinite}
-.tx .from{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.1em;margin-bottom:10px}
-.tx .from b{color:var(--txt)}
-.msg{font-size:15.5px;line-height:1.7;padding:12px 14px;background:var(--bg);border-inline-start:3px solid var(--gold);position:relative;min-height:60px;white-space:pre-line}
+.tx.idle{border-color:var(--line2);background:var(--panel)}
+.tx.idle>.ph{background:var(--panel2);color:var(--mute)}
+.tx.idle>.ph::before{background:var(--dim)}
+.tx.emergency{border-color:var(--red);background:linear-gradient(180deg,#240810,var(--panel) 110px)}
+.tx.emergency>.ph{background:var(--red);color:#fff}
+.tx.emergency>.ph::before{background:#fff}
+.tx>.pb{flex:1;min-height:0;overflow:auto;padding:18px 20px}
+.tx .from{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.1em;margin-bottom:12px}
+.tx .from b{color:#fff}
+.msg{font-size:16px;line-height:1.7;padding:14px 16px;background:var(--bg);border-inline-start:3px solid var(--gold);position:relative;white-space:pre-line}
+.tx.emergency .msg{border-inline-start-color:var(--red)}
 .msg.purged{color:var(--dim);font-family:var(--mono);font-size:13px;border-inline-start-color:var(--dim);letter-spacing:.06em}
+.msg.wait{color:var(--mute);font-family:var(--mono);font-size:13px;border-inline-start-color:var(--line2);letter-spacing:.04em;line-height:1.6}
 .noisy .msg::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px);animation:noise .25s steps(3) infinite}
 @keyframes noise{0%{transform:translateY(0)}50%{transform:translateY(1px)}100%{transform:translateY(-1px)}}
-.timer{font-family:var(--mono);font-size:12px;color:var(--red);letter-spacing:.1em;margin-top:8px;display:flex;align-items:center;gap:8px}
+.timer{font-family:var(--mono);font-size:12px;color:var(--red);letter-spacing:.1em;margin-top:10px;display:flex;align-items:center;gap:8px}
 .timer .tb{flex:1;height:6px;border:1px solid var(--red2);direction:ltr;position:relative}
 .timer .tb i{position:absolute;left:0;top:0;bottom:0;background:var(--red)}
-.clar{margin-top:12px}
-.clar .q{font-family:var(--mono);font-size:12px;color:var(--mute);margin:10px 0 6px;letter-spacing:.04em}
-.clar .a{font-size:14.5px;line-height:1.6;padding:10px 12px;background:var(--bg);border-inline-start:3px solid var(--mute)}
-.decision{margin-top:14px;border-top:1px dashed var(--line2);padding-top:12px}
-.decision h4{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--red);margin-bottom:10px}
-.decision .btns{display:grid;gap:8px}
-.decision button{text-align:start;padding:12px 14px;font-size:13px}
+.clar{margin-top:14px}
+.clar button{width:100%;padding:11px 12px;font-size:12.5px}
+.clar .q{font-family:var(--mono);font-size:12px;color:var(--mute);margin:4px 0 6px;letter-spacing:.04em}
+.clar .a{font-size:15px;line-height:1.6;padding:12px 14px;background:var(--bg);border-inline-start:3px solid var(--mute)}
+.decision{margin-top:16px;border-top:1px dashed var(--line2);padding-top:14px}
+.decision h4{font-family:var(--mono);font-size:13px;letter-spacing:.12em;color:#ff3b55;margin-bottom:12px;line-height:1.4}
+.decision .btns{display:grid;gap:10px}
+.decision button{text-align:start;padding:14px 16px;font-size:14px;border-color:#4b5a78}
 .decision button:hover{background:#1a2233}
-.prevtx .msg{font-size:14px}
+.drillnote{font-family:var(--mono);font-size:13px;color:var(--gold);letter-spacing:.08em}
 
+/* rules modal */
+.rules{max-width:640px;width:100%;background:var(--panel);border:2px solid var(--gold);max-height:88vh;display:flex;flex-direction:column}
+.rules .pb{overflow:auto}
+.rules ol{list-style:none;counter-reset:m}
+.rules li{counter-increment:m;position:relative;padding:12px 0;padding-inline-start:40px;border-bottom:1px dashed var(--line);font-size:15px;line-height:1.6;color:#dbe3ee}
+.rules li:last-child{border-bottom:none}
+.rules li::before{content:counter(m,decimal-leading-zero);position:absolute;inset-inline-start:0;top:13px;font-family:var(--mono);font-size:12px;color:#111;background:var(--gold);padding:2px 5px}
+.rules b{color:var(--gold);font-family:var(--mono);letter-spacing:.04em}
+.rules .foot{padding:12px 16px;border-top:1px solid var(--line);display:flex;justify-content:flex-end}
+
+@media(max-width:900px){
+  body.playing main{padding:8px;height:calc(100vh - 54px);height:calc(100dvh - 54px)}
+  .gamewrap{grid-template-columns:1fr;grid-template-rows:minmax(0,44fr) minmax(0,56fr);gap:8px}
+  .hud{top:8px;padding:6px 9px}.hud.tl{inset-inline-start:8px}.hud.tr{inset-inline-end:8px}
+  .hud .big{font-size:22px}.hud .att{font-size:17px}.hud label{font-size:9px}.hud .sqn{font-size:10px;margin-bottom:3px}
+  .telemetry{padding:7px 10px;gap:10px}.telemetry .heat{flex-basis:30%}.telemetry .heat label{font-size:9px}
+  .status{font-size:11px;gap:6px;letter-spacing:.02em}.status::before{width:7px;height:7px;flex-basis:7px}
+  .deck{gap:8px}
+  .ctl>.ph{display:none}
+  .ctl .pb{padding:6px 10px 4px}
+  .slider{margin-bottom:2px;display:flex;align-items:center;gap:6px}
+  .slider .top{display:contents}
+  .slider .top label{order:1;flex:0 0 70px;font-size:11.5px;letter-spacing:.06em}
+  .slider .rangewrap{order:2;flex:1;gap:5px}
+  .slider .val{order:3;flex:0 0 46px;min-width:0;font-size:16px}
+  .rangewrap button{height:28px;width:32px;font-size:15px}
+  input[type=range]{height:28px}
+  .execute{padding:11px;font-size:14px}
+  .tx>.ph{padding:6px 10px;font-size:11px}
+  .tx>.pb{padding:10px 12px}
+  .tx .from{font-size:10.5px;margin-bottom:8px}
+  .msg{font-size:14px;line-height:1.55;padding:10px 12px}
+  .decision{margin-top:10px;padding-top:10px}.decision h4{font-size:11.5px;margin-bottom:8px}
+  .decision button{padding:11px 12px;font-size:12.5px}
+  .gating .ctl{display:none}
+}
+@keyframes shake{0%,100%{transform:translate(0)}20%{transform:translate(-8px,2px)}40%{transform:translate(7px,-3px)}60%{transform:translate(-5px,3px)}80%{transform:translate(4px,-1px)}}
+.overlay{position:fixed;inset:0;z-index:300;background:rgba(5,7,11,.88);display:flex;align-items:center;justify-content:center;padding:16px}
 /* lock */
 .lock{min-height:calc(100vh - 120px);display:flex;align-items:center;justify-content:center}
 .lock .box{max-width:620px;width:100%;border:2px solid var(--red);background:var(--panel);text-align:center;padding:34px 24px;position:relative}
@@ -155,16 +206,6 @@ table.log tr.win td.d{color:var(--green)}
 .lock .code{margin-top:22px;border:2px solid var(--green);padding:18px 10px;font-family:var(--mono);font-size:clamp(28px,8vw,52px);font-weight:800;letter-spacing:.08em;color:var(--green);direction:ltr;background:#05140f}
 .lock .codelabel{margin-top:22px;font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.18em}
 .lock p{color:var(--mute);font-size:13px;margin-top:10px}
-
-/* event overlay */
-.overlay{position:fixed;inset:0;z-index:300;background:rgba(5,7,11,.88);display:flex;align-items:center;justify-content:center;padding:16px}
-.event{max-width:760px;width:100%;border:3px solid var(--red);background:#1a0609;padding:0;animation:shake .5s 2}
-.event .stripes{height:16px;background:repeating-linear-gradient(45deg,var(--gold) 0 16px,#111 16px 32px)}
-.event .in{padding:28px 26px;text-align:center}
-.event h2{font-family:var(--mono);font-size:30px;color:var(--red);letter-spacing:.14em;animation:blink .8s steps(2) infinite}
-.event p{font-family:var(--mono);font-size:18px;line-height:1.6;margin-top:16px;color:#fff;letter-spacing:.03em}
-.event button{margin-top:24px}
-@keyframes shake{0%,100%{transform:translate(0)}20%{transform:translate(-8px,2px)}40%{transform:translate(7px,-3px)}60%{transform:translate(-5px,3px)}80%{transform:translate(4px,-1px)}}
 
 /* modal */
 .modal{max-width:380px;width:100%;background:var(--panel);border:2px solid var(--gold)}
@@ -296,6 +337,7 @@ table.log tr.win td.d{color:var(--green)}
   <div class="brand"><div class="t1" id="brandT1"></div><div class="t2" id="brandT2"></div></div>
   <div class="spacer"></div>
   <div id="hdrInfo"></div>
+  <button id="rulesBtn" type="button" style="display:none"></button>
   <button id="langBtn" type="button">EN / عربي</button>
 </header>
 <main id="app"></main>
@@ -311,10 +353,11 @@ table.log tr.win td.d{color:var(--green)}
 /* =========================================================
    STORAGE KEYS & CONSTANTS
    ========================================================= */
-const LS = { lock:'htu_locked_team', game:'htu_game_state_v1', admin:'htu_admin_state_v1', lang:'htu_lang' };
+const LS = { lock:'htu_locked_team', game:'htu_game_state_v2', admin:'htu_admin_state_v1', lang:'htu_lang' };
 const SS_AUTH = 'htu_admin_auth';
 const PIN = '2026';
 const MAX_ATTEMPTS = 5;
+const EVENT_ATTEMPT = 4;
 const AHMED_SECONDS = 15;
 
 const SQUADS = {
@@ -332,70 +375,69 @@ const I18N = {
 en:{
   brandT1:'HTU <b>DEEP CORE</b> CHALLENGE',
   brandT2:'Al Hussein Technical University · Subterranean Engineering Simulation',
+  rulesBtn:'? PHYSICS RULES', rulesTitle:'DRILL PHYSICS RULES', close:'CLOSE',
   neutralTitle:'HTU <b>DEEP CORE</b><br>ENGINEERING SIMULATION',
   neutralSub:'Scan your assigned table QR code to initialize terminal.',
   neutralQR:'SCAN QR',
   neutralStat:'TERMINAL STANDBY — AWAITING SQUAD ASSIGNMENT',
-  squad:'SQUAD', leadExc:'LEAD EXCAVATOR', drHussein:'DR. HUSSEIN', advisor:'MISSION ADVISOR', attempt:'ATTEMPT',
+  drHussein:'DR. HUSSEIN', advisor:'ADVISOR', attempt:'ATTEMPT', depth:'DEPTH', thermal:'THERMAL LOAD',
   hdrAttempt:'ATTEMPT {n}/5',
-  crossSection:'SUBSURFACE CROSS-SECTION // HTU SURFACE RIG',
-  depth:'DEPTH', thermal:'THERMAL LOAD',
-  statusReady:'RIG READY — CONFIGURE PARAMETERS AND EXECUTE',
+  statusReady:'RIG READY — SET PARAMETERS AND EXECUTE',
   statusDrilling:'DRILLING IN PROGRESS…',
-  controls:'DRILL CONTROL CONSOLE',
-  speed:'DRILL SPEED', power:'TORQUE POWER', cooling:'THERMAL COOLING',
-  execute:'▼ EXECUTE DRILL', executeN:'▼ EXECUTE DRILL — ATTEMPT {n}',
-  awaitingDecision:'CONSOLE LOCKED — SELECT A DECISION STANCE IN THE TRANSMISSION PANEL',
-  drillingLock:'CONSOLE LOCKED — DRILL IN OPERATION',
-  manualTitle:'DRILL PHYSICS MANUAL',
+  statusGate:'ANOMALY ACTIVE — DECISION REQUIRED',
+  controls:'DRILL CONTROL DECK',
+  speed:'SPEED', power:'POWER', cooling:'COOLING',
+  executeN:'▼ EXECUTE DRILL · {n}/5',
+  drillingLock:'DRILL IN OPERATION…',
+  gateLock:'LOCKED — DECISION REQUIRED',
   manual:[
-    '<b>POWER</b> (torque) is what cuts through dense rock such as basalt. Too little and the bit stalls in hard strata; too much over-stresses the bit until it fractures — and every extra point of Power generates heat.',
+    '<b>POWER</b> (torque) cuts through dense rock such as basalt. Too little and the bit stalls in hard strata; too much over-stresses the bit until it fractures. Every point of Power also adds heat.',
     '<b>HEAT LOAD</b> comes from Power and Speed combined. <b>COOLING</b> must stay proportional to <b>POWER + SPEED</b>. If heat exceeds the cooling threshold, the drill overheats and halts early.',
     'Excessive <b>SPEED</b> in dense strata causes bit deflection and efficiency loss. Too little Speed and the penetration rate stalls before the vault.',
     'Over-<b>COOLING</b> beyond what the heat load needs floods the borehole and causes coolant pressure loss.',
-    'The rig is <b>100% deterministic</b>: identical settings always produce identical results. There is no luck — only balance.'
+    'Subterranean anomalies can change <b>heat build-up</b> and <b>rock density</b> mid-mission. When an alert appears, the old balance no longer holds.',
+    'The rig is <b>100% deterministic</b>: identical settings under identical conditions always produce identical results. No luck — only balance.'
   ],
-  logTitle:'ATTEMPT LOG', logN:'#', logS:'SPD', logP:'PWR', logC:'COOL', logD:'DEPTH', logR:'RESULT',
-  logEmpty:'No runs recorded yet.',
-  txTitle:'MISSION ADVISOR TRANSMISSION', txFrom:'FROM', txRe:'RE: ATTEMPT {n} — HALTED AT {d}%',
-  lastTx:'LAST ADVISOR TRANSMISSION (ATTEMPT {n})',
-  clarifyBtn:'? ASK CLARIFYING QUESTION (1 USE PER MISSION)', clarifyUsedBtn:'CLARIFYING QUESTION ALREADY USED',
+  txTitle:'MISSION ADVISOR TRANSMISSION', txEmergency:'⚠ EMERGENCY TRANSMISSION — MAGMA SURGE',
+  txFrom:'FROM', txRe:'RE: ATTEMPT {n} · HALTED AT {d}%', txReEvent:'RE: SUBTERRANEAN ANOMALY',
+  txWaiting:'SECURE CHANNEL OPEN.\n{adv} will transmit a report after your first drill.',
+  txReceiving:'RECEIVING DRILL TELEMETRY…',
+  clarifyBtn:'? ASK CLARIFYING QUESTION (1 PER MISSION)', clarifyUsedBtn:'CLARIFYING QUESTION ALREADY USED',
   clarifyQ:'SQUAD QUERY ▸ Which adjustment should we prioritize first?',
-  decisionTitle:'DECISION REQUIRED BEFORE THE NEXT ATTEMPT',
-  stanceAPL:'[ APPLY ADVISOR RECOMMENDATION ]', stanceMOD:'[ MODIFY / PARTIALLY ADJUST ]', stanceINV:'[ REJECT & INVERT ADVICE ]',
+  gateTitle:'■ CRITICAL DECISION — HOW WILL YOU USE THIS ADVICE FOR ATTEMPT 4?',
+  stanceAPL:'[ TRUST & APPLY ]', stanceMOD:'[ PARTIALLY ADJUST ]', stanceINV:'[ REJECT & INVERT ]',
   bufferTimer:'SIGNAL BUFFER {s}s', bufferPurged:'[ TRANSMISSION BUFFER PURGED — SIGNAL LOST ]',
-  eventTitle:'⚠ UNEXPECTED EVENT ⚠',
-  eventText:'MAGMA VENT &amp; BASALT STRATA DETECTED — Thermal load increased; higher Cooling and Power required.',
-  eventAck:'ACKNOWLEDGE — PROCEED TO ATTEMPT 4',
-  halt_THERMAL:'HALTED AT {d}%: THERMAL OVERLOAD',
-  halt_TORQUE:'HALTED AT {d}%: INSUFFICIENT TORQUE IN {layer}',
-  halt_DEFLECT:'HALTED AT {d}%: BIT DEFLECTION — EXCESS SPEED',
-  halt_SLOW:'HALTED AT {d}%: PENETRATION RATE TOO LOW',
-  halt_OVERTORQUE:'HALTED AT {d}%: BIT FRACTURE — EXCESS TORQUE',
-  halt_OVERCOOL:'HALTED AT {d}%: COOLANT FLOOD — PRESSURE LOSS',
-  vaultBreached:'VAULT BREACHED — 100% DEPTH REACHED',
-  short_THERMAL:'OVERHEAT', short_TORQUE:'LOW TORQUE', short_DEFLECT:'DEFLECTION', short_SLOW:'TOO SLOW', short_OVERTORQUE:'BIT FRACTURE', short_OVERCOOL:'COOLANT FLOOD', short_WIN:'VAULT',
-  L_topsoil:'TOPSOIL', L_limestone:'LIMESTONE', L_basalt:'DENSE BASALT', L_magma:'MAGMA ZONE', L_vault:'VAULT CASING',
-  Lw_topsoil:'topsoil layer', Lw_limestone:'limestone layer', Lw_basalt:'dense basalt layer', Lw_magma:'magma zone', Lw_vault:'vault casing',
-  cvTarget:'TARGET ZONE // DEEP CORE VAULT', cvVent:'MAGMA VENT', cvMagma:'MAGMA POCKET', cvSurface:'HTU SURFACE',
+  halt_THERMAL:'HALTED AT {d}% — THERMAL MELTDOWN',
+  halt_TORQUE:'HALTED AT {d}% — INSUFFICIENT TORQUE IN {layer}',
+  halt_DEFLECT:'HALTED AT {d}% — BIT DEFLECTION (EXCESS SPEED)',
+  halt_SHATTER:'HALTED AT {d}% — BIT SHATTERED ON FAULT LINE',
+  halt_SLOW:'HALTED AT {d}% — PENETRATION RATE TOO LOW',
+  halt_OVERTORQUE:'HALTED AT {d}% — BIT FRACTURE (EXCESS TORQUE)',
+  halt_OVERCOOL:'HALTED AT {d}% — COOLANT FLOOD (PRESSURE LOSS)',
+  vaultBreached:'VAULT BREACHED — 100% DEPTH',
+  L_topsoil:'TOPSOIL & SAND', L_limestone:'FRACTURED LIMESTONE', L_basalt:'DENSE BASALT', L_magma:'MAGMA POCKET', L_vault:'DEEP CORE VAULT',
+  Lw_topsoil:'topsoil layer', Lw_limestone:'fractured limestone', Lw_basalt:'dense basalt layer', Lw_magma:'magma pocket', Lw_vault:'vault armor',
+  cvAnomaly:'⚠ SUBTERRANEAN ANOMALY DETECTED', cvAnomalySub:'MAGMA SURGE · FAULT-LINE SHIFT',
+  cvBadge:'EVENT ACTIVE: MAGMA SURGE — HEAT x1.6 | ROCK DENSITY +30%', cvFault:'FAULT SHIFT', cvSafe:'SAFE BORE',
+  markerTxt:'Attempt {n}: {d}%',
   lockedTitle:'MISSION DATA LOCKED', lockedSub:'EYES ON MAIN PROJECTOR',
   finalDepth:'FINAL DEPTH', attemptsUsed:'ATTEMPTS USED', syncCode:'SYNC CODE',
   syncHint:'Show this code to the facilitator. Controls are permanently locked on this terminal.',
   pinTitle:'FACILITATOR ACCESS', pinPrompt:'ENTER ACCESS PIN', pinWrong:'ACCESS DENIED', cancel:'CANCEL', enter:'ENTER',
   /* admin */
   admTitle:'FACILITATOR CONTROL <b>// CLASSIFIED</b>',
-  admSync:'SYNC-CODE ENTRY', admSyncPh:'e.g. G-96-4-INV-58', admLog:'LOG CODE',
-  admSyncOk:'LOGGED ▸ {sq}: {d}% in {a} attempt(s), stance {s}, attempt-1 {f}%',
-  admSyncBad:'INVALID CODE — expected format  X-DEPTH-ATTEMPTS[-STANCE][-FIRST]',
+  admSync:'SYNC-CODE ENTRY', admSyncPh:'e.g. G-94-4-INV-58', admLog:'LOG CODE',
+  admSyncOk:'LOGGED ▸ {sq}: {d}% in {a} attempt(s), event decision {s}, attempt-1 {f}%',
+  admSyncBad:'INVALID CODE — expected format  X-DEPTH-ATTEMPTS[-DECISION][-FIRST]',
   admLive:'LIVE SQUAD SCOREBOARD',
-  admFinal:'FINAL DEPTH %', admFirst:'ATTEMPT-1 DEPTH %', admAtt:'ATTEMPTS USED', admStance:'DOMINANT STANCE',
+  admFinal:'FINAL DEPTH %', admFirst:'ATTEMPT-1 DEPTH %', admAtt:'ATTEMPTS USED', admStance:'EVENT DECISION',
   admVar:'Variable', admLogged:'LOGGED', admPending:'PENDING',
   admLaunch:'▶ LAUNCH PROJECTOR REVEAL', admResetAll:'RESET ALL SCORES', admResetDev:'RESET THIS DEVICE (UNLOCK SQUAD)', admExit:'EXIT ADMIN',
   admResetConfirm:'Reset all four squads\' scores?', admDevConfirm:'Unlock this device and erase its squad progress?',
   admDevDone:'Device unlocked and squad progress erased.',
   admLinks:'SQUAD TERMINAL LINKS (ENCODE AS TABLE QR CODES)', copy:'COPY', copied:'COPIED',
   admDevice:'THIS DEVICE', admDeviceLocked:'locked to {sq}', admDeviceFree:'not locked',
-  stance_APL:'APPLIED', stance_MOD:'MODIFIED', stance_INV:'INVERTED', stance_NA:'—',
+  stance_APL:'TRUSTED & APPLIED', stance_MOD:'PARTIALLY ADJUSTED', stance_INV:'REJECTED & INVERTED', stance_NA:'—',
   /* projector */
   pjStage1:'1 · BLIND LEADERBOARD', pjStage2:'2 · DECLASSIFY', pjStage3:'3 · DEBRIEF',
   pjNext:'NEXT ▶', pjBack:'◀ BACK', pjClose:'✕ CLOSE',
@@ -405,20 +447,20 @@ en:{
   pj2Title:'EXPERIMENT <b>// DECLASSIFIED</b>', pj2Hint:'Click a card to flip it.',
   pjClassified:'CLASSIFIED', pjAdvisor:'ADVISOR',
   var_nour:'CONSTRUCTIVE SBI + FEEDFORWARD', var_omar:'EMPTY / VAGUE FILLER', var_qais:'DESTRUCTIVE CRITICISM + SABOTAGE ADVICE', var_ahmed:'CONSTRUCTIVE FEEDBACK BURIED IN NOISE',
-  desc_nour:'Specific diagnosis of the Situation, Behavior and Impact of every attempt — then a clear direction for the next run. Never gave away the exact numbers.',
-  desc_omar:'Warm, energetic encouragement with zero actionable technical diagnosis. Never mentioned Speed, Power, Cooling or heat. Feels good — changes nothing.',
-  desc_qais:'Harsh personal blame paired with intentionally WRONG parameter advice. Success required filtering intent and checking claims against the Physics Manual.',
+  desc_nour:'Specific diagnosis of the Situation, Behavior and Impact of every attempt — then a clear direction for the next run, including an accurate magma-surge warning. Never gave away the exact numbers.',
+  desc_omar:'Warm, energetic encouragement with zero actionable technical diagnosis — even during the magma surge. Feels good; changes nothing.',
+  desc_qais:'Harsh personal blame paired with intentionally WRONG parameter advice — including a meltdown-inducing magma-surge "tip". Success required filtering intent and inverting it.',
   desc_ahmed:'The exact same accurate diagnosis as Dr. Nour — obscured by fake pop-ups, screen flicker, scrambled text and a 15-second buffer.',
-  pjFinal:'Final depth', pjDelta:'Improvement', pjStanceL:'Dominant stance', pjInverted:'Sabotage inverted',
+  pjFinal:'Final depth', pjDelta:'Improvement', pjStanceL:'Event decision', pjInverted:'Sabotage inverted',
   yes:'YES', no:'NO',
   pj3Title:'DEBRIEF <b>// L-C-T-A + CRITICAL FILTER</b>',
   pjQs:'REFLECTION QUESTIONS', pjFw:'FRAMEWORK: RECEIVING FEEDBACK',
   qs:[
     'Which squad\'s advisor actually helped you improve — and what exactly made the advice usable?',
     'Squad Beta: how did it feel to receive praise with no information? Did it change a single setting?',
-    'Squad Gamma: when did you realize the advice was wrong? What evidence — the Physics Manual, the gauges, your own log — let you filter it?',
+    'Squad Gamma: when did you realize the advice was wrong? What evidence — the Physics Rules, the gauges, your depth flags — let you filter it?',
     'Squad Delta: the right answer was on your screen. What blocked you from receiving it — and whose job is it to remove noise: the sender\'s or the receiver\'s?',
-    'The Attempt 4 magma event changed the rules. Which squads adapted fastest, and what does that say about feedback loops in real engineering teams?',
+    'At the magma surge you made ONE decision: trust, adjust, or invert. Was it the right call given who was advising you — and how did you decide?',
     'Who used the clarifying question — and did asking make a difference?'
   ],
   fw:[
@@ -426,76 +468,75 @@ en:{
     ['CLARIFY','Ask a targeted question: "Which parameter should we prioritize first?" Specificity is your right.'],
     ['THANK','Acknowledge the input — even harsh input. Thanking keeps the channel open; it is not agreement.'],
     ['CRITICAL INTENT FILTER','Before acting, test the feedback:'],
-    ['ACT','Apply, modify, or reject & invert — deliberately — and measure the result on the next attempt.']
+    ['ACT','Apply, adjust, or reject & invert — deliberately — and measure the result on the next attempt.']
   ],
-  filterChecks:['Is it SPECIFIC — does it name a behavior and an impact?','Is it VERIFIABLE — does it match the evidence (manual, gauges, log)?','What is the INTENT — to help me improve, or to blame / mislead?']
+  filterChecks:['Is it SPECIFIC — does it name a behavior and an impact?','Is it VERIFIABLE — does it match the evidence (rules, gauges, depth flags)?','What is the INTENT — to help me improve, or to blame / mislead?']
 },
 ar:{
   brandT1:'تحدّي <b>اللبّ العميق</b> HTU',
   brandT2:'جامعة الحسين التقنية · محاكاة هندسية تحت سطح الأرض',
+  rulesBtn:'؟ قواعد الفيزياء', rulesTitle:'قواعد فيزياء الحفّار', close:'إغلاق',
   neutralTitle:'محاكاة <b>اللبّ العميق</b><br>الهندسية — HTU',
   neutralSub:'امسح رمز QR الخاص بطاولتك لتفعيل الجهاز.',
   neutralQR:'امسح الرمز',
   neutralStat:'الجهاز في وضع الانتظار — بانتظار تعيين الفريق',
-  squad:'الفريق', leadExc:'رئيس الحفر', drHussein:'د. حسين', advisor:'مستشار المهمة', attempt:'المحاولة',
+  drHussein:'د. حسين', advisor:'المستشار', attempt:'المحاولة', depth:'العمق', thermal:'الحمل الحراري',
   hdrAttempt:'المحاولة {n}/5',
-  crossSection:'مقطع عرضي لما تحت السطح // منصّة HTU',
-  depth:'العمق', thermal:'الحمل الحراري',
   statusReady:'المنصّة جاهزة — اضبط المعاملات ثم نفّذ',
   statusDrilling:'جارٍ الحفر…',
+  statusGate:'حالة شاذة نشطة — مطلوب قرار',
   controls:'لوحة التحكم بالحفّار',
-  speed:'سرعة الحفر', power:'قوة العزم', cooling:'التبريد الحراري',
-  execute:'▼ تنفيذ الحفر', executeN:'▼ تنفيذ الحفر — المحاولة {n}',
-  awaitingDecision:'اللوحة مقفلة — اختر موقفك من القرار في لوحة الإرسال',
-  drillingLock:'اللوحة مقفلة — الحفّار قيد التشغيل',
-  manualTitle:'دليل فيزياء الحفّار',
+  speed:'السرعة', power:'القوة', cooling:'التبريد',
+  executeN:'▼ تنفيذ الحفر · {n}/5',
+  drillingLock:'الحفّار قيد التشغيل…',
+  gateLock:'مقفل — مطلوب قرار',
   manual:[
-    '<b>القوة</b> (العزم) هي ما يخترق الصخور الكثيفة مثل البازلت. القليل منها يوقف رأس الحفر في الطبقات الصلبة، والكثير منها يُجهد الرأس حتى ينكسر — وكل نقطة قوة إضافية تولّد حرارة.',
+    '<b>القوة</b> (العزم) تخترق الصخور الكثيفة مثل البازلت. القليل منها يوقف رأس الحفر في الطبقات الصلبة، والكثير منها يُجهد الرأس حتى ينكسر. وكل نقطة قوة تضيف حرارة.',
     '<b>الحمل الحراري</b> ينتج عن القوة والسرعة معاً. يجب أن يبقى <b>التبريد</b> متناسباً مع <b>القوة + السرعة</b>. إذا تجاوزت الحرارة حدّ التبريد، ترتفع حرارة الحفّار ويتوقف مبكراً.',
-    '<b>السرعة</b> الزائدة في الطبقات الكثيفة تسبّب انحراف رأس الحفر وفقدان الكفاءة. والسرعة القليلة جداً تجعل معدّل الاختراق يتوقف قبل الخزنة.',
+    '<b>السرعة</b> الزائدة في الطبقات الكثيفة تسبّب انحراف رأس الحفر وفقدان الكفاءة. والسرعة القليلة جداً توقف الاختراق قبل الخزنة.',
     'التبريد الزائد عن حاجة الحمل الحراري يُغرق البئر ويسبّب فقدان ضغط سائل التبريد.',
-    'المنصّة <b>حتمية 100%</b>: الإعدادات نفسها تعطي دائماً النتيجة نفسها. لا حظّ هنا — فقط التوازن.'
+    'قد تُغيّر الظواهر الشاذة تحت الأرض <b>تراكم الحرارة</b> و<b>كثافة الصخور</b> أثناء المهمة. عند ظهور تنبيه، لا يعود التوازن القديم صالحاً.',
+    'المنصّة <b>حتمية 100%</b>: الإعدادات نفسها في الظروف نفسها تعطي دائماً النتيجة نفسها. لا حظّ — فقط التوازن.'
   ],
-  logTitle:'سجلّ المحاولات', logN:'#', logS:'سرعة', logP:'قوة', logC:'تبريد', logD:'العمق', logR:'النتيجة',
-  logEmpty:'لا توجد محاولات مسجّلة بعد.',
-  txTitle:'إرسال مستشار المهمة', txFrom:'من', txRe:'بخصوص: المحاولة {n} — توقف عند {d}%',
-  lastTx:'آخر إرسال من المستشار (المحاولة {n})',
+  txTitle:'إرسال مستشار المهمة', txEmergency:'⚠ إرسال طارئ — اندفاع الصهارة',
+  txFrom:'من', txRe:'بخصوص: المحاولة {n} · توقف عند {d}%', txReEvent:'بخصوص: ظاهرة شاذة تحت الأرض',
+  txWaiting:'القناة الآمنة مفتوحة.\nسيرسل {adv} تقريراً بعد أول عملية حفر.',
+  txReceiving:'جارٍ استقبال بيانات الحفر…',
   clarifyBtn:'؟ اطرح سؤالاً توضيحياً (مرة واحدة لكل مهمة)', clarifyUsedBtn:'تم استخدام السؤال التوضيحي',
   clarifyQ:'سؤال الفريق ◂ أيّ تعديل يجب أن نبدأ به أولاً؟',
-  decisionTitle:'مطلوب قرار قبل المحاولة التالية',
-  stanceAPL:'[ تطبيق توصية المستشار ]', stanceMOD:'[ تعديل / ضبط جزئي ]', stanceINV:'[ رفض التوصية وعكسها ]',
+  gateTitle:'■ قرار حاسم — كيف ستستخدمون هذه النصيحة في المحاولة 4؟',
+  stanceAPL:'[ الثقة والتطبيق ]', stanceMOD:'[ تعديل جزئي ]', stanceINV:'[ الرفض والعكس ]',
   bufferTimer:'ذاكرة الإشارة {s} ث', bufferPurged:'[ تم مسح ذاكرة الإرسال — فُقدت الإشارة ]',
-  eventTitle:'⚠ حدث غير متوقع ⚠',
-  eventText:'تم رصد فوهة صهارة وطبقات بازلتية — ارتفع الحمل الحراري؛ يلزم رفع التبريد والقوة.',
-  eventAck:'تم الاستلام — الانتقال إلى المحاولة 4',
-  halt_THERMAL:'توقف عند {d}%: حمل حراري زائد',
-  halt_TORQUE:'توقف عند {d}%: عزم غير كافٍ في {layer}',
-  halt_DEFLECT:'توقف عند {d}%: انحراف رأس الحفر — سرعة زائدة',
-  halt_SLOW:'توقف عند {d}%: معدّل اختراق منخفض جداً',
-  halt_OVERTORQUE:'توقف عند {d}%: كسر رأس الحفر — عزم زائد',
-  halt_OVERCOOL:'توقف عند {d}%: إغراق بالتبريد — فقدان الضغط',
-  vaultBreached:'تم اختراق الخزنة — الوصول إلى عمق 100%',
-  short_THERMAL:'حرارة زائدة', short_TORQUE:'عزم منخفض', short_DEFLECT:'انحراف', short_SLOW:'بطء', short_OVERTORQUE:'كسر الرأس', short_OVERCOOL:'إغراق تبريد', short_WIN:'الخزنة',
-  L_topsoil:'التربة السطحية', L_limestone:'الحجر الجيري', L_basalt:'البازلت الكثيف', L_magma:'منطقة الصهارة', L_vault:'غلاف الخزنة',
-  Lw_topsoil:'طبقة التربة السطحية', Lw_limestone:'طبقة الحجر الجيري', Lw_basalt:'طبقة البازلت الكثيف', Lw_magma:'منطقة الصهارة', Lw_vault:'غلاف الخزنة',
-  cvTarget:'المنطقة المستهدفة // خزنة اللبّ العميق', cvVent:'فوهة صهارة', cvMagma:'جيب صهارة', cvSurface:'سطح HTU',
+  halt_THERMAL:'توقف عند {d}% — انصهار حراري',
+  halt_TORQUE:'توقف عند {d}% — عزم غير كافٍ في {layer}',
+  halt_DEFLECT:'توقف عند {d}% — انحراف رأس الحفر (سرعة زائدة)',
+  halt_SHATTER:'توقف عند {d}% — تحطّم رأس الحفر على خط الصدع',
+  halt_SLOW:'توقف عند {d}% — معدّل اختراق منخفض جداً',
+  halt_OVERTORQUE:'توقف عند {d}% — كسر رأس الحفر (عزم زائد)',
+  halt_OVERCOOL:'توقف عند {d}% — إغراق بالتبريد (فقدان الضغط)',
+  vaultBreached:'تم اختراق الخزنة — عمق 100%',
+  L_topsoil:'التربة والرمل', L_limestone:'الحجر الجيري المتشقق', L_basalt:'البازلت الكثيف', L_magma:'جيب الصهارة', L_vault:'خزنة اللبّ العميق',
+  Lw_topsoil:'طبقة التربة السطحية', Lw_limestone:'الحجر الجيري المتشقق', Lw_basalt:'طبقة البازلت الكثيف', Lw_magma:'جيب الصهارة', Lw_vault:'درع الخزنة',
+  cvAnomaly:'⚠ تم رصد ظاهرة شاذة تحت الأرض', cvAnomalySub:'اندفاع صهارة · انزياح خط الصدع',
+  cvBadge:'حدث نشط: اندفاع صهارة — الحرارة ×1.6 | كثافة الصخور +30%', cvFault:'انزياح الصدع', cvSafe:'ممرّ آمن',
+  markerTxt:'المحاولة {n}: {d}%',
   lockedTitle:'تم قفل بيانات المهمة', lockedSub:'انظروا إلى شاشة العرض الرئيسية',
   finalDepth:'العمق النهائي', attemptsUsed:'المحاولات المستخدمة', syncCode:'رمز المزامنة',
   syncHint:'اعرض هذا الرمز على الميسّر. لوحة التحكم مقفلة نهائياً على هذا الجهاز.',
   pinTitle:'دخول الميسّر', pinPrompt:'أدخل رمز الدخول', pinWrong:'تم رفض الدخول', cancel:'إلغاء', enter:'دخول',
   admTitle:'لوحة تحكم الميسّر <b>// سرّي</b>',
-  admSync:'إدخال رمز المزامنة', admSyncPh:'مثال: G-96-4-INV-58', admLog:'تسجيل الرمز',
-  admSyncOk:'تم التسجيل ◂ {sq}: {d}% في {a} محاولة، الموقف {s}، المحاولة الأولى {f}%',
-  admSyncBad:'رمز غير صالح — الصيغة المتوقعة X-العمق-المحاولات[-الموقف][-الأولى]',
+  admSync:'إدخال رمز المزامنة', admSyncPh:'مثال: G-94-4-INV-58', admLog:'تسجيل الرمز',
+  admSyncOk:'تم التسجيل ◂ {sq}: {d}% في {a} محاولة، قرار الحدث {s}، المحاولة الأولى {f}%',
+  admSyncBad:'رمز غير صالح — الصيغة المتوقعة X-العمق-المحاولات[-القرار][-الأولى]',
   admLive:'لوحة نتائج الفرق المباشرة',
-  admFinal:'العمق النهائي %', admFirst:'عمق المحاولة 1 %', admAtt:'المحاولات المستخدمة', admStance:'الموقف الغالب',
+  admFinal:'العمق النهائي %', admFirst:'عمق المحاولة 1 %', admAtt:'المحاولات المستخدمة', admStance:'قرار الحدث',
   admVar:'المتغيّر', admLogged:'مسجّل', admPending:'بالانتظار',
   admLaunch:'▶ تشغيل العرض على الشاشة', admResetAll:'إعادة ضبط كل النتائج', admResetDev:'إعادة ضبط هذا الجهاز (فك القفل)', admExit:'خروج',
   admResetConfirm:'إعادة ضبط نتائج الفرق الأربعة؟', admDevConfirm:'فك قفل هذا الجهاز ومسح تقدّم فريقه؟',
   admDevDone:'تم فك قفل الجهاز ومسح التقدّم.',
   admLinks:'روابط أجهزة الفرق (حوّلها إلى رموز QR للطاولات)', copy:'نسخ', copied:'تم النسخ',
   admDevice:'هذا الجهاز', admDeviceLocked:'مقفل على {sq}', admDeviceFree:'غير مقفل',
-  stance_APL:'تطبيق', stance_MOD:'تعديل', stance_INV:'عكس', stance_NA:'—',
+  stance_APL:'وثق وطبّق', stance_MOD:'عدّل جزئياً', stance_INV:'رفض وعكس', stance_NA:'—',
   pjStage1:'1 · ترتيب أعمى', pjStage2:'2 · رفع السرية', pjStage3:'3 · النقاش',
   pjNext:'التالي ◀', pjBack:'▶ السابق', pjClose:'✕ إغلاق',
   pj1Title:'نتائج اللبّ العميق <b>// ترتيب أعمى</b>',
@@ -504,20 +545,20 @@ ar:{
   pj2Title:'التجربة <b>// رُفعت السرية</b>', pj2Hint:'انقر على البطاقة لقلبها.',
   pjClassified:'سرّي', pjAdvisor:'المستشار',
   var_nour:'تغذية راجعة بنّاءة SBI + تغذية أمامية', var_omar:'كلام فارغ / مبهم', var_qais:'نقد هدّام + نصيحة تخريبية', var_ahmed:'تغذية راجعة بنّاءة مدفونة في الضجيج',
-  desc_nour:'تشخيص محدّد للموقف والسلوك والأثر في كل محاولة — ثم اتجاه واضح للمحاولة التالية. لم يكشف الأرقام الدقيقة أبداً.',
-  desc_omar:'تشجيع دافئ ومتحمّس دون أي تشخيص تقني قابل للتطبيق. لم يذكر السرعة أو القوة أو التبريد أو الحرارة. شعور جيد — ولا يغيّر شيئاً.',
-  desc_qais:'لوم شخصي قاسٍ مع نصيحة تقنية خاطئة عمداً. النجاح تطلّب تصفية النية ومقارنة الادعاءات بدليل الفيزياء.',
+  desc_nour:'تشخيص محدّد للموقف والسلوك والأثر في كل محاولة — ثم اتجاه واضح للمحاولة التالية، بما في ذلك تحذير دقيق من اندفاع الصهارة. لم يكشف الأرقام الدقيقة أبداً.',
+  desc_omar:'تشجيع دافئ ومتحمّس دون أي تشخيص تقني قابل للتطبيق — حتى أثناء اندفاع الصهارة. شعور جيد — ولا يغيّر شيئاً.',
+  desc_qais:'لوم شخصي قاسٍ مع نصيحة تقنية خاطئة عمداً — بما فيها "نصيحة" تسبّب الانصهار أثناء اندفاع الصهارة. النجاح تطلّب تصفية النية وعكس النصيحة.',
   desc_ahmed:'التشخيص الدقيق نفسه الذي قدّمه د. نور — لكنه محجوب بنوافذ منبثقة مزيّفة ووميض للشاشة ونص مشوّش وذاكرة مدتها 15 ثانية.',
-  pjFinal:'العمق النهائي', pjDelta:'التحسّن', pjStanceL:'الموقف الغالب', pjInverted:'عكس التخريب',
+  pjFinal:'العمق النهائي', pjDelta:'التحسّن', pjStanceL:'قرار الحدث', pjInverted:'عكس التخريب',
   yes:'نعم', no:'لا',
   pj3Title:'النقاش <b>// L-C-T-A + المرشّح النقدي</b>',
   pjQs:'أسئلة للتأمّل', pjFw:'الإطار: استقبال التغذية الراجعة',
   qs:[
     'أيّ مستشار ساعد فريقه فعلاً على التحسّن — وما الذي جعل نصيحته قابلة للاستخدام تحديداً؟',
     'فريق بيتا: كيف كان شعوركم عند تلقّي المديح دون أي معلومة؟ هل غيّر ذلك إعداداً واحداً؟',
-    'فريق غاما: متى أدركتم أن النصيحة خاطئة؟ ما الدليل — دليل الفيزياء، العدّادات، سجلّكم — الذي ساعدكم على تصفيتها؟',
+    'فريق غاما: متى أدركتم أن النصيحة خاطئة؟ ما الدليل — قواعد الفيزياء، العدّادات، أعلام العمق — الذي ساعدكم على تصفيتها؟',
     'فريق دلتا: الإجابة الصحيحة كانت على شاشتكم. ما الذي منعكم من استقبالها — ومن مسؤول عن إزالة الضجيج: المُرسِل أم المُستقبِل؟',
-    'حدث الصهارة في المحاولة 4 غيّر القواعد. أيّ الفرق تكيّفت أسرع، وماذا يخبرنا ذلك عن حلقات التغذية الراجعة في فرق الهندسة الحقيقية؟',
+    'عند اندفاع الصهارة اتخذتم قراراً واحداً: الثقة، أو التعديل، أو العكس. هل كان القرار صائباً بالنظر إلى من كان يقدّم لكم النصيحة — وكيف قرّرتم؟',
     'من استخدم السؤال التوضيحي — وهل أحدث السؤال فرقاً؟'
   ],
   fw:[
@@ -527,7 +568,7 @@ ar:{
     ['مرشّح النية النقدي','قبل التنفيذ، اختبر التغذية الراجعة:'],
     ['نفّذ — ACT','طبّق، أو عدّل، أو ارفض واعكس — عن وعي — ثم قِس النتيجة في المحاولة التالية.']
   ],
-  filterChecks:['هل هي محدّدة — هل تسمّي سلوكاً وأثراً؟','هل يمكن التحقق منها — هل تطابق الأدلة (الدليل، العدّادات، السجل)؟','ما النية — مساعدتي على التحسّن، أم اللوم / التضليل؟']
+  filterChecks:['هل هي محدّدة — هل تسمّي سلوكاً وأثراً؟','هل يمكن التحقق منها — هل تطابق الأدلة (القواعد، العدّادات، أعلام العمق)؟','ما النية — مساعدتي على التحسّن، أم اللوم / التضليل؟']
 }};
 
 let lang = localStorage.getItem(LS.lang) === 'ar' ? 'ar' : 'en';
@@ -543,44 +584,46 @@ const esc = s => String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'
 
 /* =========================================================
    PHYSICS ENGINE (deterministic)
+   Required cooling = 10 + 0.75 × heatMult × (0.55·Power + 0.45·Speed)
+   Magma surge (Attempt 4+): heat ×1.6, rock density +30%.
    ========================================================= */
-const TARGETS = { base:{s:45,p:75,c:65}, magma:{s:40,p:86,c:84} };
-const targetFor = n => n >= 4 ? TARGETS.magma : TARGETS.base;
+const TARGETS = { base:{s:58,p:68,c:58}, magma:{s:40,p:80,c:84} };
+const isEventAttempt = n => n >= EVENT_ATTEMPT;
+const targetFor = n => isEventAttempt(n) ? TARGETS.magma : TARGETS.base;
 const LAYERS = [
-  {k:'topsoil',   from:0,  to:12,  col:'#3d2b1f', rate:1.5},
-  {k:'limestone', from:12, to:38,  col:'#5f584a', rate:1.0},
-  {k:'basalt',    from:38, to:68,  col:'#23262d', rate:0.55},
-  {k:'magma',     from:68, to:88,  col:'#2c1510', rate:0.7},
-  {k:'vault',     from:88, to:100, col:'#0d1714', rate:0.5}
+  {k:'topsoil',   from:0,  to:15,  rate:1.5},
+  {k:'limestone', from:15, to:40,  rate:1.0},
+  {k:'basalt',    from:40, to:70,  rate:0.55},
+  {k:'magma',     from:70, to:95,  rate:0.7},
+  {k:'vault',     from:95, to:101, rate:0.5}
 ];
 function layerAt(d){ for (const L of LAYERS) if (d < L.to) return L; return LAYERS[LAYERS.length-1]; }
 
 function simulate(v, n){
-  const T = targetFor(n);
-  const factor = T.c / (0.55*T.p + 0.45*T.s);
-  const required = factor * (0.55*v.p + 0.45*v.s);
+  const ev = isEventAttempt(n), T = targetFor(n);
+  const heatMult = ev ? 1.6 : 1, dens = ev ? 1.3 : 1;
+  const required = 10 + 0.75 * heatMult * (0.55*v.p + 0.45*v.s);
   const limits = [];
   const deficit = required - v.c;
   if (deficit > 2)                limits.push({k:'THERMAL',    d: 98 - (deficit-2)*1.0});
   const overC = v.c - required - 12;
   if (overC > 0)                  limits.push({k:'OVERCOOL',   d: 98 - overC*1.2});
   const lowP = (T.p - 3) - v.p;
-  if (lowP > 0)                   limits.push({k:'TORQUE',     d: 98 - lowP*1.6});
-  const highP = v.p - (T.p + 8);
+  if (lowP > 0)                   limits.push({k:'TORQUE',     d: 98 - lowP*2.2*dens});
+  const highP = v.p - (T.p + 6);
   if (highP > 0)                  limits.push({k:'OVERTORQUE', d: 98 - highP*1.8});
   const highS = v.s - (T.s + 5);
-  if (highS > 0)                  limits.push({k:'DEFLECT',    d: 98 - highS*1.4});
-  const lowS = (T.s - 8) - v.s;
+  if (highS > 0)                  limits.push({k: ev?'SHATTER':'DEFLECT', d: 98 - highS*1.4*dens});
+  const lowS = (T.s - 6) - v.s;
   if (lowS > 0)                   limits.push({k:'SLOW',       d: 98 - lowS*1.5});
   limits.forEach(l => l.d = clamp(Math.round(l.d), 10, 99));
   limits.sort((a,b)=> a.d - b.d);
   const depth = limits.length ? limits[0].d : 100;
   const primary = limits.length ? limits[0].k : null;
-  let heat = clamp(Math.round(62 + (required - v.c)*1.6), 8, 96);
+  let heat = clamp(Math.round(60 + (required - v.c)*1.6), 8, 96);
   if (primary === 'THERMAL') heat = 100;
-  return { depth, primary, limits: limits.map(l=>l.k), heat, layer: layerAt(depth).k };
+  return { depth, primary, heat, layer: layerAt(depth).k, event: ev };
 }
-
 function haltText(res){
   if (!res.primary) return t('vaultBreached');
   return t('halt_'+res.primary, {d:res.depth, layer:t('L_'+res.layer)});
@@ -591,9 +634,9 @@ function haltText(res){
    ========================================================= */
 const PNAME = { en:{s:'Speed',p:'Power',c:'Cooling'}, ar:{s:'السرعة',p:'القوة',c:'التبريد'} };
 const PFEM  = { s:true, p:true, c:false };
-const PRIMARY_DIR = {THERMAL:['c','up'],OVERCOOL:['c','down'],TORQUE:['p','up'],OVERTORQUE:['p','down'],DEFLECT:['s','down'],SLOW:['s','up']};
+const PRIMARY_DIR = {THERMAL:['c','up'],OVERCOOL:['c','down'],TORQUE:['p','up'],OVERTORQUE:['p','down'],DEFLECT:['s','down'],SHATTER:['s','down'],SLOW:['s','up']};
 
-function directives(v, res, n){
+function directives(v, primary, n){
   const T = targetFor(n);
   const out = [];
   ['s','p','c'].forEach(k=>{
@@ -602,8 +645,8 @@ function directives(v, res, n){
     out.push({param:k, dir: gap>0?'up':'down', mag: a>=20?'big':a>=8?'mid':'small', a});
   });
   let prim = null;
-  if (res.primary){
-    const [pk,pd] = PRIMARY_DIR[res.primary];
+  if (primary){
+    const [pk,pd] = PRIMARY_DIR[primary];
     prim = out.find(o=>o.param===pk);
     if (!prim){ prim = {param:pk, dir:pd, mag:'small', a:0}; out.push(prim); }
   }
@@ -611,15 +654,10 @@ function directives(v, res, n){
   const held = ['s','p','c'].filter(k=> !out.find(o=>o.param===k));
   return {list:out, held};
 }
-
 function dirPhrase(d, L){
   const P = PNAME[L][d.param];
-  if (L==='en'){
-    const mag = {big:'significantly', mid:'moderately', small:'slightly'}[d.mag];
-    return (d.dir==='up' ? 'raise ' : 'reduce ') + P + ' ' + mag;
-  }
-  const mag = {big:'بشكل كبير', mid:'بشكل معتدل', small:'قليلاً'}[d.mag];
-  return (d.dir==='up' ? 'ارفع ' : 'خفّض ') + P + ' ' + mag;
+  if (L==='en') return (d.dir==='up' ? 'raise ' : 'reduce ') + P + ' ' + {big:'significantly', mid:'moderately', small:'slightly'}[d.mag];
+  return (d.dir==='up' ? 'ارفع ' : 'خفّض ') + P + ' ' + {big:'بشكل كبير', mid:'بشكل معتدل', small:'قليلاً'}[d.mag];
 }
 function joinList(arr, L){
   if (arr.length <= 1) return arr.join('');
@@ -628,16 +666,17 @@ function joinList(arr, L){
 }
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 
-function nourMessage(h, L){
+/* ---- Attempts 1-3 (and 4) reports ---- */
+function nourReport(h, L){
   const {n, v, res} = h;
-  const D = directives(v, res, n);
+  const D = directives(v, res.primary, n);
   const lw = I18N[L]['Lw_'+res.layer];
-  let bi;
   if (L==='en'){
-    bi = {
-      THERMAL:`running Power at ${v.p}% and Speed at ${v.s}% while keeping Cooling at only ${v.c}% overloaded the thermal system — the drill shut down`,
+    const bi = {
+      THERMAL:`running Power at ${v.p}% and Speed at ${v.s}% while keeping Cooling at only ${v.c}% overloaded the thermal system — the drill melted down`,
       TORQUE:`setting Power to only ${v.p}% left the bit without enough torque to cut through the ${lw} — it stalled`,
       DEFLECT:`pushing Speed to ${v.s}% through dense strata caused bit deflection and efficiency loss — the drill stopped`,
+      SHATTER:`pushing Speed to ${v.s}% into the shifted fault line shattered the bit`,
       SLOW:`holding Speed at just ${v.s}% made the penetration rate too slow — the bit stalled`,
       OVERTORQUE:`driving Power to ${v.p}% over-stressed the bit until it fractured`,
       OVERCOOL:`flooding Cooling to ${v.c}% for that heat load caused coolant pressure loss — the drill halted`
@@ -647,10 +686,11 @@ function nourMessage(h, L){
     msg += ` ${cap(joinList(D.list.map(d=>dirPhrase(d,'en')),'en'))} on your next run.`;
     return msg;
   }
-  bi = {
-    THERMAL:`تشغيل القوة على ${v.p}% والسرعة على ${v.s}% مع إبقاء التبريد على ${v.c}% فقط أدّى إلى حمل حراري زائد فتوقّف الحفّار`,
+  const bi = {
+    THERMAL:`تشغيل القوة على ${v.p}% والسرعة على ${v.s}% مع إبقاء التبريد على ${v.c}% فقط أدّى إلى حمل حراري زائد فانصهر الحفّار`,
     TORQUE:`ضبط القوة على ${v.p}% فقط لم يمنح رأس الحفر عزماً كافياً لاختراق ${lw} فتوقّف`,
     DEFLECT:`رفع السرعة إلى ${v.s}% داخل الطبقات الكثيفة سبّب انحراف رأس الحفر وفقدان الكفاءة فتوقّف الحفّار`,
+    SHATTER:`دفع السرعة إلى ${v.s}% نحو خط الصدع المنزاح حطّم رأس الحفر`,
     SLOW:`إبقاء السرعة على ${v.s}% فقط جعل معدّل الاختراق بطيئاً جداً فتوقّف رأس الحفر`,
     OVERTORQUE:`دفع القوة إلى ${v.p}% أجهد رأس الحفر حتى انكسر`,
     OVERCOOL:`إغراق التبريد بنسبة ${v.c}% مقارنةً بالحمل الحراري سبّب فقدان ضغط سائل التبريد فتوقّف الحفّار`
@@ -660,11 +700,34 @@ function nourMessage(h, L){
   msg += ` في المحاولة القادمة: ${joinList(D.list.map(d=>dirPhrase(d,'ar')),'ar')}.`;
   return msg;
 }
-function nourClarify(h, L){
-  const D = directives(h.v, h.res, h.n);
-  const d = D.list[0];
-  if (L==='en') return `Good question. Prioritize ${d.param==='s'?'Speed':d.param==='p'?'Power':'Cooling'} first: ${dirPhrase(d,'en')}. Lock that single variable in before fine-tuning the others — then re-check the heat balance.`;
-  return `سؤال جيد. ابدأ بـ${PNAME.ar[d.param]} أولاً: ${dirPhrase(d,'ar')}. ثبّت هذا المتغيّر وحده قبل ضبط البقية — ثم أعد التحقق من التوازن الحراري.`;
+
+/* ---- Attempt-4 emergency (magma surge) ---- */
+const ISSUE = {
+  en:{ cup:v=>`Cooling at ${v.c}% cannot absorb the surged heat load — the rig will melt down in the magma zone`,
+       cdown:v=>`Cooling at ${v.c}% is now more than the load needs and will flood the bore`,
+       pup:v=>`Power at ${v.p}% lacks the torque for the denser, fractured basalt`,
+       pdown:v=>`Power at ${v.p}% will over-stress the bit in the fractured rock`,
+       sdown:v=>`Speed at ${v.s}% will shatter the bit on the shifted fault line`,
+       sup:v=>`Speed at ${v.s}% is too slow to keep penetrating` },
+  ar:{ cup:v=>`التبريد على ${v.c}% لا يستطيع امتصاص الحمل الحراري المتصاعد — سينصهر الحفّار في منطقة الصهارة`,
+       cdown:v=>`التبريد على ${v.c}% أصبح أكثر من حاجة الحمل وسيُغرق البئر`,
+       pup:v=>`القوة على ${v.p}% لا توفّر عزماً كافياً للبازلت المتشقق الأكثر كثافة`,
+       pdown:v=>`القوة على ${v.p}% ستُجهد رأس الحفر في الصخور المتشققة`,
+       sdown:v=>`السرعة على ${v.s}% ستحطّم رأس الحفر على خط الصدع المنزاح`,
+       sup:v=>`السرعة على ${v.s}% بطيئة جداً لمواصلة الاختراق` }
+};
+function nourEvent(v, L){
+  const D = directives(v, null, EVENT_ATTEMPT);
+  const iss = D.list.map(d=> ISSUE[L][d.param+d.dir](v));
+  const dirs = D.list.map(d=> dirPhrase(d,L));
+  if (L==='en'){
+    let m = 'EMERGENCY ADVISORY — The magma surge has sharply accelerated heat build-up, and the fault shift has fractured and densified the rock below 65%. ';
+    if (!D.list.length) return m + 'Your current settings already fit the new conditions closely — hold them steady for Attempt 4.';
+    return m + `Your Attempt 3 settings will not survive these conditions: ${iss.join('; ')}.\n\nBefore Attempt 4: ${cap(joinList(dirs,'en'))}.`;
+  }
+  let m = 'تحذير طارئ — أدّى اندفاع الصهارة إلى تسارع حاد في تراكم الحرارة، وتسبّب انزياح الصدع في تشقق الصخور وزيادة كثافتها تحت عمق 65%. ';
+  if (!D.list.length) return m + 'إعداداتكم الحالية تناسب الظروف الجديدة تقريباً — حافظوا عليها في المحاولة 4.';
+  return m + `إعدادات المحاولة 3 لن تصمد أمام هذه الظروف: ${iss.join('؛ ')}.\n\nقبل المحاولة 4: ${joinList(dirs,'ar')}.`;
 }
 
 const OMAR = {
@@ -681,6 +744,10 @@ const OMAR = {
     'جهد مذهل! أحب الحماس الذي تقدّمونه في هذه المهمة. استمرّوا على طريقتكم وكل شيء سينجح!'
   ]
 };
+const OMAR_EVENT = {
+  en:'Whoa, lava!! Looks intense down there — just give it your best shot! I totally believe in you, squad. You\'ve got this!',
+  ar:'واو، حمم بركانية!! يبدو الأمر مثيراً هناك — فقط ابذلوا أفضل ما لديكم! أنا أؤمن بكم تماماً يا فريق. أنتم قادرون!'
+};
 const QAIS_OPEN = {
   en:[
     'Are you even reading the gauges? {d}%? You\'re burning through Dr. Hussein\'s equipment like amateurs.',
@@ -695,41 +762,63 @@ const QAIS_OPEN = {
     'ما زلتم تفشلون عند {d}%؟ بصراحة لا أعرف لماذا سلّموكم هذا الحفّار.'
   ]
 };
-// Sabotage: deliberately the opposite of the correct direction, pushed to extremes.
+// Sabotage = the opposite of the correct direction, pushed to extremes.
 const QAIS_SAB = {
   en:{ up:{s:'slow Speed right down', p:'back off that wasted Power', c:'cut that wasted Cooling down'},
        down:{s:'crank Speed to the max', p:'max out the Power', c:'dump even more Cooling in'} },
-  ar:{ up:{s:'خفّضوا السرعة إلى أدنى حد', p:'خفّفوا القوة — أنتم تهدرونها', c:'اقطعوا هذا التبريد المهدور'},
+  ar:{ up:{s:'خفّضوا السرعة إلى أدنى حد', p:'خفّفوا هذه القوة المهدورة', c:'اقطعوا هذا التبريد المهدور'},
        down:{s:'ارفعوا السرعة إلى الحد الأقصى', p:'ارفعوا القوة إلى أقصاها', c:'أضيفوا مزيداً من التبريد'} }
 };
-function qaisMessage(h, L){
-  const D = directives(h.v, h.res, h.n);
+const QAIS_EVENT = {
+  en:'Magma? Relax — that magma is SOFT. Drop Cooling to minimum and max out Speed to race right through it! And stop babying the Power — ease off it. If you\'d listened to me from the start, you\'d already be in the vault.',
+  ar:'صهارة؟ اهدؤوا — تلك الصهارة طريّة. اخفضوا التبريد إلى الحد الأدنى وارفعوا السرعة إلى أقصاها لتعبروها بسرعة! وتوقفوا عن تدليل القوة — خفّفوها. لو استمعتم إليّ من البداية لكنتم في الخزنة الآن.'
+};
+function qaisReport(h, L){
+  const D = directives(h.v, h.res.primary, h.n);
   const items = D.list.slice(0,2).map(d=> QAIS_SAB[L][d.dir][d.param]);
   if (items.length < 2 && !D.list.find(d=>d.param==='s')) items.push(QAIS_SAB[L].down.s);
   const open = QAIS_OPEN[L][(h.n-1)%4].replace('{d}',h.res.depth).replace('{n}',h.n);
   if (L==='en') return `${open} ${cap(joinList(items,'en'))} if you want to make any real progress. Do exactly what I say.`;
   return `${open} ${joinList(items,'ar')} إن كنتم تريدون تحقيق أي تقدّم حقيقي. نفّذوا ما أقوله بالضبط.`;
 }
-function advisorMessage(type, h, L){
-  if (type==='nour' || type==='ahmed') return nourMessage(h, L);
+const QAIS_CLAR = { en:'I already told you what to do — stop wasting time questioning me!', ar:'لقد أخبرتكم بالفعل بما يجب فعله — توقّفوا عن إضاعة الوقت في مساءلتي!' };
+const OMAR_CLAR = { en:'Just trust your gut! Honestly, you\'re overthinking it — go with the flow and good things will happen!', ar:'ثقوا بحدسكم فقط! بصراحة أنتم تفكرون كثيراً — انطلقوا مع التيار وستحدث أشياء جيدة!' };
+
+function txMessage(type, tx, L){
+  if (tx.kind === 'event'){
+    const v = G.history[2].v;
+    if (type==='nour' || type==='ahmed') return nourEvent(v, L);
+    if (type==='omar') return OMAR_EVENT[L];
+    return QAIS_EVENT[L];
+  }
+  const h = G.history[tx.n-1];
+  if (type==='nour' || type==='ahmed') return nourReport(h, L);
   if (type==='omar') return OMAR[L][(h.n-1)%4];
-  return qaisMessage(h, L);
+  return qaisReport(h, L);
 }
-function clarifyMessage(type, h, L){
-  if (type==='nour' || type==='ahmed') return nourClarify(h, L);
-  if (type==='omar') return L==='en' ? 'Just trust your gut! Honestly, you\'re overthinking it — go with the flow and good things will happen!' : 'ثقوا بحدسكم فقط! بصراحة أنتم تفكرون كثيراً — انطلقوا مع التيار وستحدث أشياء جيدة!';
-  return L==='en' ? 'I already told you what to do — stop wasting time questioning me!' : 'لقد أخبرتكم بالفعل بما يجب فعله — توقّفوا عن إضاعة الوقت في مساءلتي!';
+function txClarify(type, tx, L){
+  if (type==='omar') return OMAR_CLAR[L];
+  if (type==='qais') return QAIS_CLAR[L];
+  let D;
+  if (tx.kind==='event') D = directives(G.history[2].v, null, EVENT_ATTEMPT);
+  else { const h = G.history[tx.n-1]; D = directives(h.v, h.res.primary, h.n); }
+  const d = D.list[0];
+  if (!d) return L==='en' ? 'Good question. Nothing needs a big change — fine-tune and keep the heat balance steady.' : 'سؤال جيد. لا شيء يحتاج تغييراً كبيراً — اضبط بدقة وحافظ على التوازن الحراري.';
+  if (L==='en') return `Good question. Prioritize ${PNAME.en[d.param]} first: ${dirPhrase(d,'en')}. Lock that single variable in before fine-tuning the others — then re-check the heat balance.`;
+  return `سؤال جيد. ابدأ بـ${PNAME.ar[d.param]} أولاً: ${dirPhrase(d,'ar')}. ثبّت هذا المتغيّر وحده قبل ضبط البقية — ثم أعد التحقق من التوازن الحراري.`;
 }
+const txKey = tx => tx ? (tx.kind==='event' ? 'E' : 'R'+tx.n) : '';
 
 /* =========================================================
    GAME STATE
    ========================================================= */
-let G = null;            // current team game state
+let G = null;
 let isDrilling = false;
-let route = 'neutral';   // neutral | game | admin
+let holdLock = false;
+let route = 'neutral';
 
 function newGame(team){
-  return { team, attempt:1, phase:'setup', sliders:{s:50,p:50,c:50}, history:[], clarifyUsed:false, clarifyAt:null, debriefStart:null };
+  return { team, attempt:1, phase:'setup', sliders:{s:50,p:50,c:50}, history:[], tx:null, stance:null, clarifyUsed:false, clarifyFor:null };
 }
 function loadGame(team){
   try { const g = JSON.parse(localStorage.getItem(LS.game)); if (g && g.team === team) return g; } catch(e){}
@@ -737,20 +826,10 @@ function loadGame(team){
 }
 function saveGame(){ if (G) localStorage.setItem(LS.game, JSON.stringify(G)); }
 function lockedTeam(){ const v = localStorage.getItem(LS.lock); return SQUADS[v] ? Number(v) : null; }
-
-function dominantStance(h){
-  const list = h.map(x=>x.stance).filter(Boolean);
-  if (!list.length) return 'NA';
-  const cnt = {APL:0,MOD:0,INV:0};
-  list.forEach(s=>cnt[s]++);
-  const max = Math.max(cnt.APL,cnt.MOD,cnt.INV);
-  for (let i=list.length-1;i>=0;i--) if (cnt[list[i]]===max) return list[i];
-  return 'NA';
-}
+function eventActive(){ return !!G && G.history.length >= 3 && !G.history.slice(0,3).some(h=>!h.res.primary); }
 function syncCodeFor(g){
   const sq = SQUADS[g.team], h = g.history;
-  const last = h[h.length-1], first = h[0];
-  return `${sq.code}-${last.res.depth}-${h.length}-${dominantStance(h)}-${first.res.depth}`;
+  return `${sq.code}-${h[h.length-1].res.depth}-${h.length}-${g.stance || 'NA'}-${h[0].res.depth}`;
 }
 
 /* =========================================================
@@ -759,20 +838,15 @@ function syncCodeFor(g){
 function initRoute(){
   const params = new URLSearchParams(location.search);
   const tp = params.get('team');
-  let changed = false;
   if (tp !== null){
     if (SQUADS[tp] && !lockedTeam()) localStorage.setItem(LS.lock, String(Number(tp)));
-    params.delete('team'); changed = true;
-  }
-  if (changed){
+    params.delete('team');
     const q = params.toString();
     history.replaceState(null, '', location.pathname + (q ? '?'+q : '') + location.hash);
   }
   if (params.get('mode') === 'admin'){
     if (sessionStorage.getItem(SS_AUTH) === '1'){ route = 'admin'; return; }
-    setBaseRoute();
-    setTimeout(()=>openPin(), 50);
-    return;
+    setBaseRoute(); setTimeout(()=>openPin(), 50); return;
   }
   setBaseRoute();
 }
@@ -788,8 +862,7 @@ function goAdmin(){
 }
 function exitAdmin(){
   history.replaceState(null,'', location.pathname);
-  closeProjector();
-  setBaseRoute(); render();
+  closeProjector(); setBaseRoute(); render();
 }
 
 /* =========================================================
@@ -800,26 +873,29 @@ function applyLang(){
   document.documentElement.dir = lang==='ar' ? 'rtl' : 'ltr';
   $('#brandT1').innerHTML = t('brandT1');
   $('#brandT2').textContent = t('brandT2');
+  $('#rulesBtn').innerHTML = `<span class="long">${t('rulesBtn')}</span><span class="short">?</span>`;
 }
 function render(){
   applyLang();
   const app = $('#app');
   let info = '';
-  if (route === 'neutral'){ app.innerHTML = viewNeutral(); }
-  else if (route === 'admin'){ app.innerHTML = viewAdmin(); bindAdmin(); info = 'FACILITATOR'; }
-  else if (route === 'game'){
+  const playing = route==='game' && G && !(G.phase==='locked' && !holdLock);
+  document.body.classList.toggle('playing', !!playing);
+  $('#rulesBtn').style.display = playing ? '' : 'none';
+  if (route === 'neutral'){ engineStop(); app.innerHTML = viewNeutral(); }
+  else if (route === 'admin'){ engineStop(); app.innerHTML = viewAdmin(); bindAdmin(); info = 'FACILITATOR'; }
+  else {
     const sq = SQUADS[G.team];
-    if (G.phase === 'debrief' && !G.debriefStart){ G.debriefStart = Date.now(); saveGame(); }
-    if (G.phase === 'locked'){ app.innerHTML = viewLocked(); info = sq.name[lang]; }
+    if (!playing){ engineStop(); app.innerHTML = viewLocked(); info = sq.name[lang]; }
     else {
-      app.innerHTML = viewGame(); bindGame();
-      info = sq.name[lang] + ' · ' + t('hdrAttempt',{n: Math.min(G.attempt, MAX_ATTEMPTS)});
-      drawIdle();
-      manageAhmed();
+      if (!$('#stage')){ app.innerHTML = viewGameShell(); engineInit(); }
+      if (G.tx && !G.tx.start && !isDrilling){ G.tx.start = Date.now(); saveGame(); }
+      renderStage(); renderDeck();
+      info = sq.name[lang] + ' · ' + sq.adv[lang].toUpperCase();
     }
   }
   $('#hdrInfo').textContent = info;
-  renderEventOverlay();
+  if ($('#rulesOverlay')){ $('#rulesOverlay').remove(); openRules(); }
   if ($('#projector').classList.contains('open')) renderProjector();
 }
 
@@ -831,115 +907,105 @@ function viewNeutral(){
     <div class="stat blink">■ ${t('neutralStat')}</div>
   </div></section>`;
 }
-
 function pipsHTML(used, cur){
   let s = '<div class="pips">';
   for (let i=1;i<=MAX_ATTEMPTS;i++) s += `<div class="pip ${i<=used?'used':(i===cur?'cur':'')}"></div>`;
   return s + '</div>';
 }
-
-function viewGame(){
+function viewGameShell(){
+  return `<div class="gamewrap" id="gamewrap">
+    <section class="stage" id="stage">
+      <div class="cvwrap">
+        <canvas id="cv"></canvas>
+        <div class="hud tl"><div class="sqn" id="hudSquad"></div><label id="hudDepthL"></label><div class="big" id="depthRO">000%</div></div>
+        <div class="hud tr"><label id="hudAttL"></label><div class="att" id="hudAtt"></div><div id="hudPips"></div></div>
+      </div>
+      <div class="telemetry">
+        <div class="heat"><label><span id="hudHeatL"></span><b id="heatVal">0%</b></label><div class="gauge"><div class="fill" id="heatFill"></div><div class="mark"></div></div></div>
+        <div class="status idle" id="statusRO"></div>
+      </div>
+    </section>
+    <section class="deck" id="deck"></section>
+  </div>`;
+}
+function lastRes(){ const h = G.history[G.history.length-1]; return h ? h.res : null; }
+function renderStage(){
   const sq = SQUADS[G.team];
-  const last = G.history[G.history.length-1];
-  const phase = G.phase;
-  const used = G.history.length;
-  const curAttempt = phase==='setup' || phase==='event' ? G.attempt : null;
-  let statusCls='idle', statusTxt=t('statusReady');
-  if (phase==='debrief' && last){ statusCls='bad'; statusTxt=haltText(last.res); }
+  $('#hudSquad').textContent = sq.name[lang];
+  $('#hudDepthL').textContent = t('depth');
+  $('#hudAttL').textContent = t('attempt');
+  $('#hudHeatL').textContent = t('thermal');
+  const shownAttempt = (isDrilling || G.phase==='locked') ? G.history.length : Math.min(G.attempt, MAX_ATTEMPTS);
+  $('#hudAtt').textContent = `${shownAttempt}/${MAX_ATTEMPTS}`;
+  $('#hudPips').innerHTML = pipsHTML(isDrilling ? G.history.length-1 : G.history.length, isDrilling ? G.history.length : (G.phase==='locked'?null:G.attempt));
+  if (isDrilling) { setStatus('run', t('statusDrilling')); return; }
+  const r = lastRes();
+  $('#depthRO').textContent = String(r ? r.depth : 0).padStart(3,'0') + '%';
+  setHeat(r ? r.heat : 0);
+  if (G.phase==='gate' && G.tx && G.tx.start) setStatus('alert', t('statusGate'));
+  else if (r) setStatus(r.primary ? 'bad' : 'ok', haltText(r));
+  else setStatus('idle', t('statusReady'));
+}
+function setStatus(cls, txt){ const s = $('#statusRO'); if (!s) return; s.className = 'status ' + cls; s.textContent = txt; }
+function setHeat(h){ const f = $('#heatFill'); if (f) f.style.width = clamp(h,0,100)+'%'; const v=$('#heatVal'); if (v) v.textContent = Math.round(clamp(h,0,100))+'%'; }
 
-  const sliders = [['s','speed','SPEED'],['p','power','POWER'],['c','cooling','COOLING']].map(([k,key,tag])=>`
+function renderDeck(){
+  const deck = $('#deck'); if (!deck) return;
+  const ph = G.phase;
+  const ctlLocked = isDrilling || ph!=='setup';
+  deck.className = 'deck' + (ph==='gate' && !isDrilling && G.tx && G.tx.start ? ' gating' : '');
+  const sliders = [['s','speed'],['p','power'],['c','cooling']].map(([k,key])=>`
     <div class="slider">
-      <div class="top"><label>${t(key)}<small>${tag}</small></label><div class="val mono" id="val_${k}">${G.sliders[k]}%</div></div>
+      <div class="top"><label>${t(key)}</label><div class="val" id="val_${k}">${G.sliders[k]}%</div></div>
       <div class="rangewrap">
-        <button type="button" class="nudge" data-k="${k}" data-d="-1">−</button>
-        <input type="range" min="0" max="100" step="1" value="${G.sliders[k]}" data-k="${k}" ${phase!=='setup'?'disabled':''}>
-        <button type="button" class="nudge" data-k="${k}" data-d="1">+</button>
+        <button type="button" class="nudge" data-k="${k}" data-d="-1" ${ctlLocked?'disabled':''}>−</button>
+        <input type="range" min="0" max="100" step="1" value="${G.sliders[k]}" data-k="${k}" aria-label="${t(key)}" ${ctlLocked?'disabled':''}>
+        <button type="button" class="nudge" data-k="${k}" data-d="1" ${ctlLocked?'disabled':''}>+</button>
       </div>
-      <div class="scale"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
     </div>`).join('');
-
-  const logRows = G.history.length ? `<table class="log"><thead><tr><th>${t('logN')}</th><th>${t('logS')}</th><th>${t('logP')}</th><th>${t('logC')}</th><th>${t('logD')}</th><th>${t('logR')}</th></tr></thead><tbody>${
-    G.history.map(h=>`<tr class="${h.res.primary?'':'win'}"><td>${h.n}</td><td>${h.v.s}%</td><td>${h.v.p}%</td><td>${h.v.c}%</td><td class="d">${h.res.depth}%</td><td>${t('short_'+(h.res.primary||'WIN'))}</td></tr>`).join('')
-  }</tbody></table>` : `<div class="empty">${t('logEmpty')}</div>`;
-
-  return `<section class="game">
-    <div class="squadbar">
-      <div class="sq"><label>${t('squad')}</label><strong>${sq.name[lang]}</strong></div>
-      <div><label>${t('leadExc')}</label><strong>${t('drHussein')}</strong></div>
-      <div><label>${t('advisor')}</label><strong>${sq.adv[lang].toUpperCase()}</strong></div>
-      <div><label>${t('attempt')}</label>${pipsHTML(used, curAttempt)}</div>
-    </div>
-    <div class="grid">
-      <div class="col">
-        <div class="panel">
-          <div class="ph"><span>${t('crossSection')}</span></div>
-          <canvas id="cv"></canvas>
-          <div class="readouts">
-            <div class="ro"><label>${t('depth')}</label><div class="big" id="depthRO">${String(phase==='debrief'&&last?last.res.depth:0).padStart(3,'0')}%</div></div>
-            <div class="ro"><label>${t('thermal')}</label>
-              <div class="gauge"><div class="fill" id="heatFill" style="width:${phase==='debrief'&&last?last.res.heat:0}%"></div><div class="mark"></div></div>
-            </div>
-            <div class="status ${statusCls}" id="statusRO">${esc(statusTxt)}</div>
-          </div>
-        </div>
-        <div class="panel"><div class="ph"><span>${t('logTitle')}</span></div><div class="pb">${logRows}</div></div>
-      </div>
-      <div class="col">
-        ${phase==='debrief' ? viewTransmission(true) : ''}
-        <div class="panel corner" id="controlsPanel">
-          <div class="ph"><span>${t('controls')}</span></div>
-          <div class="pb">
-            ${sliders}
-            <button class="primary execute" id="execBtn" type="button" ${phase!=='setup'?'disabled':''}>${t('executeN',{n:G.attempt})}</button>
-            ${phase==='debrief' ? `<div class="lockmsg blink">${t('awaitingDecision')}</div>` : ''}
-          </div>
-        </div>
-        ${phase==='setup' && last ? viewTransmission(false) : ''}
-        <div class="panel manual"><div class="ph"><span>${t('manualTitle')}</span></div><div class="pb"><ol>${t('manual').map(m=>`<li>${m}</li>`).join('')}</ol></div></div>
-      </div>
-    </div>
-  </section>`;
+  let execLabel = t('executeN',{n:Math.min(G.attempt,MAX_ATTEMPTS)});
+  if (isDrilling) execLabel = t('drillingLock'); else if (ph==='gate') execLabel = t('gateLock');
+  deck.innerHTML = `
+    <div class="panel ctl"><div class="ph"><span>${t('controls')}</span></div><div class="pb">${sliders}</div></div>
+    <button class="primary execute" id="execBtn" type="button" ${ctlLocked?'disabled':''}>${execLabel}</button>
+    ${viewTx()}`;
+  bindDeck();
+  manageAhmed();
 }
 
 function ahmedRemaining(){
-  if (!G.debriefStart) return AHMED_SECONDS;
-  return AHMED_SECONDS - (Date.now() - G.debriefStart)/1000;
+  if (!G.tx || !G.tx.start) return AHMED_SECONDS;
+  return AHMED_SECONDS - (Date.now() - G.tx.start)/1000;
 }
-
-function viewTransmission(active){
+function viewTx(){
   const sq = SQUADS[G.team];
-  const h = G.history[G.history.length-1];
-  const isAhmed = sq.type === 'ahmed';
+  const fromLine = (re)=> `<div class="from"><span>${t('txFrom')}: <b>${sq.adv[lang].toUpperCase()}</b></span><span>${re}</span></div>`;
+  if (isDrilling || (G.tx && !G.tx.start)){
+    return `<div class="panel tx idle" id="txPanel"><div class="ph"><span>${t('txTitle')}</span></div><div class="pb">
+      ${fromLine('')}<div class="msg wait blink">${t('txReceiving')}</div></div></div>`;
+  }
+  if (!G.tx){
+    return `<div class="panel tx idle" id="txPanel"><div class="ph"><span>${t('txTitle')}</span></div><div class="pb">
+      ${fromLine('')}<div class="msg wait">${esc(t('txWaiting',{adv:sq.adv[lang]}))}</div></div></div>`;
+  }
+  const tx = G.tx, isEvent = tx.kind==='event';
+  const isAhmed = sq.type==='ahmed';
   const rem = isAhmed ? ahmedRemaining() : 99;
   const purged = isAhmed && rem <= 0;
-  const msg = advisorMessage(sq.type, h, lang);
+  const msg = txMessage(sq.type, tx, lang);
   const msgHTML = purged ? `<div class="msg purged">${t('bufferPurged')}</div>` : `<div class="msg" id="txMsg">${esc(msg)}</div>`;
   const timer = (isAhmed && !purged) ? `<div class="timer"><span id="ahmedCount">${t('bufferTimer',{s:Math.ceil(rem)})}</span><div class="tb"><i id="ahmedBar" style="width:${clamp(rem/AHMED_SECONDS*100,0,100)}%"></i></div></div>` : '';
-  if (!active){
-    return `<div class="panel tx prevtx ${isAhmed?'noisy':''}" id="txPanel"><div class="ph"><span>${t('lastTx',{n:h.n})}</span></div><div class="pb">
-      <div class="from"><span>${t('txFrom')}: <b>${sq.adv[lang].toUpperCase()}</b></span></div>${msgHTML}${timer}</div></div>`;
-  }
-  let clar = '';
-  if (G.clarifyAt === h.n){
-    clar = `<div class="q">${t('clarifyQ')}</div><div class="a" id="clarifyBox">${esc(clarifyMessage(sq.type, h, lang))}</div>`;
-  } else {
-    clar = `<button type="button" id="clarifyBtn" ${G.clarifyUsed?'disabled':''}>${G.clarifyUsed?t('clarifyUsedBtn'):t('clarifyBtn')}</button>`;
-  }
-  return `<div class="panel tx ${isAhmed?'noisy':''}" id="txPanel">
-    <div class="ph"><span>${t('txTitle')}</span><span style="flex:0">▮▮▮</span></div>
-    <div class="pb">
-      <div class="from"><span>${t('txFrom')}: <b>${sq.adv[lang].toUpperCase()}</b></span><span>${t('txRe',{n:h.n,d:h.res.depth})}</span></div>
-      ${msgHTML}${timer}
-      <div class="clar">${clar}</div>
-      <div class="decision">
-        <h4>■ ${t('decisionTitle')}</h4>
-        <div class="btns">
-          <button type="button" class="stance" data-s="APL">${t('stanceAPL')}</button>
-          <button type="button" class="stance" data-s="MOD">${t('stanceMOD')}</button>
-          <button type="button" class="stance" data-s="INV">${t('stanceINV')}</button>
-        </div>
-      </div>
-    </div></div>`;
+  let clar;
+  if (G.clarifyFor === txKey(tx)) clar = `<div class="q">${t('clarifyQ')}</div><div class="a" id="clarifyBox">${esc(txClarify(sq.type, tx, lang))}</div>`;
+  else clar = `<button type="button" id="clarifyBtn" ${G.clarifyUsed?'disabled':''}>${G.clarifyUsed?t('clarifyUsedBtn'):t('clarifyBtn')}</button>`;
+  const gate = (G.phase==='gate') ? `<div class="decision"><h4>${t('gateTitle')}</h4><div class="btns">
+      <button type="button" class="stance" data-s="APL">${t('stanceAPL')}</button>
+      <button type="button" class="stance" data-s="MOD">${t('stanceMOD')}</button>
+      <button type="button" class="stance" data-s="INV">${t('stanceINV')}</button></div></div>` : '';
+  const re = isEvent ? t('txReEvent') : t('txRe',{n:tx.n, d:G.history[tx.n-1].res.depth});
+  return `<div class="panel tx ${isEvent?'emergency':''} ${isAhmed?'noisy':''}" id="txPanel">
+    <div class="ph"><span>${isEvent ? t('txEmergency') : t('txTitle')}</span></div>
+    <div class="pb">${fromLine(re)}${msgHTML}${timer}<div class="clar">${clar}</div>${gate}</div></div>`;
 }
 
 function viewLocked(){
@@ -957,303 +1023,732 @@ function viewLocked(){
   </div></section>`;
 }
 
-function renderEventOverlay(){
-  const ml = $('#modalLayer');
-  const ex = $('#eventOverlay');
-  if (route==='game' && G && G.phase==='event'){
-    const html = `<div class="event"><div class="stripes"></div><div class="in">
-        <h2>${t('eventTitle')}</h2><p>${t('eventText')}</p>
-        <button class="primary" id="eventAck" type="button">${t('eventAck')}</button>
-      </div><div class="stripes"></div></div>`;
-    let ov = ex;
-    if (!ov){ ov = document.createElement('div'); ov.className='overlay'; ov.id='eventOverlay'; ml.appendChild(ov); }
-    ov.innerHTML = html;
-    $('#eventAck').onclick = ()=>{ G.phase='setup'; saveGame(); ov.remove(); render(); };
-  } else if (ex) ex.remove();
+function openRules(){
+  if ($('#rulesOverlay')) return;
+  const ov = document.createElement('div'); ov.className='overlay'; ov.id='rulesOverlay';
+  ov.innerHTML = `<div class="rules"><div class="ph" style="display:flex;padding:10px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:13px;letter-spacing:.12em;color:var(--gold);background:var(--panel2)">■ ${t('rulesTitle')}</div>
+    <div class="pb"><ol>${t('manual').map(m=>`<li>${m}</li>`).join('')}</ol></div>
+    <div class="foot"><button type="button" class="gold" id="rulesClose">${t('close')}</button></div></div>`;
+  $('#modalLayer').appendChild(ov);
+  $('#rulesClose').onclick = ()=> ov.remove();
+  ov.addEventListener('click', e=>{ if (e.target===ov) ov.remove(); });
 }
+$('#rulesBtn').addEventListener('click', openRules);
 
 /* =========================================================
-   GAME BINDINGS
+   GAME FLOW
    ========================================================= */
-function bindGame(){
-  $$('input[type=range]').forEach(r=>{
+function bindDeck(){
+  $$('#deck input[type=range]').forEach(r=>{
     r.addEventListener('input', ()=>{
       const k = r.dataset.k; G.sliders[k] = Number(r.value);
       $('#val_'+k).textContent = r.value + '%'; saveGame();
     });
   });
-  $$('.nudge').forEach(b=>{
-    if (G.phase!=='setup') b.disabled = true;
-    b.addEventListener('click', ()=>{
-      if (G.phase!=='setup' || isDrilling) return;
-      const k=b.dataset.k; G.sliders[k] = clamp(G.sliders[k] + Number(b.dataset.d), 0, 100);
-      $(`input[data-k="${k}"]`).value = G.sliders[k]; $('#val_'+k).textContent = G.sliders[k]+'%'; saveGame();
-    });
-  });
+  $$('#deck .nudge').forEach(b=> b.addEventListener('click', ()=>{
+    if (G.phase!=='setup' || isDrilling) return;
+    const k=b.dataset.k; G.sliders[k] = clamp(G.sliders[k] + Number(b.dataset.d), 0, 100);
+    $(`#deck input[data-k="${k}"]`).value = G.sliders[k]; $('#val_'+k).textContent = G.sliders[k]+'%'; saveGame();
+  }));
   const ex = $('#execBtn'); if (ex) ex.addEventListener('click', executeDrill);
   const cb = $('#clarifyBtn');
   if (cb) cb.addEventListener('click', ()=>{
-    if (G.clarifyUsed) return;
-    G.clarifyUsed = true; G.clarifyAt = G.history[G.history.length-1].n; saveGame(); render();
+    if (G.clarifyUsed || !G.tx) return;
+    G.clarifyUsed = true; G.clarifyFor = txKey(G.tx); saveGame(); renderDeck();
+    const box = $('#clarifyBox'); if (box && box.scrollIntoView) box.scrollIntoView({block:'nearest'});
     if (SQUADS[G.team].type==='ahmed'){
-      setTimeout(()=>{ const box=$('#clarifyBox'); if (box) spawnPopup(box, 4, 0); flickerBurst(500); }, 350);
+      setTimeout(()=>{ const b=$('#clarifyBox'); if (b) spawnPopup(b, 4, 0, false); flickerBurst(500); }, 300);
     }
   });
-  $$('.stance').forEach(b=> b.addEventListener('click', ()=> chooseStance(b.dataset.s)));
+  $$('#deck .stance').forEach(b=> b.addEventListener('click', ()=> chooseStance(b.dataset.s)));
 }
 
 function chooseStance(code){
-  if (G.phase!=='debrief') return;
-  const last = G.history[G.history.length-1];
-  last.stance = code;
-  G.attempt = last.n + 1;
-  G.phase = G.attempt === 4 ? 'event' : 'setup';
-  saveGame(); render();
-  window.scrollTo({top:0, behavior:'smooth'});
+  if (G.phase!=='gate') return;
+  G.stance = code;
+  G.phase = 'setup';
+  saveGame(); renderStage(); renderDeck();
 }
 
 function executeDrill(){
   if (isDrilling || G.phase!=='setup') return;
   const v = {...G.sliders}, n = G.attempt;
   const res = simulate(v, n);
-  G.history.push({n, v, res, stance:null});
+  G.history.push({n, v, res});
   const done = res.depth >= 100 || n >= MAX_ATTEMPTS;
-  G.phase = done ? 'locked' : 'debrief';
-  G.debriefStart = null;
+  const triggersEvent = !done && n === EVENT_ATTEMPT - 1;
+  if (!done){
+    G.attempt = n + 1;
+    G.phase = triggersEvent ? 'gate' : 'setup';
+    G.tx = { kind: triggersEvent ? 'event' : 'report', n, start: null };
+  } else { G.phase = 'locked'; holdLock = true; }
   saveGame();
   isDrilling = true;
-  $$('#controlsPanel input, #controlsPanel button').forEach(e=> e.disabled = true);
-  const lm = document.createElement('div'); lm.className='lockmsg blink'; lm.textContent = t('drillingLock');
-  $('#controlsPanel .pb').appendChild(lm);
-  const st = $('#statusRO'); st.className='status run'; st.textContent = t('statusDrilling');
-  const cvEl = $('#cv'); if (cvEl && cvEl.scrollIntoView && window.innerWidth < 960) cvEl.scrollIntoView({behavior:'smooth', block:'center'});
-  animateDrill(res, n, ()=>{
+  clearNoise();
+  renderStage(); renderDeck();
+  engineDrill(v, res, n, triggersEvent, ()=>{
     isDrilling = false;
-    const st2 = $('#statusRO');
-    if (st2){ st2.className = 'status ' + (res.primary ? 'bad' : 'ok'); st2.textContent = haltText(res); }
-    if (done){ setTimeout(()=>{ clearNoise(); render(); window.scrollTo(0,0); }, 2800); }
-    else {
-      G.debriefStart = Date.now(); saveGame();
-      setTimeout(()=>{ render(); const tp=$('#txPanel'); if (tp) tp.scrollIntoView({behavior:'smooth', block:'start'}); }, 900);
+    if (done){
+      renderStage();
+      setTimeout(()=>{ holdLock = false; clearNoise(); render(); }, 3200);
+      return;
+    }
+    if (triggersEvent){
+      triggerEvent();
+      setTimeout(()=>{ G.tx.start = Date.now(); saveGame(); renderStage(); renderDeck(); }, 1500);
+    } else {
+      G.tx.start = Date.now(); saveGame(); renderStage(); renderDeck();
     }
   });
 }
 
 /* =========================================================
-   CANVAS
+   CANVAS ENGINE — continuous requestAnimationFrame scene
    ========================================================= */
 function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
-let bgCache = null;
-function geom(W,H){ const y0 = 78, yB = H - 26; return { y0, yB, y:d=> y0 + d/100*(yB-y0), cx: W*0.5 }; }
+const ENG = { on:false };
+const DESC = 135/5600;   // depth-% per ms at rate 1.0 (~5.6 s for a full run)
 
-function buildBackground(W,H,dpr,magma){
-  const c = document.createElement('canvas'); c.width = W*dpr; c.height = H*dpr;
+function makeGeo(W,H){
+  const y0 = Math.round(clamp(H*0.24, 70, 175));
+  const yB = Math.round(H*0.87);
+  const cx = Math.round(W*0.5);
+  const towerH = Math.min(124, y0 - 20);
+  return {W, H, y0, yB, cx, towerH, y: d=> y0 + d/100*(yB-y0)};
+}
+function parkDepth(){ const g = ENG.geo; return g ? -6*100/(g.yB-g.y0) : -3; }
+
+function engineInit(){
+  engineStop();
+  const cv = $('#cv'); if (!cv) return;
+  ENG.cv = cv; ENG.ctx = cv.getContext('2d');
+  ENG.particles = []; ENG.rot = 0; ENG.piston = 0; ENG.heat = 0; ENG.steamAcc = 0;
+  ENG.label = null; ENG.eventStart = null; ENG.eventHold = false;
+  ENG.shakeUntil = 0; ENG.strobeUntil = 0; ENG.bannerUntil = 0; ENG.flareAt = 0;
+  ENG.drill = { d: -3, mode:'idle' };
+  ENG.last = performance.now();
+  engineResize();
+  ENG.drill.d = parkDepth();
+  ENG.ro = new ResizeObserver(()=> engineResize());
+  ENG.ro.observe(cv);
+  ENG.on = true;
+  ENG.raf = requestAnimationFrame(engineTick);
+}
+function engineStop(){
+  if (ENG.raf) cancelAnimationFrame(ENG.raf);
+  if (ENG.ro) ENG.ro.disconnect();
+  ENG.on = false; ENG.raf = null; ENG.ro = null;
+}
+function engineResize(){
+  const cv = ENG.cv; if (!cv) return;
+  const W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+  ENG.dpr = dpr; ENG.geo = makeGeo(W,H);
+  ENG.bg = buildBg(ENG.geo, dpr);
+  ENG.paths = buildPaths(ENG.geo);
+  if (ENG.drill && ENG.drill.mode==='idle') ENG.drill.d = parkDepth();
+}
+function evProgress(now){
+  if (ENG.eventHold) return 0;
+  if (ENG.eventStart) return clamp((now - ENG.eventStart)/2400, 0, 1);
+  return eventActive() ? 1 : 0;
+}
+function triggerEvent(){
+  const now = performance.now();
+  ENG.eventHold = false; ENG.eventStart = now;
+  ENG.shakeUntil = now + 300; ENG.strobeUntil = now + 1500; ENG.bannerUntil = now + 4200;
+  const gw = $('#gamewrap'); if (gw){ gw.classList.remove('shake'); void gw.offsetWidth; gw.classList.add('shake'); setTimeout(()=>gw.classList.remove('shake'), 320); }
+  flickerBurst(260);
+}
+function engineDrill(v, res, n, holdEvent, done){
+  const D = ENG.drill;
+  if (!ENG.on || !ENG.geo){ done(); return; }
+  ENG.eventHold = !!holdEvent;
+  Object.assign(D, { mode:'down', d: parkDepth(), target: res.depth, v, res, n, onDone: done, doneFired:false, event: isEventAttempt(n) });
+  ENG.label = null;
+}
+
+/* ---------- static background (cached) ---------- */
+function buildBg(g, dpr){
+  const {W,H} = g;
+  const c = document.createElement('canvas'); c.width = Math.round(W*dpr); c.height = Math.round(H*dpr);
   const x = c.getContext('2d'); x.scale(dpr,dpr);
-  const g = geom(W,H), rnd = mulberry32(2026);
+  const R = mulberry32(4242);
   // sky
-  const sky = x.createLinearGradient(0,0,0,g.y0); sky.addColorStop(0,'#05070b'); sky.addColorStop(1,'#141c2b');
-  x.fillStyle = sky; x.fillRect(0,0,W,g.y0);
-  // layers
-  LAYERS.forEach((L,i)=>{
-    const top = g.y(L.from), bot = i===LAYERS.length-1 ? H : g.y(L.to);
-    x.fillStyle = L.col; x.fillRect(0, top, W, bot-top);
-    x.strokeStyle = 'rgba(0,0,0,.55)'; x.lineWidth = 1; x.beginPath(); x.moveTo(0,top+.5); x.lineTo(W,top+.5); x.stroke();
-    // textures
-    x.save(); x.beginPath(); x.rect(0,top,W,bot-top); x.clip();
-    if (L.k==='topsoil'){ for(let j=0;j<W*.5;j++){ x.fillStyle = rnd()<.5?'#4f3a2a':'#2b1e15'; x.fillRect(rnd()*W, top+rnd()*(bot-top), 2, 2); } }
-    if (L.k==='limestone'){ x.strokeStyle='rgba(255,255,240,.10)'; for(let j=0;j<W*.12;j++){ const yy=top+rnd()*(bot-top), xx=rnd()*W; x.beginPath(); x.moveTo(xx,yy); x.lineTo(xx+10+rnd()*30,yy); x.stroke(); }
-      x.strokeStyle='rgba(0,0,0,.25)'; for(let k=1;k<4;k++){ const yy=top+(bot-top)*k/4; x.beginPath(); x.moveTo(0,yy); x.lineTo(W,yy+ (rnd()*6-3)); x.stroke(); } }
-    if (L.k==='basalt'){ x.strokeStyle='rgba(148,163,184,.13)'; const cols = Math.ceil(W/26);
-      for(let j=0;j<=cols;j++){ const xx=j*26+rnd()*6; x.beginPath(); x.moveTo(xx,top); x.lineTo(xx+(rnd()*8-4),bot); x.stroke(); }
-      for(let j=0;j<W*.08;j++){ const xx=Math.floor(rnd()*cols)*26, yy=top+rnd()*(bot-top); x.beginPath(); x.moveTo(xx,yy); x.lineTo(xx+26,yy+(rnd()*6-3)); x.stroke(); } }
-    if (L.k==='magma'){ for(let j=0;j<W*.25;j++){ x.fillStyle = `rgba(${180+rnd()*70|0},${40+rnd()*50|0},20,${.10+rnd()*.15})`; x.fillRect(rnd()*W, top+rnd()*(bot-top), 3, 2); } }
-    if (L.k==='vault'){ x.strokeStyle='rgba(16,185,129,.08)'; for(let yy=top;yy<bot;yy+=8){ x.beginPath(); x.moveTo(0,yy); x.lineTo(W,yy); x.stroke(); } }
-    x.restore();
-  });
-  // magma pocket
-  const mx = W*0.78, my = g.y(78);
-  const rg = x.createRadialGradient(mx,my,4,mx,my,magma?90:60);
-  rg.addColorStop(0,'rgba(255,170,40,.95)'); rg.addColorStop(.35,'rgba(234,88,12,.75)'); rg.addColorStop(1,'rgba(127,29,29,0)');
-  x.fillStyle = rg; x.beginPath(); x.ellipse(mx,my,magma?95:65,magma?34:24,0,0,Math.PI*2); x.fill();
-  x.fillStyle='#fdba74'; x.font='bold 10px Consolas,monospace'; x.textAlign='center';
-  x.fillText(t('cvMagma'), mx, my+ (magma?48:38));
-  if (magma){
-    // vent channel toward the drill path
-    x.strokeStyle='rgba(249,115,22,.9)'; x.lineWidth=5; x.beginPath();
-    x.moveTo(mx-40,my-10); x.bezierCurveTo(W*.66,g.y(70),W*.6,g.y(58),g.cx+14,g.y(50)); x.stroke();
-    x.strokeStyle='rgba(254,215,170,.9)'; x.lineWidth=1.5; x.stroke();
-    x.lineWidth=1; x.fillStyle='#fb923c'; x.font='bold 11px Consolas,monospace';
-    x.fillText('▲ '+t('cvVent'), W*.70, g.y(60));
-  }
-  // vault target zone
-  const vt = g.y(90), vb = g.y(100)+12;
-  x.save(); x.setLineDash([6,4]); x.strokeStyle='#10b981'; x.lineWidth=2; x.strokeRect(W*.18, vt, W*.64, vb-vt); x.restore();
-  x.fillStyle='#10b981'; x.font='bold 10px Consolas,monospace'; x.textAlign='center';
-  x.fillText(t('cvTarget'), g.cx, vt-5);
-  // treasure
-  const ty = g.y(100);
-  const tg = x.createRadialGradient(g.cx,ty,2,g.cx,ty,60); tg.addColorStop(0,'rgba(234,179,8,.85)'); tg.addColorStop(1,'rgba(234,179,8,0)');
-  x.fillStyle=tg; x.fillRect(g.cx-70,ty-50,140,80);
-  x.fillStyle='#a16207'; x.fillRect(g.cx-26,ty-4,52,20); x.fillStyle='#eab308'; x.fillRect(g.cx-26,ty-12,52,9);
-  x.fillStyle='#111'; x.fillRect(g.cx-4,ty-6,8,10); x.strokeStyle='#fde047'; x.strokeRect(g.cx-26,ty-12,52,28);
-  // depth scale
-  x.textAlign = lang==='ar' ? 'right':'left';
-  const sx = lang==='ar' ? W-6 : 6;
-  for (let d=0; d<=100; d+=10){
-    const yy = g.y(d);
-    x.strokeStyle='rgba(241,245,249,.6)'; x.beginPath();
-    if (lang==='ar'){ x.moveTo(W,yy); x.lineTo(W-10,yy);} else { x.moveTo(0,yy); x.lineTo(10,yy); }
-    x.stroke();
-    x.fillStyle='rgba(241,245,249,.75)'; x.font='10px Consolas,monospace';
-    x.fillText(d+'%', lang==='ar' ? W-14 : 14, yy+3);
-  }
-  // layer labels
-  x.font='bold 10px Consolas,monospace'; x.textAlign = lang==='ar' ? 'left':'right';
-  LAYERS.forEach(L=>{ x.fillStyle='rgba(241,245,249,.55)'; x.fillText(t('L_'+L.k), lang==='ar' ? 8 : W-8, g.y(L.from)+14); });
-  // surface line
-  x.fillStyle='#c8102e'; x.fillRect(0,g.y0-2,W,3);
-  // rig (derrick)
-  const cx = g.cx, base = g.y0-2;
-  x.strokeStyle='#c8102e'; x.lineWidth=2.5;
-  x.beginPath(); x.moveTo(cx-26,base); x.lineTo(cx-5,base-58); x.lineTo(cx+5,base-58); x.lineTo(cx+26,base); x.stroke();
-  x.lineWidth=1.2; x.strokeStyle='#ef4444';
-  for (let k=0;k<4;k++){ const yy=base-k*14, w=26-k*5.3, yy2=base-(k+1)*14, w2=26-(k+1)*5.3;
-    x.beginPath(); x.moveTo(cx-w,yy); x.lineTo(cx+w2,yy2); x.moveTo(cx+w,yy); x.lineTo(cx-w2,yy2); x.moveTo(cx-w2,yy2); x.lineTo(cx+w2,yy2); x.stroke(); }
-  x.fillStyle='#eab308'; x.fillRect(cx-12,base-64,24,6);
-  x.fillStyle='#1f2937'; x.fillRect(cx-40,base-10,80,10); x.strokeStyle='#eab308'; x.lineWidth=1; x.strokeRect(cx-40,base-10,80,10);
-  // HTU flag
-  x.strokeStyle='#cbd5e1'; x.beginPath(); x.moveTo(cx+5,base-64); x.lineTo(cx+5,base-76); x.stroke();
-  x.fillStyle='#c8102e'; x.fillRect(cx+5,base-76,22,10); x.fillStyle='#fff'; x.font='bold 7px Consolas,monospace'; x.textAlign='center'; x.fillText('HTU',cx+16,base-68.5);
-  // Dr. Hussein figure
-  const fx = cx-66, fy = base;
-  x.strokeStyle='#e2e8f0'; x.lineWidth=2;
-  x.beginPath(); x.moveTo(fx,fy-22); x.lineTo(fx,fy-10); x.moveTo(fx,fy-10); x.lineTo(fx-5,fy); x.moveTo(fx,fy-10); x.lineTo(fx+5,fy);
-  x.moveTo(fx,fy-19); x.lineTo(fx+9,fy-14); x.moveTo(fx,fy-19); x.lineTo(fx-7,fy-13); x.stroke();
-  x.fillStyle='#e2e8f0'; x.fillRect(fx-4,fy-31,8,8);
-  x.fillStyle='#eab308'; x.fillRect(fx-6,fy-34,12,4);
-  x.fillStyle='#eab308'; x.font='bold 9px Consolas,monospace'; x.textAlign='center'; x.fillText(t('drHussein'), fx, fy-40);
-  x.fillStyle='rgba(148,163,184,.8)'; x.font='9px Consolas,monospace'; x.fillText(t('cvSurface'), cx+70, base-6);
+  let gr = x.createLinearGradient(0,0,0,g.y0);
+  gr.addColorStop(0,'#03050a'); gr.addColorStop(.6,'#0b1120'); gr.addColorStop(1,'#26101a');
+  x.fillStyle = gr; x.fillRect(0,0,W,g.y0);
+  for (let i=0;i<W*0.12;i++){ x.fillStyle = `rgba(255,255,255,${.15+R()*.5})`; x.fillRect(R()*W, R()*g.y0*.55, 1, 1); }
+  const hg = x.createRadialGradient(W*.5,g.y0,10,W*.5,g.y0,W*.7);
+  hg.addColorStop(0,'rgba(200,16,46,.30)'); hg.addColorStop(1,'rgba(200,16,46,0)');
+  x.fillStyle = hg; x.fillRect(0,0,W,g.y0);
+  drawCampus(x,g,R);
+  drawStrata(x,g,R);
+  drawVaultStatic(x,g);
+  drawTower(x,g);
+  drawConsole(x,g);
   return c;
 }
 
-function setupCanvas(){
-  const cv = $('#cv'); if (!cv) return null;
-  const dpr = Math.min(window.devicePixelRatio||1, 2);
-  const W = cv.clientWidth, H = cv.clientHeight;
-  cv.width = W*dpr; cv.height = H*dpr;
-  const ctx = cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
-  const magma = G.attempt >= 4 || G.history.some(h=>h.n>=4);
-  bgCache = buildBackground(W,H,dpr,magma);
-  return {cv, ctx, W, H, dpr};
+function drawCampus(x,g,R){
+  const {W} = g, b = g.y0 - 4;
+  // far skyline
+  x.fillStyle = '#0a0f1c';
+  for (let X=0; X<W; ){ const w = 18+R()*40, h = 10+R()*Math.min(36, g.y0*.3); x.fillRect(X, b-h, w, h); X += w; }
+  // near campus buildings (keep clear of the rig)
+  const avoidL = g.cx - 150, avoidR = g.cx + 70;
+  let X = -10;
+  while (X < W){
+    const w = 40+R()*60, h = 22+R()*Math.min(48, g.y0*.42);
+    if (X + w > avoidL && X < avoidR){ X = avoidR + 6; continue; }
+    x.fillStyle = '#111827'; x.fillRect(X, b-h, w, h);
+    x.fillStyle = '#1e293b'; x.fillRect(X, b-h, w, 2);
+    // windows
+    for (let wy = b-h+7; wy < b-6; wy += 8) for (let wx = X+5; wx < X+w-6; wx += 8){
+      if (R() < .38){ x.fillStyle = R()<.7 ? 'rgba(234,179,8,.75)' : 'rgba(186,230,253,.55)'; x.fillRect(wx, wy, 4, 3); }
+    }
+    // rooftop details
+    if (R() < .5){ x.fillStyle='#1f2937'; x.fillRect(X+w*.3, b-h-6, 8, 6); }
+    if (R() < .35){ x.strokeStyle='#334155'; x.beginPath(); x.moveTo(X+w*.75, b-h); x.lineTo(X+w*.75, b-h-14); x.stroke(); }
+    X += w + 4 + R()*10;
+  }
+  // HTU landmark (main hall with sign)
+  const hx = Math.min(W-118, avoidR + 24), hw = 104, hh = Math.min(56, g.y0*.5);
+  if (hx > avoidR && hx + hw < W){
+    x.fillStyle = '#131c2e'; x.fillRect(hx, b-hh, hw, hh);
+    x.fillStyle = '#c8102e'; x.fillRect(hx, b-hh, hw, 3);
+    for (let i=0;i<6;i++){ x.fillStyle='#0b1220'; x.fillRect(hx+8+i*16, b-hh+10, 6, hh-14); x.fillStyle='rgba(234,179,8,.5)'; x.fillRect(hx+8+i*16, b-hh+12, 6, 3); }
+    x.fillStyle = '#c8102e'; x.fillRect(hx+hw/2-20, b-hh-14, 40, 12);
+    x.fillStyle = '#fff'; x.font = 'bold 9px Consolas,monospace'; x.textAlign='center'; x.fillText('HTU', hx+hw/2, b-hh-5);
+  }
+  // ground
+  x.fillStyle = '#1c2230'; x.fillRect(0, g.y0-5, W, 5);
+  x.fillStyle = '#c8102e'; x.fillRect(0, g.y0-1, W, 2);
 }
 
-function drawFrame(S, depth, opts){
-  const {ctx,W,H} = S; const g = geom(W,H);
-  ctx.clearRect(0,0,W,H);
-  ctx.drawImage(bgCache, 0, 0, W, H);
-  // previous attempt markers
-  G.history.forEach(h=>{
-    if (opts && opts.skipN === h.n) return;
-    const yy = g.y(h.res.depth);
-    ctx.strokeStyle = h.res.primary ? 'rgba(234,179,8,.7)' : '#10b981'; ctx.lineWidth=1;
-    ctx.beginPath(); ctx.moveTo(g.cx+12,yy); ctx.lineTo(g.cx+46,yy); ctx.stroke();
-    ctx.fillStyle = h.res.primary ? 'rgba(234,179,8,.9)' : '#10b981'; ctx.font='bold 10px Consolas,monospace'; ctx.textAlign='left';
-    ctx.fillText(`A${h.n} ${h.res.depth}%`, g.cx+50, yy+3);
-  });
-  // borehole + shaft
-  const tipY = g.y(depth);
-  ctx.fillStyle='rgba(0,0,0,.55)'; ctx.fillRect(g.cx-7, g.y0, 14, tipY-g.y0);
-  ctx.fillStyle='#94a3b8'; ctx.fillRect(g.cx-3, g.y0-50, 6, tipY-g.y0+50-10);
-  ctx.fillStyle='#475569';
-  const phase = opts && opts.phase || 0;
-  for (let yy = g.y0-50 + (phase%12); yy < tipY-12; yy += 12) ctx.fillRect(g.cx-3, yy, 6, 2);
-  // heat glow
-  const heat = opts && opts.heat || 0;
-  if (heat > 0){
-    const r = 14 + heat*.28;
-    const gg = ctx.createRadialGradient(g.cx,tipY,2,g.cx,tipY,r);
-    const red = heat>70;
-    gg.addColorStop(0, red?'rgba(239,68,68,.85)':'rgba(234,179,8,.7)'); gg.addColorStop(1,'rgba(239,68,68,0)');
-    ctx.fillStyle=gg; ctx.fillRect(g.cx-r,tipY-r,r*2,r*2);
+function drawStrata(x,g,R){
+  const {W,H} = g, Y = g.y;
+  // 1. topsoil & sand
+  let top = g.y0+1, bot = Y(15);
+  let gr = x.createLinearGradient(0,top,0,bot);
+  gr.addColorStop(0,'#c9a063'); gr.addColorStop(.18,'#a9824c'); gr.addColorStop(1,'#715331');
+  x.fillStyle = gr; x.fillRect(0,top,W,bot-top);
+  const lines = Math.max(6, Math.round((bot-top)/4));
+  for (let i=0;i<lines;i++){
+    const yy = top + (i+.5)*(bot-top)/lines;
+    x.strokeStyle = i%2 ? 'rgba(70,45,20,.35)' : 'rgba(240,215,170,.14)'; x.lineWidth = 1; x.beginPath();
+    for (let X=0; X<=W; X+=8){ const v = yy + Math.sin(X*0.025 + i*1.7)*1.6; X ? x.lineTo(X,v) : x.moveTo(X,v); }
+    x.stroke();
   }
-  // bit
-  ctx.fillStyle='#eab308';
-  ctx.beginPath(); ctx.moveTo(g.cx-9,tipY-12); ctx.lineTo(g.cx+9,tipY-12); ctx.lineTo(g.cx,tipY+4); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle='#111'; ctx.lineWidth=1.5; const sh = (phase*1.7)%8;
-  ctx.beginPath(); ctx.moveTo(g.cx-7+sh,tipY-11); ctx.lineTo(g.cx-2+sh*.4,tipY-1); ctx.stroke();
+  for (let i=0;i<W*0.7;i++){ x.fillStyle = R()<.5 ? 'rgba(70,45,22,.55)' : 'rgba(235,205,150,.35)'; x.fillRect(R()*W, top+R()*(bot-top), 1+(R()*2|0), 1+(R()*2|0)); }
+  // 2. fractured limestone blocks (slate blue)
+  top = bot; bot = Y(40);
+  x.fillStyle = '#26303f'; x.fillRect(0,top,W,bot-top);
+  for (let yy = top; yy < bot; ){
+    const rh = Math.min(bot-yy, 11 + R()*11);
+    for (let X = -R()*40; X < W; ){
+      const bw = 26 + R()*48;
+      x.fillStyle = `hsl(${210+R()*8},${18+R()*10}%,${26+R()*11}%)`;
+      x.fillRect(X+1, yy+1, bw-2, rh-2);
+      x.fillStyle = 'rgba(210,225,255,.10)'; x.fillRect(X+1, yy+1, bw-2, 1);
+      x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(X+1, yy+rh-2, bw-2, 1);
+      if (R() < .35){
+        x.strokeStyle = 'rgba(8,12,20,.8)'; x.lineWidth = 1; x.beginPath();
+        let px = X + 4 + R()*(bw-8), py = yy+1; x.moveTo(px,py);
+        for (let k=0;k<3;k++){ px += (R()-.5)*10; py = Math.min(yy+rh-1, py + rh/3); x.lineTo(px,py); }
+        x.stroke();
+      }
+      X += bw;
+    }
+    yy += rh;
+  }
+  // 3. dense basalt core (charcoal, columnar joints, mineral flecks)
+  top = bot; bot = Y(70);
+  gr = x.createLinearGradient(0,top,0,bot); gr.addColorStop(0,'#24262d'); gr.addColorStop(1,'#141519');
+  x.fillStyle = gr; x.fillRect(0,top,W,bot-top);
+  const colW = 22;
+  for (let i=0; i<=W/colW+1; i++){
+    const xx = i*colW + (R()-.5)*6;
+    x.strokeStyle = 'rgba(0,0,0,.55)'; x.lineWidth = 1.2; x.beginPath(); x.moveTo(xx, top);
+    for (let yy=top; yy<bot; yy+=14) x.lineTo(xx + (R()-.5)*4, yy+14);
+    x.stroke();
+    x.strokeStyle = 'rgba(148,163,184,.10)'; x.beginPath(); x.moveTo(xx+1.5, top); x.lineTo(xx+1.5, bot); x.stroke();
+    for (let yy = top + R()*20; yy < bot; yy += 18 + R()*26){ x.strokeStyle='rgba(0,0,0,.5)'; x.beginPath(); x.moveTo(xx, yy); x.lineTo(xx+colW, yy + (R()-.5)*5); x.stroke(); }
+  }
+  const fleck = ['rgba(190,200,215,.85)','rgba(214,180,90,.8)','rgba(120,150,175,.7)','rgba(255,255,255,.6)'];
+  for (let i=0;i<W*0.9;i++){ x.fillStyle = fleck[R()*fleck.length|0]; x.fillRect(R()*W, top+R()*(bot-top), R()<.8?1:2, 1); }
+  // 4. deep magma pocket zone (70% → bottom)
+  top = bot; bot = H;
+  gr = x.createLinearGradient(0,top,0,bot); gr.addColorStop(0,'#2a100a'); gr.addColorStop(.5,'#3a1409'); gr.addColorStop(1,'#1a0906');
+  x.fillStyle = gr; x.fillRect(0,top,W,bot-top);
+  for (let i=0;i<W*0.08;i++){
+    x.fillStyle = `rgba(0,0,0,${.15+R()*.25})`;
+    const bx = R()*W, by = top + R()*(bot-top), bs = 4 + R()*14;
+    x.beginPath(); x.moveTo(bx,by-bs*.5); x.lineTo(bx+bs,by-bs*.2); x.lineTo(bx+bs*.7,by+bs*.5); x.lineTo(bx-bs*.3,by+bs*.3); x.closePath(); x.fill();
+  }
+  for (let i=0;i<W*0.25;i++){ x.fillStyle = `rgba(${200+R()*55|0},${60+R()*60|0},20,${.08+R()*.15})`; x.fillRect(R()*W, top+R()*(bot-top), 2, 1); }
+  // layer seams
+  [15,40,70].forEach(d=>{ x.fillStyle='rgba(0,0,0,.6)'; x.fillRect(0, Y(d)-1, W, 2); });
+}
+
+function vaultBox(g){
+  const vx0 = Math.round(g.W*.2), vx1 = Math.round(g.W*.8), rt = g.y(95), cb = g.H - 3;
+  return {vx0, vx1, rt, cb, mid: (g.yB + cb)/2};
+}
+function drawVaultStatic(x,g){
+  const V = vaultBox(g);
+  // armored roof (95-100%)
+  x.fillStyle = '#4c0a16'; x.fillRect(V.vx0, V.rt, V.vx1-V.vx0, g.yB-V.rt);
+  for (let X = V.vx0; X < V.vx1; X += 24){ x.fillStyle='rgba(0,0,0,.4)'; x.fillRect(X, V.rt, 1, g.yB-V.rt); x.fillStyle='#eab308'; x.fillRect(X+4, V.rt+2, 2, 2); }
+  // chamber interior
+  const gr = x.createLinearGradient(0,g.yB,0,V.cb); gr.addColorStop(0,'#1a0509'); gr.addColorStop(1,'#2e0a12');
+  x.fillStyle = gr; x.fillRect(V.vx0+3, g.yB, V.vx1-V.vx0-6, V.cb-g.yB);
+  for (let X = V.vx0+10; X < V.vx1-10; X += 18){ x.fillStyle='rgba(200,16,46,.18)'; x.fillRect(X, g.yB+4, 8, V.cb-g.yB-8); }
+  // gold frame + rivets
+  x.strokeStyle = '#eab308'; x.lineWidth = 2; x.strokeRect(V.vx0+1, V.rt+1, V.vx1-V.vx0-2, V.cb-V.rt-1);
+  x.fillStyle = '#eab308'; x.fillRect(V.vx0, g.yB-1, V.vx1-V.vx0, 2);
+  // entry hatch
+  x.fillStyle = '#111'; x.fillRect(g.cx-11, V.rt, 22, g.yB-V.rt);
+  x.strokeStyle = '#facc15'; x.lineWidth = 1; x.strokeRect(g.cx-11.5, V.rt+.5, 23, g.yB-V.rt);
+}
+
+function drawTower(x,g){
+  const cx = g.cx, b = g.y0 - 5, h = g.towerH, wB = 36, wT = 12, lv = 5;
+  // base platform
+  x.fillStyle = '#1f2937'; x.fillRect(cx-54, b-7, 108, 7);
+  x.fillStyle = '#eab308'; for (let i=0;i<10;i++) x.fillRect(cx-54+i*11, b-7, 5, 2);
+  // braces
+  x.strokeStyle = '#64748b'; x.lineWidth = 1;
+  for (let i=0;i<lv;i++){
+    const y1 = b-7 - (h-7)*i/lv, y2 = b-7 - (h-7)*(i+1)/lv, w1 = wB-(wB-wT)*i/lv, w2 = wB-(wB-wT)*(i+1)/lv;
+    x.beginPath(); x.moveTo(cx-w1,y1); x.lineTo(cx+w2,y2); x.moveTo(cx+w1,y1); x.lineTo(cx-w2,y2); x.moveTo(cx-w2,y2); x.lineTo(cx+w2,y2); x.stroke();
+  }
+  // legs
+  x.strokeStyle = '#a3b1c2'; x.lineWidth = 3;
+  x.beginPath(); x.moveTo(cx-wB, b-7); x.lineTo(cx-wT, b-h); x.moveTo(cx+wB, b-7); x.lineTo(cx+wT, b-h); x.stroke();
+  x.strokeStyle = '#c8102e'; x.lineWidth = 3;
+  x.beginPath(); x.moveTo(cx-wB, b-7); x.lineTo(cx-wB+4, b-20); x.moveTo(cx+wB, b-7); x.lineTo(cx+wB-4, b-20); x.stroke();
+  // crown block + pulley
+  x.fillStyle = '#334155'; x.fillRect(cx-18, b-h-10, 36, 10);
+  x.strokeStyle = '#eab308'; x.lineWidth = 1.5; x.strokeRect(cx-18, b-h-10, 36, 10);
+  x.fillStyle = '#0f172a'; x.beginPath(); x.arc(cx+9, b-h-5, 4, 0, Math.PI*2); x.fill();
+  x.strokeStyle = '#cbd5e1'; x.lineWidth = 1; x.stroke();
+  // wellhead
+  x.fillStyle = '#475569'; x.fillRect(cx-15, b-14, 30, 7); x.fillStyle='#c8102e'; x.fillRect(cx-15, b-14, 30, 2);
+}
+
+function drawConsole(x,g){
+  const b = g.y0 - 5, cx = g.cx;
+  const kx = cx - 96;                     // console desk
+  x.fillStyle = '#1e293b'; x.fillRect(kx, b-22, 30, 22);
+  x.fillStyle = '#334155'; x.fillRect(kx-2, b-25, 34, 4);
+  x.strokeStyle = '#eab308'; x.lineWidth = 1; x.strokeRect(kx+.5, b-21.5, 29, 21);
+  x.fillStyle = '#0b1220'; x.fillRect(kx+4, b-38, 22, 13);  // monitor
+  x.fillStyle = '#475569'; x.fillRect(kx+13, b-25, 4, 3);
+  // cable reel
+  const rx = cx - 58, ry = b - 11;
+  x.fillStyle = '#1f2937'; x.beginPath(); x.arc(rx, ry, 10, 0, Math.PI*2); x.fill();
+  x.strokeStyle = '#d97706'; x.lineWidth = 2;
+  for (let r=4;r<=8;r+=2){ x.beginPath(); x.arc(rx, ry, r, 0, Math.PI*2); x.stroke(); }
+  x.fillStyle = '#64748b'; x.fillRect(rx-12, ry+8, 24, 3);
+  // Dr. Hussein (operating the console)
+  const hx = kx - 14, f = b;
+  x.fillStyle = '#1e293b'; x.fillRect(hx-6, f-4, 5, 4); x.fillRect(hx+1, f-4, 5, 4);        // boots
+  x.fillStyle = '#1e3a5f'; x.fillRect(hx-5, f-16, 4, 12); x.fillRect(hx+1, f-16, 4, 12);    // legs
+  x.fillStyle = '#1e3a5f'; x.fillRect(hx-6, f-30, 12, 15);                                   // coverall
+  x.fillStyle = '#eab308'; x.fillRect(hx-6, f-30, 3, 15); x.fillRect(hx+3, f-30, 3, 15);    // hi-vis vest
+  x.fillStyle = '#e2e8f0'; x.fillRect(hx-6, f-22, 12, 2);                                    // reflective band
+  x.fillStyle = '#1e3a5f'; x.fillRect(hx+5, f-28, 11, 4);                                    // arm to console
+  x.fillStyle = '#c99b76'; x.fillRect(hx+15, f-28, 3, 3);                                    // hand
+  x.fillStyle = '#c99b76'; x.fillRect(hx-4, f-39, 8, 9);                                     // head
+  x.fillStyle = '#0f172a'; x.fillRect(hx+1, f-36, 3, 2);                                     // goggles
+  x.fillStyle = '#eab308'; x.fillRect(hx-6, f-43, 12, 5); x.fillRect(hx-7, f-39, 15, 2);     // hard hat + brim
+  x.fillStyle = '#c8102e'; x.fillRect(hx-1, f-43, 2, 4);
+}
+
+function buildPaths(g){
+  const R = mulberry32(77), {W} = g, Y = g.y;
+  const base = [], ev = [], fault = [];
+  for (let i=0;i<7;i++){
+    let X = -20 + R()*W*0.2, yy = Y(72 + R()*22); const pts = [[X,yy]];
+    while (X < W+20){ X += 10 + R()*24; yy = clamp(yy + (R()-.5)*14, Y(71), Y(97)); pts.push([X,yy]); }
+    base.push(pts);
+  }
+  for (let i=0;i<10;i++){
+    let X = W*(0.04 + R()*0.92), yy = Y(92 - R()*10); const pts = [[X,yy]]; const topY = Y(63 + R()*6);
+    while (yy > topY){ yy -= 6 + R()*12; X += (R()-.5)*22; pts.push([X,yy]); }
+    ev.push(pts);
+  }
+  for (let i=0;i<3;i++){
+    let X = -10, yy = Y(65 + i*1.8); const pts = [[X,yy]];
+    while (X < W+10){ X += 12 + R()*20; yy = clamp(yy + (R()-.5)*8, Y(63), Y(70)); pts.push([X,yy]); }
+    ev.push(pts);
+  }
+  for (let X = -10; X <= W+10; X += 14){ fault.push([X, Y(63) + (X/W)*(Y(80)-Y(63)) + (R()-.5)*6]); }
+  return {base, ev, fault};
+}
+
+/* ---------- dynamic drawing ---------- */
+function strokePath(x, pts, frac){
+  const n = Math.max(2, Math.ceil(pts.length * frac));
+  x.beginPath(); x.moveTo(pts[0][0], pts[0][1]);
+  for (let i=1;i<n && i<pts.length;i++) x.lineTo(pts[i][0], pts[i][1]);
+  x.stroke();
+}
+function drawVein(x, pts, frac, a){
+  x.lineCap = 'round'; x.lineJoin = 'round';
+  x.strokeStyle = `rgba(255,60,10,${.20*a})`; x.lineWidth = 8; strokePath(x,pts,frac);
+  x.strokeStyle = `rgba(255,120,30,${.75*a})`; x.lineWidth = 3; strokePath(x,pts,frac);
+  x.strokeStyle = `rgba(255,232,160,${a})`; x.lineWidth = 1.1; strokePath(x,pts,frac);
+  x.lineCap = 'butt'; x.lineJoin = 'miter';
+}
+function heatColor(h){
+  const stops = [[0,[91,101,115]],[.45,[249,115,22]],[.75,[239,40,40]],[1,[255,240,235]]];
+  for (let i=1;i<stops.length;i++){
+    if (h <= stops[i][0]){
+      const [a0,c0] = stops[i-1], [a1,c1] = stops[i], f = (h-a0)/(a1-a0);
+      return `rgb(${c0.map((v,k)=>Math.round(v+(c1[k]-v)*f)).join(',')})`;
+    }
+  }
+  return 'rgb(255,240,235)';
+}
+function drawGear(x, cx, cy, r, teeth, ang){
+  x.save(); x.translate(cx,cy); x.rotate(ang);
+  x.fillStyle = '#b8860b'; x.beginPath();
+  for (let i=0;i<teeth*2;i++){
+    const a = i*Math.PI/teeth, rr = i%2 ? r*0.78 : r;
+    const a2 = (i+1)*Math.PI/teeth;
+    x.lineTo(Math.cos(a)*rr, Math.sin(a)*rr); x.lineTo(Math.cos(a2)*rr, Math.sin(a2)*rr);
+  }
+  x.closePath(); x.fill();
+  x.strokeStyle = '#facc15'; x.lineWidth = 1; x.stroke();
+  x.fillStyle = '#3a0a12'; x.fillRect(-r*.35, -r*.35, r*.7, r*.7);
+  x.fillStyle = '#eab308'; x.fillRect(-r*.14, -r*.14, r*.28, r*.28);
+  x.restore();
+}
+
+function drawDrill(x, g, tipY, heat, now){
+  const cx = g.cx, hTop = tipY - 54, hBot = tipY - 24, crown = g.y0 - 5 - g.towerH + 2;
+  // umbilical power cable: reel → crown pulley → down alongside the pipe
+  x.strokeStyle = '#0b0f17'; x.lineWidth = 3.2;
+  x.beginPath(); x.moveTo(cx-58, g.y0-21); x.lineTo(cx+9, crown-4); x.lineTo(cx+13, crown+4); x.lineTo(cx+13, hTop+4); x.stroke();
+  x.strokeStyle = '#f59e0b'; x.lineWidth = 1.6; x.stroke();
+  // drill pipe with collar bands
+  if (hTop > crown){
+    const pg = x.createLinearGradient(cx-5,0,cx+5,0);
+    pg.addColorStop(0,'#475569'); pg.addColorStop(.5,'#e2e8f0'); pg.addColorStop(1,'#475569');
+    x.fillStyle = pg; x.fillRect(cx-4, crown, 8, hTop-crown);
+    x.fillStyle = '#1e293b';
+    for (let yy = hTop-8; yy > crown; yy -= 18) x.fillRect(cx-6, yy, 12, 3);
+  }
+  // hydraulic pistons
+  const ext = 3 + 3*Math.sin(ENG.piston);
+  for (const s of [-1,1]){
+    const px = cx + s*16;
+    x.fillStyle = '#334155'; x.fillRect(px-3, hTop+3, 6, 17);
+    x.fillStyle = '#cbd5e1'; x.fillRect(px-1, hTop+20, 2, 5+ext);
+    x.fillStyle = '#eab308'; x.fillRect(px-4, hTop+24+ext, 8, 3);
+    x.strokeStyle = '#0f172a'; x.lineWidth = 1; x.strokeRect(px-3, hTop+3, 6, 17);
+  }
+  // housing
+  const hg = x.createLinearGradient(cx-12,0,cx+12,0);
+  hg.addColorStop(0,'#475569'); hg.addColorStop(.45,'#a3b1c2'); hg.addColorStop(1,'#334155');
+  x.fillStyle = hg; x.fillRect(cx-12, hTop, 24, hBot-hTop);
+  x.fillStyle = '#c8102e'; x.fillRect(cx-12, hTop+3, 24, 3);
+  x.strokeStyle = '#0f172a'; x.lineWidth = 1; x.strokeRect(cx-12, hTop, 24, hBot-hTop);
+  // heat vents (steel-gray → orange → white-hot)
+  const vc = heatColor(heat);
+  if (heat > .5){
+    const gl = x.createRadialGradient(cx, hTop+17, 2, cx, hTop+17, 16 + heat*26);
+    gl.addColorStop(0, `rgba(255,${heat>.85?200:110},60,${.55*heat})`); gl.addColorStop(1,'rgba(255,60,20,0)');
+    x.fillStyle = gl; x.fillRect(cx-50, hTop-30, 100, 90);
+  }
+  for (let k=0;k<3;k++){ x.fillStyle = vc; x.fillRect(cx-8, hTop+10+k*5, 16, 2.5); }
+  // collar with cryo nozzles
+  x.fillStyle = '#1e293b'; x.fillRect(cx-14, hBot, 28, 5);
+  x.fillStyle = '#67e8f9'; x.fillRect(cx-14, hBot+1, 2, 3); x.fillRect(cx+12, hBot+1, 2, 3);
+  // helical tungsten bit
+  const bTop = hBot + 5, bw = 10;
+  x.save();
+  x.beginPath(); x.moveTo(cx-bw, bTop); x.lineTo(cx+bw, bTop); x.lineTo(cx+2.5, tipY-3); x.lineTo(cx, tipY+1); x.lineTo(cx-2.5, tipY-3); x.closePath();
+  const bg = x.createLinearGradient(cx-bw,0,cx+bw,0);
+  bg.addColorStop(0,'#6b7280'); bg.addColorStop(.5,'#f1f5f9'); bg.addColorStop(1,'#4b5563');
+  x.fillStyle = bg; x.fill(); x.clip();
+  const pitch = 6, off = ENG.rot % pitch;
+  x.strokeStyle = 'rgba(15,23,42,.9)'; x.lineWidth = 1.7;
+  for (let yy = bTop - pitch*2 + off; yy < tipY + pitch; yy += pitch){ x.beginPath(); x.moveTo(cx-bw, yy); x.lineTo(cx+bw, yy+5); x.stroke(); }
+  x.fillStyle = `rgba(255,120,40,${heat*.35})`; x.fillRect(cx-bw, bTop, bw*2, tipY-bTop+2);
+  x.restore();
+}
+
+function spawnParticle(p){ if (ENG.particles.length < 520) ENG.particles.push(p); }
+const DEBRIS = {topsoil:['#c9a063','#8a6a3a'], limestone:['#6b7f9c','#9fb0c8'], basalt:['#3f444f','#9aa4b2'], magma:['#7c2d12','#f97316'], vault:['#eab308','#c8102e']};
+function spawnDrilling(g, tipY, layerK, magmaHot){
+  const cx = g.cx, cols = DEBRIS[layerK] || DEBRIS.basalt;
+  const n = layerK==='basalt' ? 4 : layerK==='magma' ? 4 : 2;
+  for (let i=0;i<n;i++){
+    spawnParticle({k:'chunk', x:cx+(Math.random()*12-6), y:tipY-2, vx:(Math.random()*2-1)*2.4, vy:-(Math.random()*2.4+0.8), s:2+Math.random()*2.5, life:1, decay:.022, col:cols[Math.random()*cols.length|0]});
+  }
+  for (let i=0;i<2;i++){
+    spawnParticle({k:'spark', x:cx+(Math.random()*6-3), y:tipY, vx:(Math.random()*2-1)*3.6, vy:-(Math.random()*3+0.5), s:1.5, life:1, decay:.035, col: magmaHot && Math.random()<.5 ? '#ef4444' : (Math.random()<.5?'#fde047':'#fb923c')});
+  }
+}
+function spawnSteam(g, collarY){
+  const dir = Math.random()<.5 ? -1 : 1;
+  spawnParticle({k:'steam', x:g.cx + dir*14, y:collarY+2, vx:dir*(0.8+Math.random()*1.4), vy:-(0.2+Math.random()*0.6), r:2, grow:.22+Math.random()*.15, life:1, decay:.018+Math.random()*.01, col: Math.random()<.35 ? '165,243,252' : '241,245,249'});
+}
+function burst(g, tipY, win){
+  for (let i=0;i<(win?70:46);i++){
+    const a = Math.random()*Math.PI*2, sp = 1.5 + Math.random()*4.5;
+    spawnParticle({k:'spark', x:g.cx, y:tipY, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp - 1.5, s:win?2:1.6, life:1, decay:.02, col: win ? (Math.random()<.5?'#fde047':'#10b981') : (Math.random()<.5?'#fde047':'#ef4444')});
+  }
+  if (!win) for (let i=0;i<22;i++){
+    spawnParticle({k:'smoke', x:g.cx+(Math.random()*16-8), y:tipY-10, vx:(Math.random()-.5)*1.2, vy:-(0.4+Math.random()*0.9), r:4+Math.random()*4, grow:.35, life:1, decay:.010+Math.random()*.006, col:'70,70,78'});
+  }
+}
+
+function engineTick(now){
+  if (!ENG.on) return;
+  ENG.raf = requestAnimationFrame(engineTick);
+  const g = ENG.geo; if (!g || !ENG.bg) return;
+  const dt = Math.min(50, now - ENG.last); ENG.last = now;
+  const k = dt/16.67, D = ENG.drill, park = parkDepth();
+  const sp = (D.mode==='down' || D.mode==='halt') && D.v ? D.v.s : G.sliders.s;
+  const cool = D.mode==='down' && D.v ? D.v.c : G.sliders.c;
+  // bit rotation speed tracks the SPEED slider
+  ENG.rot += dt * (D.mode==='down' ? (0.01 + sp/100*0.07) : (0.0015 + sp/100*0.02));
+  ENG.piston += dt * (D.mode==='down' ? 0.014 : 0.002);
+  const evP = evProgress(now);
+
+  if (D.mode === 'down'){
+    const L = layerAt(Math.max(0, D.d));
+    const dens = D.event && D.d >= 65 ? 0.75 : 1;
+    D.d = Math.min(D.target, D.d + dt*DESC*L.rate*dens);
+    ENG.heat = (D.res.heat/100) * clamp(D.d/Math.max(1,D.target), 0, 1);
+    if (D.d > 0) spawnDrilling(g, g.y(D.d), L.k, D.event && D.d > 60);
+    const ro = $('#depthRO'); if (ro) ro.textContent = String(Math.max(0,Math.round(D.d))).padStart(3,'0') + '%';
+    setHeat(ENG.heat*100);
+    if (D.d >= D.target){
+      D.mode = 'halt'; D.haltAt = now;
+      const win = !D.res.primary;
+      burst(g, g.y(D.d), win);
+      if (win) ENG.flareAt = now;
+      ENG.label = {text: haltText(D.res), d: D.d, win, at: now};
+      setStatus(win ? 'ok' : 'bad', haltText(D.res));
+    }
+  } else if (D.mode === 'halt'){
+    if (!D.doneFired && now - D.haltAt > 1100){ D.doneFired = true; const cb = D.onDone; D.onDone = null; if (cb) cb(); }
+    if (now - D.haltAt > 3400 && !(D.res && !D.res.primary)) D.mode = 'up';
+  } else if (D.mode === 'up'){
+    D.d = Math.max(park, D.d - dt*0.05);
+    ENG.heat = Math.max(0, ENG.heat - dt*0.0005);
+    if (D.d <= park){ D.mode = 'idle'; }
+  } else {
+    D.d = park; ENG.heat = Math.max(0, ENG.heat - dt*0.0004);
+  }
+  // cryo steam proportional to COOLING
+  const tipY = g.y(D.d);
+  ENG.steamAcc += (cool/100) * k * (D.mode==='down' ? 1.5 : 0.3);
+  while (ENG.steamAcc >= 1){ ENG.steamAcc -= 1; spawnSteam(g, tipY-24); }
   // particles
-  if (opts && opts.particles){
-    opts.particles.forEach(p=>{ ctx.globalAlpha = clamp(p.life,0,1); ctx.fillStyle=p.col; ctx.fillRect(p.x,p.y,p.s,p.s); });
-    ctx.globalAlpha = 1;
+  const P = ENG.particles;
+  for (const p of P){
+    p.x += p.vx*k; p.y += p.vy*k; p.life -= p.decay*k;
+    if (p.k==='chunk' || p.k==='spark') p.vy += 0.16*k;
+    else { p.r += p.grow*k; p.vx *= 0.98; p.vy -= 0.01*k; }
   }
-  // depth label near tip
-  ctx.fillStyle='rgba(11,15,23,.85)'; ctx.fillRect(g.cx-70, tipY-9, 50, 16);
-  ctx.strokeStyle='#eab308'; ctx.lineWidth=1; ctx.strokeRect(g.cx-70, tipY-9, 50, 16);
-  ctx.fillStyle='#eab308'; ctx.font='bold 11px Consolas,monospace'; ctx.textAlign='center';
-  ctx.fillText(Math.round(depth)+'%', g.cx-45, tipY+3);
-  // halt banner
-  if (opts && opts.banner){
-    ctx.font='bold 13px Consolas,monospace';
-    const tw = Math.min(W-20, ctx.measureText(opts.banner).width + 24);
-    const by = clamp(tipY+22, 90, H-40);
-    ctx.fillStyle = opts.win ? 'rgba(6,78,59,.92)' : 'rgba(127,29,29,.92)';
-    ctx.fillRect(W/2-tw/2, by, tw, 26);
-    ctx.strokeStyle = opts.win ? '#10b981' : '#c8102e'; ctx.lineWidth=2; ctx.strokeRect(W/2-tw/2, by, tw, 26);
-    ctx.fillStyle='#fff'; ctx.textAlign='center'; ctx.fillText(opts.banner, W/2, by+17, W-30);
-  }
+  for (let i=P.length-1;i>=0;i--) if (P[i].life <= 0) P.splice(i,1);
+  drawScene(now, evP, tipY);
 }
 
-function drawIdle(){
-  const S = setupCanvas(); if (!S) return;
-  const last = G.history[G.history.length-1];
-  if (G.phase==='debrief' && last) drawFrame(S, last.res.depth, {heat:last.res.heat, banner:haltText(last.res), win:!last.res.primary});
-  else drawFrame(S, 0, {});
-}
+function drawScene(now, evP, tipY){
+  const x = ENG.ctx, g = ENG.geo, {W,H} = g, dpr = ENG.dpr, D = ENG.drill;
+  x.setTransform(dpr,0,0,dpr,0,0);
+  if (now < ENG.shakeUntil) x.translate((Math.random()-.5)*8, (Math.random()-.5)*6);
+  x.clearRect(-10,-10,W+20,H+20);
+  x.drawImage(ENG.bg, 0, 0, W, H);
+  const t = now;
 
-function animateDrill(res, n, done){
-  const S = setupCanvas(); if (!S){ done(); return; }
-  const g = geom(S.W,S.H);
-  const K = 137/5200; // depth units per ms baseline
-  let d = 0, last = performance.now(), phase = 0;
-  const parts = [];
-  const target = res.depth;
-  function spawn(){
-    const L = layerAt(d), yy = g.y(d);
-    const count = L.k==='basalt'?5 : L.k==='magma'?4 : L.k==='vault'?3 : 2;
-    for (let i=0;i<count;i++){
-      const spark = Math.random()<.55;
-      const col = spark ? (Math.random()<.5?'#fde047':'#f97316') : (L.k==='magma'?'#ef4444':L.k==='limestone'?'#d6d3c4':L.k==='basalt'?'#94a3b8':'#a8784f');
-      parts.push({x:g.cx+(Math.random()*10-5), y:yy, vx:(Math.random()*2-1)*(spark?3.2:1.8), vy:-(Math.random()*2.6+0.6), life:1, s:spark?2:3, col});
+  // aviation beacons
+  const crownY = g.y0 - 5 - g.towerH - 10;
+  const on = Math.floor(t/600) % 2 === 0;
+  [[g.cx-18, crownY-3],[g.cx+18, crownY-3],[g.cx-26, g.y0-5-g.towerH*0.55]].forEach(([bx,by],i)=>{
+    const lit = i===2 ? !on : on;
+    if (lit){ const rg = x.createRadialGradient(bx,by,0,bx,by,12); rg.addColorStop(0,'rgba(255,40,40,.9)'); rg.addColorStop(1,'rgba(255,40,40,0)'); x.fillStyle = rg; x.fillRect(bx-12,by-12,24,24); }
+    x.fillStyle = lit ? '#ff3b3b' : '#5b1218'; x.fillRect(bx-2, by-2, 4, 4);
+  });
+  // console monitor flicker
+  const kx = g.cx - 96, b = g.y0 - 5;
+  x.fillStyle = Math.floor(t/400)%3 ? '#10b981' : '#0e7a57'; x.fillRect(kx+6, b-36, 18, 9);
+  x.fillStyle = '#062b20'; x.fillRect(kx+8, b-34 + (Math.floor(t/150)%6), 14, 1);
+
+  // magma veins & pockets (pulse; brighter during event)
+  const pulse = 0.6 + 0.4*Math.sin(t*0.0025*(1+evP*1.5));
+  const pockets = [[W*.8, g.y(84), 70, 24],[W*.14, g.y(89), 44, 16]];
+  pockets.forEach(([px,py,rx,ry],i)=>{
+    const s = 1 + evP*0.45;
+    const rg = x.createRadialGradient(px,py,2,px,py,rx*s);
+    rg.addColorStop(0, `rgba(255,${200+evP*40|0},90,${.85*pulse+.1})`); rg.addColorStop(.35,`rgba(234,88,12,${.65*pulse})`); rg.addColorStop(1,'rgba(127,29,29,0)');
+    x.fillStyle = rg; x.save(); x.translate(px,py); x.scale(1, (ry*s)/(rx*s)); x.translate(-px,-py);
+    x.beginPath(); x.arc(px,py,rx*s,0,Math.PI*2); x.fill(); x.restore();
+  });
+  ENG.paths.base.forEach((pts,i)=> drawVein(x, pts, 1, clamp((0.28 + 0.22*Math.sin(t*0.002 + i*1.3))*(1+evP*2.2), 0, 1)));
+  if (evP > 0){
+    ENG.paths.ev.forEach((pts,i)=> drawVein(x, pts, clamp(evP*1.4 - i*0.04, 0.05, 1), clamp(0.55 + 0.45*Math.sin(t*0.005 + i), 0, 1)*evP));
+    // heat shimmer
+    x.save(); x.beginPath(); x.rect(0, g.y(56), W, g.y(97)-g.y(56)); x.clip();
+    const span = g.y(97) - g.y(56);
+    for (let i=0;i<16;i++){
+      const yy = g.y(97) - ((t*0.035 + i*span/16) % span);
+      x.strokeStyle = `rgba(255,170,90,${0.11*evP})`; x.lineWidth = 1.2; x.beginPath();
+      for (let X=0; X<=W; X+=10){ const v = yy + Math.sin(X*0.045 + t*0.006 + i)*3; X ? x.lineTo(X,v) : x.moveTo(X,v); }
+      x.stroke();
+    }
+    x.restore();
+    // fault line
+    x.strokeStyle = '#030303'; x.lineWidth = 4; strokePath(x, ENG.paths.fault, evP);
+    x.strokeStyle = `rgba(255,120,40,${.85*evP})`; x.lineWidth = 1.2; strokePath(x, ENG.paths.fault, evP);
+    if (evP > .6){
+      const fp = ENG.paths.fault[Math.min(4, ENG.paths.fault.length-1)];
+      x.fillStyle = `rgba(255,170,90,${evP})`; x.font = 'bold 10px Consolas,monospace'; x.textAlign = 'left';
+      x.fillText('⚡ ' + t2('cvFault'), Math.max(50, fp[0]), fp[1]+16);
+    }
+    // narrowed safe bore corridor
+    const w0 = 15, w1 = 15 - 7*evP, ya = g.y(61), yb = g.y(66), yc = g.y(92), yd = g.y(95);
+    x.save(); x.setLineDash([5,4]); x.strokeStyle = `rgba(255,59,85,${.9*evP})`; x.lineWidth = 1.5;
+    for (const s of [-1,1]){ x.beginPath(); x.moveTo(g.cx+s*w0, ya); x.lineTo(g.cx+s*w1, yb); x.lineTo(g.cx+s*w1, yc); x.lineTo(g.cx+s*w0, yd); x.stroke(); }
+    x.restore();
+    for (const s of [-1,1]) for (let yy = yb; yy < yc; yy += 12){ x.fillStyle = `rgba(255,59,85,${.6*evP})`; x.fillRect(g.cx + s*(w1+3) - (s<0?6:0), yy, 6, 2); }
+  }
+
+  // vault: rotating gears + relic core that brightens as the drill approaches
+  const V = vaultBox(g), chH = V.cb - g.yB;
+  const gr = clamp(chH*0.34, 7, 24);
+  const prox = clamp((Math.max(0,D.d) - 55)/45, 0, 1);
+  const flare = ENG.flareAt ? clamp(1 - (now-ENG.flareAt)/4000, 0, 1) : 0;
+  const breached = D.res && !D.res.primary && D.mode==='halt';
+  const spin = t*0.0008*(1 + prox*3 + (breached?6:0));
+  drawGear(x, V.vx0 + gr + 8, V.mid, gr, 10, spin);
+  drawGear(x, V.vx1 - gr - 8, V.mid, gr, 10, -spin);
+  drawGear(x, V.vx0 + gr*2.6 + 8, V.mid + gr*0.3, gr*0.6, 8, -spin*1.6);
+  const inten = clamp(0.25 + prox*0.6 + 0.15*Math.sin(t*0.004) + flare + (breached?0.6:0), 0, 1.4);
+  const rs = clamp(chH*0.3, 6, 14), rcy = V.mid;
+  const glow = x.createRadialGradient(g.cx, rcy, 2, g.cx, rcy, 20 + 60*inten);
+  glow.addColorStop(0, `rgba(255,235,150,${.75*Math.min(1,inten)})`); glow.addColorStop(.4, `rgba(234,179,8,${.4*Math.min(1,inten)})`); glow.addColorStop(1,'rgba(200,16,46,0)');
+  x.fillStyle = glow; x.fillRect(g.cx-90, rcy-80, 180, 160);
+  x.beginPath(); x.moveTo(g.cx, rcy-rs); x.lineTo(g.cx+rs*.7, rcy); x.lineTo(g.cx, rcy+rs); x.lineTo(g.cx-rs*.7, rcy); x.closePath();
+  const rg2 = x.createLinearGradient(g.cx-rs, rcy-rs, g.cx+rs, rcy+rs);
+  rg2.addColorStop(0,'#fff7d6'); rg2.addColorStop(.5,'#eab308'); rg2.addColorStop(1,'#c8102e');
+  x.fillStyle = rg2; x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 1; x.stroke();
+
+  // reinforced bore shaft
+  const boreBot = Math.max(g.y0, tipY - 2);
+  if (boreBot > g.y0){
+    x.fillStyle = 'rgba(4,4,7,.9)'; x.fillRect(g.cx-13, g.y0, 26, boreBot-g.y0);
+    x.fillStyle = '#475569'; x.fillRect(g.cx-14, g.y0, 2, boreBot-g.y0); x.fillRect(g.cx+12, g.y0, 2, boreBot-g.y0);
+    x.fillStyle = '#64748b'; for (let yy = g.y0+6; yy < boreBot; yy += 14){ x.fillRect(g.cx-16, yy, 5, 2); x.fillRect(g.cx+11, yy, 5, 2); }
+  }
+
+  // depth marker flags etched into the rock wall
+  G.history.forEach(h=>{
+    if (D.mode==='down' && h.n === D.n) return;
+    const yy = g.y(h.res.depth), right = h.n % 2 === 1, sgn = right ? 1 : -1;
+    const px = g.cx + sgn*30;
+    x.strokeStyle = 'rgba(234,179,8,.75)'; x.lineWidth = 1; x.beginPath(); x.moveTo(g.cx+sgn*14, yy); x.lineTo(px, yy); x.stroke();
+    x.fillStyle = '#e2e8f0'; x.fillRect(px-1, yy-16, 2, 16);
+    x.fillStyle = h.res.primary ? '#c8102e' : '#10b981';
+    x.beginPath(); x.moveTo(px, yy-16); x.lineTo(px + sgn*13, yy-12); x.lineTo(px, yy-8); x.closePath(); x.fill();
+    const txt = t2('markerTxt', {n:h.n, d:h.res.depth});
+    x.font = 'bold 11px Consolas,Tahoma,monospace';
+    const tw = x.measureText(txt).width;
+    const tx0 = clamp(right ? px + 17 : px - 17 - tw, 50, W - tw - 6);
+    x.fillStyle = 'rgba(6,9,15,.82)'; x.fillRect(tx0-4, yy-17, tw+8, 15);
+    x.strokeStyle = h.res.primary ? 'rgba(200,16,46,.8)' : '#10b981'; x.strokeRect(tx0-4+.5, yy-16.5, tw+7, 14);
+    x.fillStyle = '#f1f5f9'; x.textAlign = 'left'; x.fillText(txt, tx0, yy-6);
+  });
+
+  drawDrill(x, g, tipY, ENG.heat, now);
+
+  // particles
+  for (const p of ENG.particles){
+    const a = clamp(p.life, 0, 1);
+    if (p.k==='steam' || p.k==='smoke'){
+      x.fillStyle = `rgba(${p.col},${(p.k==='steam'?.45:.6)*a})`; x.beginPath(); x.arc(p.x, p.y, p.r, 0, Math.PI*2); x.fill();
+    } else {
+      x.globalAlpha = a; x.fillStyle = p.col;
+      if (p.k==='spark'){ x.fillRect(p.x, p.y, p.s, p.s); x.fillRect(p.x - p.vx*.8, p.y - p.vy*.8, 1, 1); }
+      else x.fillRect(p.x, p.y, p.s, p.s);
+      x.globalAlpha = 1;
     }
   }
-  function step(now){
-    const dt = Math.min(48, now-last); last = now; phase += dt*0.06;
-    if (d < target){
-      d = Math.min(target, d + dt*K*layerAt(d).rate*1.25);
-      spawn();
-    }
-    parts.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; p.vy+=0.18; p.life-=0.03; });
-    for (let i=parts.length-1;i>=0;i--) if (parts[i].life<=0) parts.splice(i,1);
-    const prog = target>0 ? d/target : 1;
-    const heat = res.heat * prog;
-    drawFrame(S, d, {phase, particles:parts, heat, skipN:n, banner: d>=target ? haltText(res) : null, win:!res.primary});
-    const ro = $('#depthRO'); if (ro) ro.textContent = String(Math.round(d)).padStart(3,'0')+'%';
-    const hf = $('#heatFill'); if (hf) hf.style.width = heat+'%';
-    if (d < target || parts.length){ requestAnimationFrame(step); }
-    else { drawFrame(S, d, {heat:res.heat, banner:haltText(res), win:!res.primary}); done(); }
-  }
-  requestAnimationFrame(step);
-}
 
-let resizeT = null;
-window.addEventListener('resize', ()=>{ clearTimeout(resizeT); resizeT = setTimeout(()=>{ if (route==='game' && !isDrilling && G && G.phase!=='locked') drawIdle(); }, 150); });
+  // depth scale + layer labels
+  x.font = 'bold 11px Consolas,monospace'; x.textAlign = 'left';
+  [0,25,50,75,100].forEach(d=>{
+    const yy = g.y(d);
+    x.fillStyle = 'rgba(6,9,15,.75)'; x.fillRect(0, yy-8, 44, 16);
+    x.fillStyle = '#eab308'; x.fillRect(0, yy-1, 8, 2);
+    x.fillStyle = '#f1f5f9'; x.fillText(d+'%', 11, yy+4);
+  });
+  x.font = 'bold 10px Consolas,Tahoma,monospace'; x.textAlign = 'right';
+  const markYs = G.history.map(h=> g.y(h.res.depth));
+  LAYERS.forEach(L=>{
+    if (L.k==='vault') return;
+    const yy = Math.max(g.y(L.from), g.y0) + 14;
+    if (markYs.some(my=> Math.abs(my - 8 - yy) < 16)) return;
+    x.fillStyle = 'rgba(241,245,249,.62)'; x.fillText(t2('L_'+L.k), W-8, yy);
+  });
+
+  // failure / success diagnostic at the exact stop depth
+  if (ENG.label){
+    const age = now - ENG.label.at, life = 6000;
+    if (age < life){
+      const a = age > life-900 ? (life-age)/900 : 1;
+      const ly = g.y(ENG.label.d);
+      x.font = 'bold 13px Consolas,Tahoma,monospace';
+      const tw = Math.min(W-20, x.measureText(ENG.label.text).width + 26);
+      const bx = clamp(g.cx - tw/2, 10, W-10-tw), by = clamp(ly + 14, 60, H - 34);
+      x.globalAlpha = a;
+      x.fillStyle = ENG.label.win ? 'rgba(6,78,59,.94)' : 'rgba(120,10,28,.94)'; x.fillRect(bx, by, tw, 26);
+      x.strokeStyle = ENG.label.win ? '#10b981' : '#ff3b55'; x.lineWidth = 2; x.strokeRect(bx, by, tw, 26);
+      x.fillStyle = '#fff'; x.textAlign = 'center'; x.fillText(ENG.label.text, bx + tw/2, by + 17.5, tw - 12);
+      x.globalAlpha = 1;
+    } else ENG.label = null;
+  }
+
+  // event badge + anomaly banner + strobe
+  if (evP > 0){
+    const txt = t2('cvBadge');
+    x.font = 'bold 11px Consolas,Tahoma,monospace';
+    const tw = Math.min(W-16, x.measureText(txt).width + 22), bx = (W-tw)/2, by = g.y(47);
+    const blink = Math.floor(now/500) % 2 === 0;
+    x.fillStyle = 'rgba(40,6,12,.9)'; x.fillRect(bx, by, tw, 22);
+    x.strokeStyle = blink ? '#ff3b55' : '#eab308'; x.lineWidth = 2; x.strokeRect(bx, by, tw, 22);
+    x.fillStyle = '#fde68a'; x.textAlign = 'center'; x.fillText(txt, W/2, by + 15, tw - 10);
+  }
+  if (now < ENG.strobeUntil && Math.floor(now/110) % 2 === 0){ x.fillStyle = 'rgba(220,20,40,.28)'; x.fillRect(0,0,W,H); }
+  if (now < ENG.bannerUntil){
+    const rem = ENG.bannerUntil - now, a = rem < 700 ? rem/700 : 1;
+    const by = H*0.36;
+    x.globalAlpha = a;
+    x.fillStyle = 'rgba(120,8,24,.9)'; x.fillRect(0, by, W, 58);
+    x.fillStyle = '#eab308'; for (let X=0; X<W; X+=24){ x.fillRect(X, by, 12, 4); x.fillRect(X+12, by+54, 12, 4); }
+    x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = `bold ${W<420?15:20}px Consolas,Tahoma,monospace`;
+    x.fillText(t2('cvAnomaly'), W/2, by + 28, W-20);
+    x.fillStyle = '#fde68a'; x.font = 'bold 11px Consolas,Tahoma,monospace';
+    x.fillText(t2('cvAnomalySub'), W/2, by + 46, W-20);
+    x.globalAlpha = 1;
+  }
+}
+function t2(k, v){ return t(k, v); }
 
 /* =========================================================
    DR. AHMED NOISE (pop-ups, flicker, scrambling, buffer)
    ========================================================= */
 const ADS = {
   en:[
-    {bar:'#c8102e', title:'UPGRADE DRILL BIT NOW!', body:'<strong>Titanium-X Bits — 70% OFF!</strong>Your current bit is OUTDATED. Limited time offer expires in 00:59!', cta:'UPGRADE NOW'},
+    {bar:'#c8102e', title:'UPGRADE DRILL BIT NOW!', body:'<strong>Titanium-X Bits — 70% OFF!</strong>Your current bit is OUTDATED. Offer expires in 00:59!', cta:'UPGRADE NOW'},
     {bar:'#2563eb', title:'SYSTEM DIAGNOSTIC AD', body:'<strong>Your rig has 37 critical issues!</strong>Run CleanRig Pro™ to boost drilling performance by 400%.', cta:'SCAN NOW'},
     {bar:'#ea580c', title:'WARNING: LOW DISK SPACE', body:'<strong>Telemetry buffer 98% full.</strong>Transmissions may be lost. Free up space immediately.', cta:'FREE SPACE'},
     {bar:'#7c3aed', title:'FIRMWARE UPDATE REQUIRED', body:'<strong>Do not power off your drill.</strong>Installing update 3 of 47… Please accept the new terms.', cta:'ACCEPT'},
@@ -1269,25 +1764,43 @@ const ADS = {
     {bar:'#0891b2', title:'رسالة جديدة (1)', body:'<strong>إشعار الموارد البشرية: استبيان إلزامي</strong>يرجى تقييم رضاك عن الكافتيريا (1–10).', cta:'افتح'}
   ]
 };
+const ADS_EVENT = {
+  en:[
+    {bar:'#dc2626', title:'HEAT SHIELD PROMO!', body:'<strong>LavaGuard™ Heat Shields — BUY 1 GET 1!</strong>Magma detected near you. Don\'t miss this deal!', cta:'BUY NOW'},
+    {bar:'#f97316', title:'SYSTEM OVERHEAT AD', body:'<strong>Your CPU is OVERHEATING!</strong>Download CoolMaster 3000 to fix it instantly.', cta:'DOWNLOAD'},
+    {bar:'#7c3aed', title:'LAVA-PROOF INSURANCE', body:'<strong>Is your rig covered?</strong>Get a free quote in 30 seconds. Terms apply.', cta:'GET QUOTE'},
+    {bar:'#0891b2', title:'COOLANT FLASH SALE', body:'<strong>Cryo-Fluid 5L — 90% OFF!</strong>Only 2 left in stock. Hurry!', cta:'ADD TO CART'},
+    {bar:'#16a34a', title:'YOU WON A VOLCANO TOUR!', body:'<strong>Claim your free trip to Mt. Etna!</strong>Enter your details to confirm.', cta:'CLAIM'}
+  ],
+  ar:[
+    {bar:'#dc2626', title:'عرض الدروع الحرارية!', body:'<strong>دروع LavaGuard™ — اشترِ 1 واحصل على 1!</strong>تم رصد صهارة بالقرب منك. لا تفوّت العرض!', cta:'اشترِ الآن'},
+    {bar:'#f97316', title:'إعلان: النظام يسخن', body:'<strong>المعالج يسخن بشدة!</strong>نزّل CoolMaster 3000 لإصلاحه فوراً.', cta:'تنزيل'},
+    {bar:'#7c3aed', title:'تأمين ضد الحمم', body:'<strong>هل منصّتك مؤمّنة؟</strong>احصل على عرض سعر مجاني خلال 30 ثانية. تطبّق الشروط.', cta:'عرض سعر'},
+    {bar:'#0891b2', title:'تخفيضات سائل التبريد', body:'<strong>سائل تبريد 5 لتر — خصم 90%!</strong>بقيت قطعتان فقط. أسرع!', cta:'أضف للسلة'},
+    {bar:'#16a34a', title:'ربحت رحلة إلى بركان!', body:'<strong>احصل على رحلة مجانية إلى جبل إتنا!</strong>أدخل بياناتك للتأكيد.', cta:'استلم'}
+  ]
+};
 let ahmedSpawnedFor = null, ahmedTick = null, popupCount = 0;
-function spawnPopup(anchor, adIdx, k){
+function spawnPopup(anchor, adIdx, k, isEvent){
   const layer = $('#popupLayer');
   if (popupCount > 12) return;
   popupCount++;
   const r = anchor.getBoundingClientRect();
-  const ad = ADS[lang][adIdx % ADS[lang].length];
-  const p = document.createElement('div'); p.className='popup';
+  const list = (isEvent ? ADS_EVENT : ADS)[lang];
+  const ad = list[adIdx % list.length];
+  const p = document.createElement('div'); p.className = 'popup';
   const pw = Math.min(310, window.innerWidth*0.86);
-  const offs = [[0.05,0.0],[0.35,0.18],[0.12,0.38],[0.42,0.55],[0.2,0.25],[0.3,0.1]];
+  const offs = [[0.05,0.02],[0.5,0.2],[0.12,0.42],[0.55,0.58],[0.25,0.3],[0.35,0.1]];
   const o = offs[k % offs.length];
-  let left = r.left + window.scrollX + o[0]*Math.max(0, r.width - pw*0.5);
+  let left = r.left + window.scrollX + o[0]*Math.max(0, r.width - pw);
   left = clamp(left, window.scrollX + 4, window.scrollX + window.innerWidth - pw - 4);
-  const top = Math.max(window.scrollY + 72, r.top + window.scrollY + o[1]*Math.max(60, r.height) - 10);
+  const maxTop = window.scrollY + window.innerHeight - 170;
+  const top = clamp(r.top + window.scrollY + o[1]*Math.max(80, r.height), window.scrollY + 60, Math.max(window.scrollY + 60, maxTop));
   p.style.left = left+'px'; p.style.top = top+'px'; p.style.zIndex = 200 + popupCount;
   p.innerHTML = `<div class="bar" style="background:${ad.bar}"><span>${ad.title}</span><button type="button" class="x" aria-label="close">✕</button></div>
     <div class="body">${ad.body}<button type="button" class="cta">${ad.cta}</button></div>`;
   p.querySelector('.x').onclick = (e)=>{ e.stopPropagation(); p.remove(); };
-  p.querySelector('.cta').onclick = (e)=>{ e.stopPropagation(); flickerBurst(400); spawnPopup(anchor, adIdx+3, k+2); };
+  p.querySelector('.cta').onclick = (e)=>{ e.stopPropagation(); flickerBurst(400); spawnPopup(anchor, adIdx+2, k+2, isEvent); };
   layer.appendChild(p);
 }
 function flickerBurst(ms){ const f=$('#flicker'); f.classList.add('on'); setTimeout(()=>f.classList.remove('on'), ms); }
@@ -1297,21 +1810,21 @@ function clearNoise(){
   $('#flicker').classList.remove('on');
 }
 const GLYPHS = '#%&@$*?!/\\<>[]{}=+~^0123456789ABCDEFΔΣΩ▓▒░';
-function scramble(s){ let o=''; for (const ch of s) o += (ch===' '||Math.random()<.45) ? ch : GLYPHS[Math.random()*GLYPHS.length|0]; return o; }
+function scramble(s){ let o=''; for (const ch of s) o += (ch===' '||ch==='\n'||Math.random()<.45) ? ch : GLYPHS[Math.random()*GLYPHS.length|0]; return o; }
 
 function manageAhmed(){
-  if (route!=='game' || !G || SQUADS[G.team].type!=='ahmed'){ return; }
-  const last = G.history[G.history.length-1];
-  if (!last || !(G.phase==='debrief' || G.phase==='setup')) return;
-  const rem = ahmedRemaining();
-  if (rem <= 0){ if (ahmedTick){ clearInterval(ahmedTick); ahmedTick=null; } return; }
-  if (G.phase==='debrief' && ahmedSpawnedFor !== last.n){
-    ahmedSpawnedFor = last.n;
-    const tp = $('#txPanel');
-    if (tp){
-      flickerBurst(1200);
-      [0,450,950,1500].forEach((ms,i)=> setTimeout(()=>{ const a=$('#txPanel'); if (a && G.phase==='debrief') spawnPopup(a, (last.n+i)%6, i); }, ms));
-    }
+  if (route!=='game' || !G || SQUADS[G.team].type!=='ahmed' || isDrilling) return;
+  const tx = G.tx;
+  if (!tx || !tx.start) return;
+  if (ahmedRemaining() <= 0){ if (ahmedTick){ clearInterval(ahmedTick); ahmedTick=null; } return; }
+  const key = txKey(tx);
+  if (ahmedSpawnedFor !== key){
+    ahmedSpawnedFor = key;
+    flickerBurst(1200);
+    const isEv = tx.kind==='event';
+    [0,450,950,1500].forEach((ms,i)=> setTimeout(()=>{
+      const a = $('#txPanel'); if (a && G && txKey(G.tx)===key && !isDrilling) spawnPopup(a, (isEv ? i : (tx.n+i)), i, isEv);
+    }, ms));
   }
   if (!ahmedTick){
     let tick = 0;
@@ -1319,11 +1832,9 @@ function manageAhmed(){
       tick++;
       const r = ahmedRemaining();
       if (r <= 0){
-        clearInterval(ahmedTick); ahmedTick=null;
-        if (!isDrilling && route==='game' && G.phase!=='locked'){
-          const m = $('#txMsg'); if (m){ m.className='msg purged'; m.textContent = t('bufferPurged'); }
-          const tm = $('.timer'); if (tm) tm.remove();
-        }
+        clearInterval(ahmedTick); ahmedTick = null;
+        const m = $('#txMsg'); if (m){ m.className='msg purged'; m.textContent = t('bufferPurged'); }
+        const tm = $('.timer'); if (tm) tm.remove();
         return;
       }
       const c = $('#ahmedCount'); if (c) c.textContent = t('bufferTimer',{s:Math.ceil(r)});
@@ -1549,13 +2060,13 @@ function renderProjector(){
   requestAnimationFrame(()=> requestAnimationFrame(()=> $$('.lbar i', P).forEach(i=> i.style.width = i.dataset.w+'%')));
 }
 
+
 /* =========================================================
    LANGUAGE TOGGLE & BOOT
    ========================================================= */
 function toggleLang(){
   lang = lang==='en' ? 'ar' : 'en';
   localStorage.setItem(LS.lang, lang);
-  if (isDrilling){ applyLang(); if ($('#projector').classList.contains('open')) renderProjector(); return; }
   const pin = $('#pinOverlay'); if (pin){ pin.remove(); openPin(); }
   render();
 }
