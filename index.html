@@ -386,6 +386,16 @@ input[type=range]:disabled::-moz-range-thumb{background:var(--dim)}
 .advtile .runs b{color:#fff}
 .advtile p{margin-top:8px;font-size:13px;line-height:1.5;color:#cbd5e1}
 .card{height:330px}
+
+.swapv{margin-top:20px;border:2px solid var(--gold);background:#17140a;padding:16px 20px}
+.swapv h3{font-family:var(--mono);font-size:15px;letter-spacing:.14em;color:var(--gold);margin-bottom:10px}
+.swapv .pairs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:1000px){.swapv .pairs{grid-template-columns:1fr}}
+.swapv .pair{border:1px solid var(--line2);background:var(--panel);padding:10px 14px}
+.swapv .ph2{font-family:var(--mono);font-size:13px;letter-spacing:.1em;color:#fff;font-weight:800;margin-bottom:6px}
+.swapv .ln{font-size:clamp(14px,1.3vw,18px);line-height:1.55}
+.swapv .ln b{color:var(--gold)}
+.swapv .proof{margin-top:12px;font-size:clamp(16px,1.7vw,24px);font-weight:700;line-height:1.4}
 </style>
 </head>
 <body>
@@ -472,7 +482,7 @@ en:{
     'The rig is <b>100% deterministic</b>: identical settings under identical conditions always produce identical results. No luck — only balance.'
   ],
   manualA:'<b>SECTOR A · BASALT CORE</b> — dense volcanic rock rewards torque; heat is the main enemy.',
-  manualB:'<b>SECTOR B · PRESSURIZED GAS & AQUIFER</b> — soft sediment over a gas pocket. A brittle shale cap fractures under heavy torque, soft clay collapses on a slow bit, and excess coolant pressurizes the borehole.',
+  manualB:'<b>SECTOR B · PRESSURIZED GAS & AQUIFER</b> — wet clay and water-bearing sandstone over pressurized gas pockets. The sandstone cap fractures under heavy torque, wet clay collapses around a slow bit, and excess coolant over-pressurizes the borehole.',
   txTitle:'MISSION ADVISOR TRANSMISSION',
   txEmergencyA:'⚠ EMERGENCY TRANSMISSION — MAGMA SURGE', txEmergencyB:'⚠ EMERGENCY TRANSMISSION — AQUIFER FLOOD',
   txFrom:'FROM', txRe:'RE: ATTEMPT {n} · HALTED AT {d}%', txReEventA:'RE: MAGMA SURGE', txReEventB:'RE: AQUIFER FLOOD & PRESSURE DROP',
@@ -489,21 +499,21 @@ en:{
   halt_OVERCOOL:'HALTED AT {d}% — COOLANT FLOOD (PRESSURE LOSS)',
   haltB_THERMAL:'HALTED AT {d}% — THERMAL OVERLOAD',
   haltB_DEFLECT:'HALTED AT {d}% — BIT DEFLECTED OFF FAULT LINE',
-  haltB_SLOW:'HALTED AT {d}% — SEDIMENT COLLAPSE (BIT TOO SLOW)',
+  haltB_SLOW:'HALTED AT {d}% — WET CLAY COLLAPSE (BIT TOO SLOW)',
   haltB_OVERTORQUE:'HALTED AT {d}% — PREMATURE FRACTURE (GAS STALL)',
   haltB_OVERCOOL:'HALTED AT {d}% — BOREHOLE OVER-PRESSURIZED',
   vaultBreached:'VAULT BREACHED — 100% DEPTH',
   LA_topsoil:'TOPSOIL & SAND', LA_limestone:'FRACTURED LIMESTONE', LA_basalt:'DENSE BASALT', LA_magma:'MAGMA POCKET', LA_vault:'DEEP CORE VAULT',
-  LB_topsoil:'TOPSOIL & SILT', LB_limestone:'SOFT CLAY SEDIMENT', LB_basalt:'BRITTLE SHALE CAP', LB_magma:'PRESSURIZED GAS POCKET', LB_vault:'DEEP CORE VAULT',
+  LB_topsoil:'TOPSOIL & SILT', LB_limestone:'WET CLAY', LB_basalt:'SANDSTONE & AQUIFER', LB_magma:'PRESSURIZED GAS POCKETS', LB_vault:'DEEP CORE VAULT',
   LwA_topsoil:'topsoil layer', LwA_limestone:'fractured limestone', LwA_basalt:'dense basalt layer', LwA_magma:'magma pocket', LwA_vault:'vault armor',
-  LwB_topsoil:'topsoil and silt', LwB_limestone:'soft clay sediment', LwB_basalt:'brittle shale cap', LwB_magma:'pressurized gas pocket', LwB_vault:'vault armor',
+  LwB_topsoil:'topsoil and silt', LwB_limestone:'wet clay', LwB_basalt:'water-bearing sandstone', LwB_magma:'pressurized gas pockets', LwB_vault:'vault armor',
   cvAnomaly:'⚠ SUBTERRANEAN ANOMALY DETECTED',
   cvAnomalySubA:'MAGMA SURGE · FAULT-LINE SHIFT', cvAnomalySubB:'AQUIFER FLOOD · PRESSURE DROP',
   cvBadgeA:'EVENT ACTIVE: MAGMA SURGE — HEAT x1.6 | ROCK DENSITY +30%',
   cvBadgeB:'EVENT ACTIVE: AQUIFER FLOOD — PRESSURE DROP | EXCESS COOLING = OVER-PRESSURE',
-  cvFault:'FAULT SHIFT', cvFaultB:'FAULT LINE', cvAquifer:'AQUIFER', cvGas:'GAS POCKET', cvPressure:'PRESSURE ▼',
+  cvFault:'FAULT SHIFT', cvFaultB:'FAULT LINE', cvAquifer:'AQUIFER', cvGas:'GAS POCKET', cvPressure:'PRESSURE ▼', cvBreach:'AQUIFER BREACH ▸ SHAFT',
   cvIntroA:'SECTOR A — BASALT CORE', cvIntroB:'SECTOR B — PRESSURIZED GAS & AQUIFER', cvIntroSub:'5 ATTEMPTS · REACH THE DEEP CORE VAULT',
-  markerTxt:'Attempt {n}: {d}%',
+  markerTxt:'A{n}: {d}%',
   r1Title:'ROUND 1 COMPLETE', r1Sector:'SECTOR A SEALED', r1Sub:'EYES ON MAIN PROJECTOR',
   finalDepth:'FINAL DEPTH', attemptsUsed:'ATTEMPTS USED', syncCode:'ROUND 1 SYNC CODE',
   r1Hint:'Show this code to the facilitator and wait for instructions.',
@@ -532,7 +542,7 @@ en:{
   pjStage1:'1 · BLIND LEADERBOARD', pjStage2:'2 · DECLASSIFY', pjStage3:'3 · DEBRIEF',
   pjNext:'NEXT ▶', pjBack:'◀ BACK', pjClose:'✕ CLOSE',
   pj1Title:'DEEP CORE RESULTS <b>// BLIND LEADERBOARD</b>',
-  pjSecA:'SECTOR A · ROUND 1', pjSecB:'SECTOR B · ROUND 2',
+  pjSecA:'ROUND 1 · BEFORE SWAP', pjSecB:'ROUND 2 · AFTER SWAP',
   pjAttempts:'attempts', pjBA:'A1 → FINAL',
   pjQuestion:'Same drill, same rock, same rules for every squad — yet results shifted between Sector A and Sector B. What changed?',
   pj2Title:'EXPERIMENT <b>// DECLASSIFIED</b>', pj2Hint:'Click a card to flip it.',
@@ -588,7 +598,7 @@ ar:{
     'المنصّة <b>حتمية 100%</b>: الإعدادات نفسها في الظروف نفسها تعطي دائماً النتيجة نفسها. لا حظّ — فقط التوازن.'
   ],
   manualA:'<b>القطاع A · لبّ البازلت</b> — الصخور البركانية الكثيفة تحتاج عزماً؛ والحرارة هي العدو الأول.',
-  manualB:'<b>القطاع B · غاز مضغوط وخزان مياه جوفية</b> — رواسب طرية فوق جيب غاز. غطاء الطَّفَل الهشّ يتشقق تحت العزم العالي، والطين الطري ينهار حول رأس حفر بطيء، والتبريد الزائد يرفع ضغط البئر.',
+  manualB:'<b>القطاع B · غاز مضغوط وخزان مياه جوفية</b> — طين رطب وحجر رملي حامل للمياه فوق جيوب غاز مضغوط. الحجر الرملي يتشقق تحت العزم العالي، والطين الرطب ينهار حول رأس حفر بطيء، والتبريد الزائد يرفع ضغط البئر.',
   txTitle:'إرسال مستشار المهمة',
   txEmergencyA:'⚠ إرسال طارئ — اندفاع الصهارة', txEmergencyB:'⚠ إرسال طارئ — فيضان المياه الجوفية',
   txFrom:'من', txRe:'بخصوص: المحاولة {n} · توقف عند {d}%', txReEventA:'بخصوص: اندفاع الصهارة', txReEventB:'بخصوص: فيضان المياه الجوفية وهبوط الضغط',
@@ -605,21 +615,21 @@ ar:{
   halt_OVERCOOL:'توقف عند {d}% — إغراق بالتبريد (فقدان الضغط)',
   haltB_THERMAL:'توقف عند {d}% — حمل حراري زائد',
   haltB_DEFLECT:'توقف عند {d}% — انحراف رأس الحفر عن خط الصدع',
-  haltB_SLOW:'توقف عند {d}% — انهيار الرواسب (رأس الحفر بطيء)',
+  haltB_SLOW:'توقف عند {d}% — انهيار الطين الرطب (رأس الحفر بطيء)',
   haltB_OVERTORQUE:'توقف عند {d}% — تشقق مبكر (توقف بسبب الغاز)',
   haltB_OVERCOOL:'توقف عند {d}% — ضغط زائد في البئر',
   vaultBreached:'تم اختراق الخزنة — عمق 100%',
   LA_topsoil:'التربة والرمل', LA_limestone:'الحجر الجيري المتشقق', LA_basalt:'البازلت الكثيف', LA_magma:'جيب الصهارة', LA_vault:'خزنة اللبّ العميق',
-  LB_topsoil:'التربة والطمي', LB_limestone:'رواسب طينية طرية', LB_basalt:'غطاء الطَّفَل الهشّ', LB_magma:'جيب الغاز المضغوط', LB_vault:'خزنة اللبّ العميق',
+  LB_topsoil:'التربة والطمي', LB_limestone:'طين رطب', LB_basalt:'حجر رملي وخزان مياه', LB_magma:'جيوب غاز مضغوط', LB_vault:'خزنة اللبّ العميق',
   LwA_topsoil:'طبقة التربة السطحية', LwA_limestone:'الحجر الجيري المتشقق', LwA_basalt:'طبقة البازلت الكثيف', LwA_magma:'جيب الصهارة', LwA_vault:'درع الخزنة',
-  LwB_topsoil:'التربة والطمي', LwB_limestone:'الرواسب الطينية الطرية', LwB_basalt:'غطاء الطَّفَل الهشّ', LwB_magma:'جيب الغاز المضغوط', LwB_vault:'درع الخزنة',
+  LwB_topsoil:'التربة والطمي', LwB_limestone:'الطين الرطب', LwB_basalt:'الحجر الرملي الحامل للمياه', LwB_magma:'جيوب الغاز المضغوط', LwB_vault:'درع الخزنة',
   cvAnomaly:'⚠ تم رصد ظاهرة شاذة تحت الأرض',
   cvAnomalySubA:'اندفاع صهارة · انزياح خط الصدع', cvAnomalySubB:'فيضان مياه جوفية · هبوط الضغط',
   cvBadgeA:'حدث نشط: اندفاع صهارة — الحرارة ×1.6 | كثافة الصخور +30%',
   cvBadgeB:'حدث نشط: فيضان مياه جوفية — هبوط الضغط | التبريد الزائد = ضغط زائد',
-  cvFault:'انزياح الصدع', cvFaultB:'خط الصدع', cvAquifer:'خزان مياه', cvGas:'جيب غاز', cvPressure:'الضغط ▼',
+  cvFault:'انزياح الصدع', cvFaultB:'خط الصدع', cvAquifer:'خزان مياه', cvGas:'جيب غاز', cvPressure:'الضغط ▼', cvBreach:'اختراق الخزان ◂ البئر',
   cvIntroA:'القطاع A — لبّ البازلت', cvIntroB:'القطاع B — غاز مضغوط وخزان مياه جوفية', cvIntroSub:'5 محاولات · اوصلوا إلى خزنة اللبّ العميق',
-  markerTxt:'المحاولة {n}: {d}%',
+  markerTxt:'م{n}: {d}%',
   r1Title:'اكتملت الجولة 1', r1Sector:'تم إغلاق القطاع A', r1Sub:'انظروا إلى شاشة العرض الرئيسية',
   finalDepth:'العمق النهائي', attemptsUsed:'المحاولات المستخدمة', syncCode:'رمز مزامنة الجولة 1',
   r1Hint:'اعرضوا هذا الرمز على الميسّر وانتظروا التعليمات.',
@@ -646,7 +656,7 @@ ar:{
   pjStage1:'1 · ترتيب أعمى', pjStage2:'2 · رفع السرية', pjStage3:'3 · النقاش',
   pjNext:'التالي ◀', pjBack:'▶ السابق', pjClose:'✕ إغلاق',
   pj1Title:'نتائج اللبّ العميق <b>// ترتيب أعمى</b>',
-  pjSecA:'القطاع A · الجولة 1', pjSecB:'القطاع B · الجولة 2',
+  pjSecA:'الجولة 1 · قبل التبديل', pjSecB:'الجولة 2 · بعد التبديل',
   pjAttempts:'محاولات', pjBA:'م1 ← النهائية',
   pjQuestion:'الحفّار نفسه والصخور نفسها والقواعد نفسها لكل الفرق — ومع ذلك تغيّرت النتائج بين القطاع A والقطاع B. ما الذي تغيّر؟',
   pj2Title:'التجربة <b>// رُفعت السرية</b>', pj2Hint:'انقر على البطاقة لقلبها.',
@@ -786,8 +796,8 @@ function impactPhrase(primary, v, lw, sec, L){
   if (L==='en'){
     if (sec==='B'){
       const b = {
-        OVERTORQUE:`driving Power to ${v.p}% fractured the brittle shale above the gas pocket — the pressure release stalled the bit`,
-        SLOW:`holding Speed at just ${v.s}% let the soft sediment collapse around the bit`,
+        OVERTORQUE:`driving Power to ${v.p}% fractured the sandstone cap above the gas pockets — the pressure release stalled the bit`,
+        SLOW:`holding Speed at just ${v.s}% let the wet clay collapse around the bit`,
         OVERCOOL:`pumping Cooling to ${v.c}% for that load over-pressurized the borehole`,
         DEFLECT:`pushing Speed to ${v.s}% drove the bit off the fault line`
       }[primary];
@@ -805,8 +815,8 @@ function impactPhrase(primary, v, lw, sec, L){
   }
   if (sec==='B'){
     const b = {
-      OVERTORQUE:`رفع القوة إلى ${v.p}% شقّق غطاء الطَّفَل الهشّ فوق جيب الغاز — فأوقف تسرّب الضغط رأس الحفر`,
-      SLOW:`إبقاء السرعة على ${v.s}% فقط جعل الرواسب الطرية تنهار حول رأس الحفر`,
+      OVERTORQUE:`رفع القوة إلى ${v.p}% شقّق الحجر الرملي فوق جيوب الغاز — فأوقف تسرّب الضغط رأس الحفر`,
+      SLOW:`إبقاء السرعة على ${v.s}% فقط جعل الطين الرطب ينهار حول رأس الحفر`,
       OVERCOOL:`ضخّ التبريد إلى ${v.c}% مقارنةً بالحمل رفع ضغط البئر أكثر من اللازم`,
       DEFLECT:`رفع السرعة إلى ${v.s}% حرف رأس الحفر عن خط الصدع`
     }[primary];
@@ -858,15 +868,15 @@ const ISSUE = {
   B:{
     en:{ cup:v=>`Cooling at ${v.c}% is too low even with the flood water — the bit will overheat`,
          cdown:v=>`Cooling at ${v.c}% on top of the flood water will over-pressurize the borehole`,
-         pup:v=>`Power at ${v.p}% lacks the torque for the waterlogged shale`,
-         pdown:v=>`Power at ${v.p}% will fracture the shale and stall the bit`,
-         sup:v=>`Speed at ${v.s}% is too slow — the flooded sediment will collapse around the bit`,
+         pup:v=>`Power at ${v.p}% lacks the torque for the waterlogged sandstone`,
+         pdown:v=>`Power at ${v.p}% will fracture the sandstone cap and stall the bit`,
+         sup:v=>`Speed at ${v.s}% is too slow — the flooded clay will collapse around the bit`,
          sdown:v=>`Speed at ${v.s}% will deflect the bit off the fault line` },
     ar:{ cup:v=>`التبريد على ${v.c}% منخفض جداً حتى مع مياه الفيضان — سترتفع حرارة رأس الحفر`,
          cdown:v=>`التبريد على ${v.c}% فوق مياه الفيضان سيرفع ضغط البئر أكثر من اللازم`,
-         pup:v=>`القوة على ${v.p}% لا توفّر عزماً كافياً للطَّفَل المشبع بالماء`,
-         pdown:v=>`القوة على ${v.p}% ستشقّق الطَّفَل وتوقف رأس الحفر`,
-         sup:v=>`السرعة على ${v.s}% بطيئة جداً — ستنهار الرواسب المغمورة حول رأس الحفر`,
+         pup:v=>`القوة على ${v.p}% لا توفّر عزماً كافياً للحجر الرملي المشبع بالماء`,
+         pdown:v=>`القوة على ${v.p}% ستشقّق الحجر الرملي وتوقف رأس الحفر`,
+         sup:v=>`السرعة على ${v.s}% بطيئة جداً — سينهار الطين المغمور حول رأس الحفر`,
          sdown:v=>`السرعة على ${v.s}% ستحرف رأس الحفر عن خط الصدع` }
   }
 };
@@ -1659,12 +1669,19 @@ function drawSectorA(x, g, t, evP){
   }
 
 }
-/* ---------- SECTOR B: pressurized gas & aquifer ---------- */
-function aquiferLens(g){ return {cx:g.W*0.27, cy:g.y(33), rx:Math.max(60, g.W*0.17), ry:Math.max(7, (g.y(38)-g.y(28))/2)}; }
-function gasDome(g){ return {cx:g.W*0.76, cy:g.y(86), rx:Math.max(56, g.W*0.15), ry:Math.max(12,(g.y(93)-g.y(77))/2)}; }
+/* ---------- SECTOR B: wet clay, sandstone aquifer, pressurized gas ---------- */
+function aqBand(g){ return {top:g.y(51), bot:g.y(58)}; }
+function aqTop(g,X){ return aqBand(g).top + Math.sin(X*0.011)*3; }
+function aqBot(g,X){ return aqBand(g).bot + Math.sin(X*0.009+1.7)*3; }
+function aqPath(x,g){ const W=g.W; x.beginPath(); x.moveTo(0, aqTop(g,0)); for (let X=0; X<=W; X+=8) x.lineTo(X, aqTop(g,X)); for (let X=W; X>=0; X-=8) x.lineTo(X, aqBot(g,X)); x.closePath(); }
+function gasPockets(g){ const W=g.W, Y=g.y; return [
+  {cx:W*0.78, cy:Y(83), rx:Math.max(50,W*0.13), ry:Math.max(10,(Y(90)-Y(76))/2), big:true},
+  {cx:W*0.19, cy:Y(80), rx:Math.max(36,W*0.09), ry:Math.max(8,(Y(85)-Y(75))/2)},
+  {cx:W*0.40, cy:Y(89), rx:Math.max(28,W*0.065), ry:Math.max(6,(Y(92)-Y(86))/2)} ]; }
+function faultPtsB(g){ const fr = mulberry32(919); let fx = g.W*0.58, fy = g.y(22); const pts=[[fx,fy]]; while (fy < g.y(94)){ fy += 10; fx -= 3.2 + (fr()-.5)*4; pts.push([fx,fy]); } return pts; }
 function drawStrataB(x,g,R){
   const {W,H} = g, Y = g.y;
-  // 1. topsoil & silt (grey-brown, fine laminations, pebbles)
+  // 1. topsoil & silt
   let top = g.y0+1, bot = Y(15);
   let gr = x.createLinearGradient(0,top,0,bot);
   gr.addColorStop(0,'#9c8a6c'); gr.addColorStop(.25,'#7d6c52'); gr.addColorStop(1,'#544737');
@@ -1675,144 +1692,161 @@ function drawStrataB(x,g,R){
     for (let X=0; X<=W; X+=10){ const v = yy + Math.sin(X*0.018 + i)*1.2; X ? x.lineTo(X,v) : x.moveTo(X,v); } x.stroke();
   }
   for (let i=0;i<W*0.12;i++){ x.fillStyle = `rgba(${150+R()*60|0},${140+R()*50|0},${120+R()*40|0},.7)`; const s=1+R()*3; x.fillRect(R()*W, top+R()*(bot-top), s, s*.7); }
-  // 2. soft clay sediment (banded ochre / rust, wavy)
+  // 2. wet clay (dark, smooth, glossy sheen, seep droplets)
   top = bot; bot = Y(40);
-  const bands = ['#5a4233','#6b4c36','#77553a','#5d4536','#4b3a30','#6e5240'];
-  for (let yy = top, i=0; yy < bot; i++){
-    const bh = Math.min(bot-yy, 6 + R()*10);
-    x.fillStyle = bands[i % bands.length]; x.beginPath(); x.moveTo(0, yy);
-    for (let X=0; X<=W; X+=12) x.lineTo(X, yy + Math.sin(X*0.012 + i*0.9)*2.2);
-    x.lineTo(W, yy+bh+3); x.lineTo(0, yy+bh+3); x.closePath(); x.fill();
-    yy += bh;
-  }
-  for (let i=0;i<W*0.5;i++){ x.fillStyle = R()<.5 ? 'rgba(20,12,8,.35)' : 'rgba(230,190,150,.12)'; x.fillRect(R()*W, top+R()*(bot-top), 2, 1); }
-  // embedded fossils / shells
-  for (let i=0;i<Math.max(4,W/120);i++){
-    const fx = R()*W, fy = top + 6 + R()*(bot-top-12), fr = 3 + R()*3;
-    x.strokeStyle = 'rgba(232,214,180,.35)'; x.lineWidth = 1; x.beginPath();
-    for (let a=0; a<Math.PI*3.2; a+=0.3){ const r = fr*a/(Math.PI*3.2); x.lineTo(fx + Math.cos(a)*r, fy + Math.sin(a)*r); } x.stroke();
-  }
-  // aquifer lens (static body of water-saturated sand)
-  const A = aquiferLens(g);
-  x.save(); x.beginPath(); x.ellipse(A.cx, A.cy, A.rx, A.ry, 0, 0, Math.PI*2); x.clip();
-  gr = x.createLinearGradient(0, A.cy-A.ry, 0, A.cy+A.ry); gr.addColorStop(0,'#0c4a6e'); gr.addColorStop(1,'#082f49');
-  x.fillStyle = gr; x.fillRect(A.cx-A.rx, A.cy-A.ry, A.rx*2, A.ry*2);
-  for (let i=0;i<A.rx*1.4;i++){ x.fillStyle = `rgba(125,211,252,${.12+R()*.3})`; x.fillRect(A.cx-A.rx+R()*A.rx*2, A.cy-A.ry+R()*A.ry*2, 1.5, 1.5); }
-  x.restore();
-  x.strokeStyle = 'rgba(56,189,248,.55)'; x.lineWidth = 1.2; x.beginPath(); x.ellipse(A.cx, A.cy, A.rx, A.ry, 0, 0, Math.PI*2); x.stroke();
-  // 3. brittle shale cap (dark slate, thin fissile laminations, micro-cracks)
-  top = bot; bot = Y(70);
-  gr = x.createLinearGradient(0,top,0,bot); gr.addColorStop(0,'#2b3240'); gr.addColorStop(1,'#1a1f29');
+  gr = x.createLinearGradient(0,top,0,bot); gr.addColorStop(0,'#4a4038'); gr.addColorStop(.5,'#3b3430'); gr.addColorStop(1,'#2c2826');
   x.fillStyle = gr; x.fillRect(0,top,W,bot-top);
-  for (let yy = top+2; yy < bot; yy += 2.5 + R()*2.5){
-    x.strokeStyle = R()<.5 ? 'rgba(0,0,0,.45)' : 'rgba(148,163,184,.12)'; x.lineWidth = 1; x.beginPath();
-    let X = R()*-30; x.moveTo(X, yy);
-    while (X < W){ X += 30 + R()*60; x.lineTo(X, yy + (R()-.5)*1.2); }
-    x.stroke();
+  for (let yy = top+4, i=0; yy < bot; yy += 7 + R()*7, i++){
+    x.strokeStyle = i%2 ? 'rgba(0,0,0,.30)' : 'rgba(120,100,85,.22)'; x.lineWidth = 2; x.beginPath();
+    for (let X=0; X<=W; X+=10){ const v = yy + Math.sin(X*0.009 + i*1.3)*3; X ? x.lineTo(X,v) : x.moveTo(X,v); } x.stroke();
   }
-  for (let i=0;i<W/30;i++){
-    let cx0 = R()*W, cy0 = top + R()*(bot-top);
-    x.strokeStyle = 'rgba(5,7,12,.8)'; x.lineWidth = 1; x.beginPath(); x.moveTo(cx0, cy0);
-    for (let k=0;k<4;k++){ cx0 += (R()-.5)*16; cy0 += 3 + R()*6; x.lineTo(cx0, cy0); } x.stroke();
+  for (let i=0;i<W/9;i++){ const sx = R()*W, sy = top+R()*(bot-top), sl = 8+R()*26; x.fillStyle = `rgba(186,220,240,${.07+R()*.12})`; x.fillRect(sx, sy, sl, 1); }
+  for (let i=0;i<W/14;i++){ x.fillStyle = `rgba(125,211,252,${.25+R()*.35})`; const dx=R()*W, dy=top+R()*(bot-top); x.fillRect(dx, dy, 1.5, 2.5); }
+  // 3. sandstone (tan, cross-bedded, grainy)
+  top = bot; bot = Y(70);
+  gr = x.createLinearGradient(0,top,0,bot); gr.addColorStop(0,'#a8794a'); gr.addColorStop(.5,'#94673d'); gr.addColorStop(1,'#6f4c2e');
+  x.fillStyle = gr; x.fillRect(0,top,W,bot-top);
+  for (let yy = top; yy < bot; ){
+    const sh = 10 + R()*12;
+    x.strokeStyle = 'rgba(60,35,15,.45)'; x.lineWidth = 1; x.beginPath(); x.moveTo(0, yy); x.lineTo(W, yy + (R()-.5)*3); x.stroke();
+    const dir = R()<.5 ? 1 : -1;
+    for (let X = -20 + R()*12; X < W+20; X += 7 + R()*5){
+      x.strokeStyle = 'rgba(70,42,20,.30)'; x.beginPath(); x.moveTo(X, yy+1); x.quadraticCurveTo(X + dir*sh*.4, yy + sh*.3, X + dir*sh*.9, yy + sh - 1); x.stroke();
+    }
+    yy += sh;
   }
-  for (let i=0;i<W*0.25;i++){ x.fillStyle = R()<.7 ? 'rgba(201,214,230,.35)' : 'rgba(214,180,90,.5)'; x.fillRect(R()*W, top+R()*(bot-top), 1, 1); }
-  // 4. pressurized gas reservoir (porous sandstone, teal-dark)
+  for (let i=0;i<W*1.2;i++){ x.fillStyle = R()<.5 ? 'rgba(240,215,170,.35)' : 'rgba(50,30,12,.35)'; x.fillRect(R()*W, top+R()*(bot-top), 1, 1); }
+  // aquifer: water-saturated sandstone channel crossing the shaft (51–58%)
+  x.save(); aqPath(x,g); x.clip();
+  gr = x.createLinearGradient(0, aqBand(g).top-4, 0, aqBand(g).bot+4); gr.addColorStop(0,'#0c4a6e'); gr.addColorStop(1,'#082f49');
+  x.fillStyle = gr; x.fillRect(0, aqBand(g).top-4, W, aqBand(g).bot-aqBand(g).top+8);
+  for (let i=0;i<W*0.5;i++){ x.fillStyle = `rgba(125,211,252,${.10+R()*.25})`; x.fillRect(R()*W, aqBand(g).top-3+R()*(aqBand(g).bot-aqBand(g).top+6), 1.5, 1.5); }
+  x.restore();
+  x.strokeStyle = 'rgba(56,189,248,.6)'; x.lineWidth = 1.2;
+  x.beginPath(); for (let X=0; X<=W; X+=8) X ? x.lineTo(X, aqTop(g,X)) : x.moveTo(X, aqTop(g,X)); x.stroke();
+  x.beginPath(); for (let X=0; X<=W; X+=8) X ? x.lineTo(X, aqBot(g,X)) : x.moveTo(X, aqBot(g,X)); x.stroke();
+  // 4. pressurized gas reservoir (porous, teal-dark)
   top = bot; bot = H;
   gr = x.createLinearGradient(0,top,0,bot); gr.addColorStop(0,'#0f2a2c'); gr.addColorStop(.5,'#123236'); gr.addColorStop(1,'#091a1c');
   x.fillStyle = gr; x.fillRect(0,top,W,bot-top);
   for (let i=0;i<W*1.1;i++){ const s = R()*2.6+.6; x.fillStyle = R()<.6 ? 'rgba(0,0,0,.45)' : 'rgba(94,234,212,.10)'; x.beginPath(); x.arc(R()*W, top+R()*(bot-top), s, 0, Math.PI*2); x.fill(); }
-  // gas dome outline (anticline trap)
-  const Gd = gasDome(g);
-  x.strokeStyle = 'rgba(45,212,191,.35)'; x.lineWidth = 1.5; x.setLineDash([6,4]);
-  x.beginPath(); x.ellipse(Gd.cx, Gd.cy, Gd.rx, Gd.ry, 0, Math.PI, Math.PI*2); x.stroke(); x.setLineDash([]);
-  // static fault line cutting the column
-  x.strokeStyle = '#05070c'; x.lineWidth = 3; x.beginPath();
-  let fx = W*0.58, fy = Y(22); x.moveTo(fx, fy);
-  const fr = mulberry32(919);
-  while (fy < Y(94)){ fy += 10; fx -= 3.2 + (fr()-.5)*4; x.lineTo(fx, fy); }
-  x.stroke();
+  gasPockets(g).forEach(P=>{
+    x.fillStyle = 'rgba(4,30,32,.75)'; x.beginPath(); x.ellipse(P.cx, P.cy, P.rx, P.ry, 0, 0, Math.PI*2); x.fill();
+    x.strokeStyle = 'rgba(45,212,191,.45)'; x.lineWidth = 1.5; x.setLineDash([6,4]);
+    x.beginPath(); x.ellipse(P.cx, P.cy, P.rx, P.ry, 0, 0, Math.PI*2); x.stroke(); x.setLineDash([]);
+  });
+  // static fault line
+  const fp = faultPtsB(g);
+  x.strokeStyle = '#05070c'; x.lineWidth = 3; x.beginPath(); fp.forEach(([a,b],i)=> i ? x.lineTo(a,b) : x.moveTo(a,b)); x.stroke();
   x.strokeStyle = 'rgba(148,163,184,.25)'; x.lineWidth = 1; x.stroke();
-  // seams
   [15,40,70].forEach(d=>{ x.fillStyle='rgba(0,0,0,.6)'; x.fillRect(0, Y(d)-1, W, 2); });
 }
 
 function drawSectorB(x, g, t, evP){
-  const {W} = g, Y = g.y, A = aquiferLens(g), Gd = gasDome(g);
-  // aquifer shimmer
-  x.save(); x.beginPath(); x.ellipse(A.cx, A.cy, A.rx, A.ry, 0, 0, Math.PI*2); x.clip();
-  for (let i=0;i<5;i++){
-    const yy = A.cy - A.ry + (i+.5)*A.ry*2/5;
-    x.strokeStyle = `rgba(186,230,253,${.18 + .12*Math.sin(t*0.003+i)})`; x.lineWidth = 1; x.beginPath();
-    for (let X = A.cx-A.rx; X <= A.cx+A.rx; X += 6){ const v = yy + Math.sin(X*0.08 + t*0.004 + i)*1.4; X===A.cx-A.rx ? x.moveTo(X,v) : x.lineTo(X,v); }
+  const {W} = g, Y = g.y, AB = aqBand(g), PK = gasPockets(g);
+  // rushing aquifer current (faster & brighter during the flood)
+  const sp = 0.035*(1 + evP*3.5);
+  x.save(); aqPath(x,g); x.clip();
+  if (evP > 0){ x.fillStyle = `rgba(56,189,248,${.25*evP})`; x.fillRect(0, AB.top-4, W, AB.bot-AB.top+8); }
+  x.setLineDash([22,16]);
+  for (let i=0;i<4;i++){
+    const yy = AB.top + (i+.5)*(AB.bot-AB.top)/4, amp = 1.2 + evP*2;
+    x.lineDashOffset = -(t*sp*(1+i*.15)) - i*9;
+    x.strokeStyle = `rgba(186,230,253,${.35 + .35*evP})`; x.lineWidth = 1.2; x.beginPath();
+    for (let X=0; X<=W; X+=6){ const v = yy + Math.sin(X*0.06 - t*sp*0.15 + i)*amp; X ? x.lineTo(X,v) : x.moveTo(X,v); }
     x.stroke();
   }
-  x.restore();
-  if (evP < 1){
-    x.font = 'bold 10px Consolas,Tahoma,monospace'; x.textAlign = 'center'; x.fillStyle = `rgba(125,211,252,${.85*(1-evP*.5)})`;
-    x.fillText('≈ ' + t2('cvAquifer'), A.cx, A.cy + 3, A.rx*1.8);
-  }
-  // pressurized gas glow (dims after the pressure drop)
-  const pulse = 0.6 + 0.4*Math.sin(t*0.003);
-  const gp = (1 - evP*0.65);
-  const rg = x.createRadialGradient(Gd.cx, Gd.cy, 2, Gd.cx, Gd.cy, Gd.rx);
-  rg.addColorStop(0, `rgba(153,246,228,${(.55*pulse+.15)*gp})`); rg.addColorStop(.45, `rgba(20,184,166,${.4*pulse*gp})`); rg.addColorStop(1, 'rgba(13,148,136,0)');
-  x.save(); x.translate(Gd.cx, Gd.cy); x.scale(1, Gd.ry/Gd.rx); x.translate(-Gd.cx, -Gd.cy);
-  x.fillStyle = rg; x.beginPath(); x.arc(Gd.cx, Gd.cy, Gd.rx, 0, Math.PI*2); x.fill(); x.restore();
-  x.font = 'bold 10px Consolas,Tahoma,monospace'; x.textAlign = 'center'; x.fillStyle = `rgba(153,246,228,${.8*gp+.1})`;
-  x.fillText(t2('cvGas'), Gd.cx, Gd.cy + 3);
-  // rising gas micro-bubbles through porous rock
-  for (let i=0;i<22;i++){
-    const ph = (t*0.00018*(1+(i%5)*.25) + i*0.137) % 1;
-    const bx = Gd.cx - Gd.rx*0.8 + ((i*97)%100)/100*Gd.rx*1.6 + Math.sin(t*0.002+i)*3;
-    const by = Gd.cy - ph*(Gd.cy - Y(71));
-    x.strokeStyle = `rgba(153,246,228,${(1-ph)*.55*gp})`; x.lineWidth = 1;
-    x.beginPath(); x.arc(bx, by, 1 + (i%3), 0, Math.PI*2); x.stroke();
-  }
+  x.setLineDash([]); x.restore();
+  x.font = 'bold 10px Consolas,Tahoma,monospace'; x.textAlign = 'left'; x.fillStyle = 'rgba(186,230,253,.9)';
+  const lx = clamp(W*0.07, 50, W-120);
+  x.fillStyle = 'rgba(4,22,40,.8)'; const lt = '≈ ' + t2('cvAquifer') + ' ≫', lw = x.measureText(lt).width;
+  x.fillRect(lx-4, (AB.top+AB.bot)/2 - 7, lw+8, 14);
+  x.fillStyle = 'rgba(186,230,253,.95)'; x.fillText(lt, lx, (AB.top+AB.bot)/2 + 3.5);
+  // pressurized gas pockets (dim after the pressure drop)
+  const gp = 1 - evP*0.65;
+  PK.forEach((P,k)=>{
+    const pulse = 0.6 + 0.4*Math.sin(t*0.003 + k*1.7);
+    const rg = x.createRadialGradient(P.cx, P.cy, 2, P.cx, P.cy, P.rx);
+    rg.addColorStop(0, `rgba(165,243,252,${(.6*pulse+.15)*gp})`); rg.addColorStop(.45, `rgba(20,184,166,${.45*pulse*gp})`); rg.addColorStop(1, 'rgba(13,148,136,0)');
+    x.save(); x.translate(P.cx, P.cy); x.scale(1, P.ry/P.rx); x.translate(-P.cx, -P.cy);
+    x.fillStyle = rg; x.beginPath(); x.arc(P.cx, P.cy, P.rx, 0, Math.PI*2); x.fill(); x.restore();
+    for (let i=0;i<9;i++){
+      const ph = (t*0.00018*(1+(i%4)*.3) + i*0.13 + k*.31) % 1;
+      const bx = P.cx - P.rx*0.7 + ((i*37+k*13)%100)/100*P.rx*1.4 + Math.sin(t*0.002+i)*3;
+      const by = P.cy - ph*(P.cy - Y(71));
+      x.strokeStyle = `rgba(165,243,252,${(1-ph)*.6*gp})`; x.lineWidth = 1;
+      x.beginPath(); x.arc(bx, by, 1 + (i%3), 0, Math.PI*2); x.stroke();
+    }
+    if (P.big){ x.font = 'bold 10px Consolas,Tahoma,monospace'; x.textAlign = 'center'; x.fillStyle = `rgba(165,243,252,${.8*gp+.1})`; x.fillText(t2('cvGas'), P.cx, P.cy + 3); }
+  });
   if (evP > 0){
-    // water seeping from the aquifer down along the fault
-    const fr = mulberry32(919); let fx = g.W*0.58, fy = Y(22); const pts = [[fx,fy]];
-    while (fy < Y(94)){ fy += 10; fx -= 3.2 + (fr()-.5)*4; pts.push([fx,fy]); }
+    // seepage down the fault
+    const pts = faultPtsB(g);
     x.lineCap = 'round';
     x.strokeStyle = `rgba(56,189,248,${.35*evP})`; x.lineWidth = 7; strokePath(x, pts, clamp(evP*1.3,0,1));
     x.strokeStyle = `rgba(186,230,253,${.9*evP})`; x.lineWidth = 1.6; strokePath(x, pts, clamp(evP*1.3,0,1));
     x.lineCap = 'butt';
     // flood water rising through the lower column
-    const surf = Y(97) - (Y(97) - Y(58))*evP;
+    const surf = Y(97) - (Y(97) - Y(62))*evP;
     x.save(); x.beginPath(); x.rect(0, surf - 6, W, Y(97) - surf + 6); x.clip();
+    const wv = X => surf + Math.sin(X*0.05 + t*0.006)*2.6 + Math.sin(X*0.013 - t*0.003)*1.8;
     const wg = x.createLinearGradient(0, surf, 0, Y(97));
     wg.addColorStop(0, `rgba(56,189,248,${.42*evP})`); wg.addColorStop(1, `rgba(12,74,110,${.6*evP})`);
     x.fillStyle = wg; x.beginPath(); x.moveTo(0, Y(97));
-    for (let X=0; X<=W; X+=8) x.lineTo(X, surf + Math.sin(X*0.05 + t*0.004)*2.4 + Math.sin(X*0.013 - t*0.002)*1.6);
+    for (let X=0; X<=W; X+=8) x.lineTo(X, wv(X));
     x.lineTo(W, Y(97)); x.closePath(); x.fill();
     x.strokeStyle = `rgba(224,242,254,${.8*evP})`; x.lineWidth = 1.4; x.beginPath();
-    for (let X=0; X<=W; X+=8){ const v = surf + Math.sin(X*0.05 + t*0.004)*2.4 + Math.sin(X*0.013 - t*0.002)*1.6; X ? x.lineTo(X,v) : x.moveTo(X,v); }
+    for (let X=0; X<=W; X+=8) X ? x.lineTo(X, wv(X)) : x.moveTo(X, wv(X));
     x.stroke();
-    for (let i=0;i<10;i++){
-      const yy = surf + 10 + ((t*0.02 + i*23) % Math.max(10, Y(97)-surf-10));
-      x.strokeStyle = `rgba(186,230,253,${.10*evP})`; x.beginPath(); x.moveTo((i*131)%W, yy); x.lineTo((i*131)%W + 40, yy); x.stroke();
+    for (let i=0;i<12;i++){
+      const yy = surf + 10 + ((i*23) % Math.max(10, Y(97)-surf-10)), xx = ((t*0.06*(1+i%3*.4)) + i*131) % (W+60) - 60;
+      x.strokeStyle = `rgba(186,230,253,${.14*evP})`; x.beginPath(); x.moveTo(xx, yy); x.lineTo(xx + 40, yy); x.stroke();
     }
     x.restore();
-    // pressure-drop gauge label
     if (evP > .5){
+      const P = PK[0];
       x.font = 'bold 11px Consolas,Tahoma,monospace'; x.textAlign = 'left';
       const txt = t2('cvPressure'), tw = x.measureText(txt).width;
-      const bx = clamp(Gd.cx - tw/2 - 6, 50, W - tw - 18), by = Gd.cy - Gd.ry - 22;
+      const bx = clamp(P.cx - tw/2 - 6, 50, W - tw - 18), by = Math.min(P.cy + P.ry + 6, g.y(94) - 18);
       x.fillStyle = `rgba(4,22,40,${.85*evP})`; x.fillRect(bx, by, tw+12, 17);
       x.strokeStyle = `rgba(56,189,248,${evP})`; x.strokeRect(bx+.5, by+.5, tw+11, 16);
       x.fillStyle = `rgba(224,242,254,${evP})`; x.fillText(txt, bx+6, by+12.5);
     }
-    // borehole over-pressure corridor
-    const w1 = 15 - 6*evP, ya = Y(58), yb = Y(95);
-    x.save(); x.setLineDash([4,4]); x.strokeStyle = `rgba(56,189,248,${.85*evP})`; x.lineWidth = 1.5;
-    for (const s of [-1,1]){ x.beginPath(); x.moveTo(g.cx+s*15, ya); x.lineTo(g.cx+s*w1, ya+12); x.lineTo(g.cx+s*w1, yb); x.stroke(); }
-    x.restore();
   } else {
-    x.font = 'bold 9px Consolas,Tahoma,monospace'; x.textAlign = 'left'; x.fillStyle = 'rgba(148,163,184,.55)';
-    x.fillText(t2('cvFaultB'), clamp(g.W*0.58 - 70, 50, W-90), Y(52));
+    x.font = 'bold 9px Consolas,Tahoma,monospace'; x.textAlign = 'left'; x.fillStyle = 'rgba(30,20,10,.75)';
+    x.fillText(t2('cvFaultB'), clamp(g.W*0.58 - 74, 50, W-90), Y(45));
+  }
+}
+/* flood visibly pouring into the shaft (drawn over the bore) */
+function drawShaftFloodB(x, g, t, evP){
+  if (ENG.sector !== 'B' || evP <= 0) return;
+  const AB = aqBand(g), top = AB.top, full = g.y(95), cx = g.cx;
+  const bot = top + (full - top)*clamp(evP*1.4, 0, 1);
+  x.fillStyle = `rgba(14,116,144,${.8*evP})`; x.fillRect(cx-12, top, 24, bot-top);
+  x.save(); x.beginPath(); x.rect(cx-12, top, 24, bot-top); x.clip();
+  x.strokeStyle = `rgba(186,230,253,${.6*evP})`; x.lineWidth = 1.2;
+  for (let i=0;i<7;i++){
+    const xx = cx-10 + i*3.3, off = (t*0.14 + i*17) % 30;
+    for (let yy = top-30+off; yy < bot; yy += 30){ x.beginPath(); x.moveTo(xx, yy); x.lineTo(xx + Math.sin(yy*0.1+i)*1.5, yy+12); x.stroke(); }
+  }
+  x.restore();
+  x.fillStyle = `rgba(224,242,254,${.9*evP})`; x.fillRect(cx-12, bot-2, 24, 2);
+  // jets bursting in from both walls at the aquifer breach
+  const my = (AB.top + AB.bot)/2;
+  for (const s of [-1,1]) for (let k=0;k<7;k++){
+    const ph = (t*0.003 + k/7) % 1, jx = cx + s*(46 - ph*34), jy = my - 3 + ph*ph*12 + Math.sin(k*2.3)*2;
+    x.fillStyle = `rgba(186,230,253,${(1-ph*.6)*.9*evP})`; x.fillRect(jx-1.5, jy-1, 3, 2);
+  }
+  if (evP > .4){
+    x.font = 'bold 10px Consolas,Tahoma,monospace'; x.textAlign = 'left';
+    const txt = t2('cvBreach'), tw = x.measureText(txt).width, bx = clamp(cx + 52, 50, g.W - tw - 14), by = my - 8;
+    x.fillStyle = `rgba(4,22,40,${.88*evP})`; x.fillRect(bx, by, tw+10, 16);
+    x.strokeStyle = `rgba(56,189,248,${evP})`; x.strokeRect(bx+.5, by+.5, tw+9, 15);
+    x.fillStyle = `rgba(224,242,254,${evP})`; x.fillText(txt, bx+5, by+11.5);
   }
 }
 
-
+/* ---------- path helpers ---------- */
 function strokePath(x, pts, frac){
   const n = Math.max(2, Math.ceil(pts.length * frac));
   x.beginPath(); x.moveTo(pts[0][0], pts[0][1]);
@@ -1889,7 +1923,9 @@ function drawDrill(x, g, tipY, heat, now){
   }
   for (let k=0;k<3;k++){ x.fillStyle = vc; x.fillRect(cx-8, hTop+10+k*5, 16, 2.5); }
   // collar with cryo nozzles
-  x.fillStyle = '#1e293b'; x.fillRect(cx-14, hBot, 28, 5);
+  if (heat > .15){ const cg = x.createRadialGradient(cx, hBot+2, 1, cx, hBot+2, 18 + heat*14); cg.addColorStop(0, `rgba(255,140,60,${.5*heat})`); cg.addColorStop(1,'rgba(255,60,20,0)'); x.fillStyle = cg; x.fillRect(cx-36, hBot-20, 72, 44); }
+  x.fillStyle = heat > .15 ? heatColor(heat) : '#1e293b'; x.fillRect(cx-14, hBot, 28, 5);
+  x.fillStyle = 'rgba(0,0,0,.35)'; x.fillRect(cx-14, hBot+4, 28, 1);
   x.fillStyle = '#67e8f9'; x.fillRect(cx-14, hBot+1, 2, 3); x.fillRect(cx+12, hBot+1, 2, 3);
   // helical tungsten bit
   const bTop = hBot + 5, bw = 10;
@@ -2037,6 +2073,7 @@ function drawScene(now, evP, tipY){
     x.fillStyle = '#475569'; x.fillRect(g.cx-14, g.y0, 2, boreBot-g.y0); x.fillRect(g.cx+12, g.y0, 2, boreBot-g.y0);
     x.fillStyle = '#64748b'; for (let yy = g.y0+6; yy < boreBot; yy += 14){ x.fillRect(g.cx-16, yy, 5, 2); x.fillRect(g.cx+11, yy, 5, 2); }
   }
+  drawShaftFloodB(x, g, t, evP);
 
   // depth marker flags etched into the rock wall
   CR().history.forEach(h=>{
@@ -2109,7 +2146,7 @@ function drawScene(now, evP, tipY){
   if (evP > 0){
     const txt = t2('cvBadge'+ENG.sector);
     x.font = 'bold 11px Consolas,Tahoma,monospace';
-    const tw = Math.min(W-16, x.measureText(txt).width + 22), bx = (W-tw)/2, by = g.y(47);
+    const tw = Math.min(W-16, x.measureText(txt).width + 22), bx = (W-tw)/2, by = g.y(ENG.sector==='B' ? 31 : 47);
     const blink = Math.floor(now/500) % 2 === 0;
     x.fillStyle = ENG.sector==='B' ? 'rgba(4,22,40,.92)' : 'rgba(40,6,12,.9)'; x.fillRect(bx, by, tw, 22);
     x.strokeStyle = blink ? (ENG.sector==='B' ? '#38bdf8' : '#ff3b55') : '#eab308'; x.lineWidth = 2; x.strokeRect(bx, by, tw, 22);
@@ -2237,14 +2274,18 @@ Object.assign(I18N.en, {
   desc_omar:'Warm, upbeat and friendly — but zero information. Nothing to act on.',
   desc_qais:'Personal attacks plus sabotage: every recommendation pointed in the WRONG direction, pushed to extremes.',
   desc_ahmed:'The same precise advice as Dr. Nour — buried under pop-ups, flicker, scrambling and a 15-second buffer.',
-  pjFinal:'FINAL', pjFirst:'A1', admSwap:'R2 ADVISOR', pjEmpty:'—'
+  pjFinal:'FINAL', pjFirst:'A1', admSwap:'R2 ADVISOR', pjEmpty:'—',
+  pjSwapT:'THE SWAP', pjProof:'Same students. Same drill. Swapped advisors — the results followed the FEEDBACK, not the squad.',
+  vDrop:'dropped', vJump:'jumped', vHold:'held steady'
 });
 Object.assign(I18N.ar, {
   desc_nour:'الموقف · السلوك · الأثر، مع تغذية أمامية دقيقة: أيّ معامل يتغيّر، وفي أيّ اتجاه، وبأيّ مقدار.',
   desc_omar:'دافئ ومتحمّس ولطيف — لكن بلا أي معلومة. لا شيء يمكن تنفيذه.',
   desc_qais:'هجوم شخصي مع تخريب: كل توصية في الاتجاه الخاطئ، ودفع نحو الحدود القصوى.',
   desc_ahmed:'النصيحة الدقيقة نفسها التي يقدّمها د. نور — مدفونة تحت النوافذ المنبثقة والوميض والتشويش ومهلة 15 ثانية.',
-  pjFinal:'النهائي', pjFirst:'م1', admSwap:'مستشار ج2', pjEmpty:'—'
+  pjFinal:'النهائي', pjFirst:'م1', admSwap:'مستشار ج2', pjEmpty:'—',
+  pjSwapT:'التبديل', pjProof:'الطلاب أنفسهم. الحفّار نفسه. تبادلنا المستشارين فقط — والنتائج تبعت التغذية الراجعة، لا الفريق.',
+  vDrop:'انخفض', vJump:'قفز', vHold:'ثبت'
 });
 
 let tapTimes = [];
@@ -2404,6 +2445,13 @@ document.addEventListener('keydown', e=>{
   if (e.key==='Escape') closeProjector();
 });
 const sgn = d => (d>=0?'+':'') + d;
+function storyLine(c){
+  const r1 = A[c].r1, r2 = A[c].r2, a1 = ADVISORS[advOf(c,1)][lang], a2 = ADVISORS[advOf(c,2)][lang], nm = sqByCode(c).name[lang];
+  if (!r1.logged || !r2.logged) return `<b>${nm}</b> ${t('pjEmpty')}`;
+  const sw = r2.depth - r1.depth, v = Math.abs(sw) < 5 ? 'vHold' : sw < 0 ? 'vDrop' : 'vJump', cls = Math.abs(sw) < 5 ? '' : sw < 0 ? 'down' : 'up';
+  if (lang==='ar') return `<b>${nm}</b> <span class="${cls}">${t(v)}</span> من <b>${r1.depth}%</b> مع ${a1} إلى <b>${r2.depth}%</b> مع ${a2} <span class="${cls}">(${sgn(sw)})</span>`;
+  return `<b>${nm}</b> <span class="${cls}">${t(v)}</span> from <b>${r1.depth}%</b> with ${a1} to <b>${r2.depth}%</b> with ${a2} <span class="${cls}">(${sgn(sw)})</span>`;
+}
 function renderProjector(){
   const P = $('#projector');
   const stg = [1,2,3].map(i=>`<div class="${i===PJ.stage?'on':(i<PJ.stage?'done':'')}">${t('pjStage'+i)}</div>`).join('');
@@ -2424,7 +2472,7 @@ function renderProjector(){
   } else if (PJ.stage===2){
     const cards = ADMIN_ORDER.map(c=>{
       const sq = sqByCode(c), t1 = advOf(c,1), t2_ = advOf(c,2), r1 = A[c].r1, r2 = A[c].r2, sw = r2.depth - r1.depth;
-      const half = (r, ty, s)=> `<div class="half ${tcls[ty]}"><div class="rl">${t('pjR'+r)} · ${t('pjSec'+(r===1?'A':'B')).split('·')[0].trim()}</div>
+      const half = (r, ty, s)=> `<div class="half ${tcls[ty]}"><div class="rl">${t('pjR'+r)} · ${t('hudSector'+(r===1?'A':'B'))}</div>
         <div class="adv">${ADVISORS[ty][lang]}</div><div class="var">${t('var_'+ty)}</div>
         <div class="res">${s.logged ? `<b>${s.depth}%</b> · ${s.attempts}/5 · ${t('pjFirst')} ${s.first}%` : t('pjEmpty')}</div></div>`;
       return `<div class="card ${PJ.flipped[c]?'flipped':''}" data-c="${c}"><div class="inner">
@@ -2447,6 +2495,10 @@ function renderProjector(){
     }).join('');
     body = `<div class="pjtitle">${t('pj2Title')} <span class="mono" style="font-size:13px;color:var(--dim);letter-spacing:.1em">${t('pj2Hint')}</span></div>
       <div class="cards">${cards}</div>
+      <div class="swapv"><h3>⇄ ${t('pjSwapT')}</h3><div class="pairs">${[['A','G'],['B','D']].map(pr=>`
+        <div class="pair"><div class="ph2">${ADVISORS[advOf(pr[0],1)][lang]} ⇄ ${ADVISORS[advOf(pr[1],1)][lang]}</div>
+        ${pr.map(c=> `<div class="ln">${storyLine(c)}</div>`).join('')}</div>`).join('')}</div>
+        <div class="proof">${t('pjProof')}</div></div>
       <h3 class="byadvh">■ ${t('pjByAdv')}</h3><div class="byadv">${byAdv}</div>`;
   } else {
     const fw = t('fw');
