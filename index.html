@@ -276,6 +276,23 @@ input[type=range]:disabled::-moz-range-thumb{background:var(--dim)}
 .links code{background:var(--bg);border:1px solid var(--line);padding:6px 8px;flex:1;direction:ltr;overflow-wrap:anywhere;color:var(--gold)}
 .links button{padding:6px 10px;font-size:11px}
 .admbtns{display:flex;gap:8px;flex-wrap:wrap}
+.startp{margin-bottom:14px}
+.startp .ph{display:flex;justify-content:space-between;align-items:center}
+.prer{display:grid;grid-template-columns:170px repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px;align-items:stretch}
+.prer .rl{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--gold);display:flex;align-items:center}
+.prer.b .rl{color:#7dd3fc}
+.prer .pc{border:1px solid var(--line);background:var(--bg);padding:8px 10px;display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-family:var(--mono)}
+.prer .pc b{font-size:12px;letter-spacing:.08em}
+.prer .pc span{font-size:11px;color:var(--mute);grid-column:1}
+.prer .pc em{font-style:normal;font-size:22px;font-weight:800;color:var(--gold);grid-column:2;grid-row:1/3;align-self:center}
+.prer .pc small{font-size:10px;color:var(--dim);grid-column:1/3}
+@media(max-width:900px){.prer{grid-template-columns:repeat(2,minmax(0,1fr))}.prer .rl{grid-column:1/-1}}
+.bigstart{display:block;width:100%;margin-top:10px;font-size:22px;padding:20px;letter-spacing:.16em}
+.tuck{margin-bottom:12px;border:1px solid var(--line);background:rgba(8,11,18,.6)}
+.tuck>summary{cursor:pointer;list-style:none;padding:10px 14px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--dim)}
+.tuck>summary::-webkit-details-marker{display:none}
+.tuck[open]>summary{color:var(--gold);border-bottom:1px solid var(--line)}
+.tuckb{padding:14px}
 
 /* ---------- projector ---------- */
 #projector{position:fixed;inset:0;z-index:400;background:var(--bg);display:none;flex-direction:column;background-image:linear-gradient(rgba(37,48,68,.25) 1px,transparent 1px),linear-gradient(90deg,rgba(37,48,68,.25) 1px,transparent 1px);background-size:40px 40px}
@@ -509,7 +526,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:36px}
 /* =========================================================
    STORAGE KEYS & CONSTANTS
    ========================================================= */
-const LS = { lock:'htu_locked_team', game:'htu_game_state_v4', admin:'htu_admin_state_v2', lang:'htu_lang' };
+const LS = { lock:'htu_locked_team', game:'htu_game_state_v4', admin:'htu_admin_state_v3', lang:'htu_lang' };
 const SS_AUTH = 'htu_admin_auth';
 const PIN = '2026';
 const MAX_ATTEMPTS = 5;
@@ -606,8 +623,8 @@ en:{
   admR1:'ROUND 1 · SECTOR A', admR2:'ROUND 2 · SECTOR B',
   admFinal:'FINAL %', admFirst:'ATTEMPT-1 %', admAtt:'ATTEMPTS',
   admLogged:'LOGGED', admPending:'PENDING',
-  admLaunch:'[ LAUNCH PRESENTATION MODE ]', admResetAll:'RESET ALL SCORES', admResetDev:'RESET THIS DEVICE (UNLOCK SQUAD)', admExit:'EXIT ADMIN',
-  admResetConfirm:'Reset all scores for both rounds?', admDevConfirm:'Unlock this device and erase its squad progress (both rounds)?',
+  admLaunch:'[ START PRESENTATION ]', admResetAll:'RESET TO PRE-LOADED RESULTS', admResetDev:'RESET THIS DEVICE (UNLOCK SQUAD)', admExit:'EXIT ADMIN',
+  admResetConfirm:'Restore the pre-loaded results for both rounds (discards your edits)?', admDevConfirm:'Unlock this device and erase its squad progress (both rounds)?',
   admDevDone:'Device unlocked and squad progress erased.',
   admLinks:'SQUAD TERMINAL LINKS (ENCODE AS TABLE QR CODES)', copy:'COPY', copied:'COPIED',
   admDevice:'THIS DEVICE', admDeviceLocked:'{sq} · round {r}', admDeviceFree:'not locked',
@@ -712,8 +729,8 @@ ar:{
   admR1:'الجولة 1 · القطاع A', admR2:'الجولة 2 · القطاع B',
   admFinal:'النهائي %', admFirst:'المحاولة 1 %', admAtt:'المحاولات',
   admLogged:'مسجّل', admPending:'بالانتظار',
-  admLaunch:'[ تشغيل وضع العرض ]', admResetAll:'إعادة ضبط كل النتائج', admResetDev:'إعادة ضبط هذا الجهاز (فك القفل)', admExit:'خروج',
-  admResetConfirm:'إعادة ضبط نتائج الجولتين؟', admDevConfirm:'فك قفل هذا الجهاز ومسح تقدّم فريقه (الجولتان)؟',
+  admLaunch:'[ ابدأ العرض ]', admResetAll:'استعادة النتائج المحمّلة مسبقاً', admResetDev:'إعادة ضبط هذا الجهاز (فك القفل)', admExit:'خروج',
+  admResetConfirm:'استعادة النتائج المحمّلة مسبقاً للجولتين (تُلغى تعديلاتك)؟', admDevConfirm:'فك قفل هذا الجهاز ومسح تقدّم فريقه (الجولتان)؟',
   admDevDone:'تم فك قفل الجهاز ومسح التقدّم.',
   admLinks:'روابط أجهزة الفرق (حوّلها إلى رموز QR للطاولات)', copy:'نسخ', copied:'تم النسخ',
   admDevice:'هذا الجهاز', admDeviceLocked:'{sq} · الجولة {r}', admDeviceFree:'غير مقفل',
@@ -2156,7 +2173,8 @@ Object.assign(I18N.en, {
   desc_ahmed:'The same precise advice as Dr. Nour — buried under pop-ups, flicker, scrambling and a 15-second buffer.',
   pjFinal:'FINAL', pjFirst:'A1', admSwap:'R2 ADVISOR', pjEmpty:'—',
   pjSwapT:'THE SWAP', pjProof:'Same students. Same drill. Swapped advisors — the results followed the FEEDBACK, not the squad.',
-  vDrop:'dropped', vJump:'jumped', vHold:'held steady'
+  vDrop:'dropped', vJump:'jumped', vHold:'held steady',
+  admReady:'RESULTS LOADED — READY TO PRESENT', admEdit:'[ Edit Numbers ]', admSetup:'[ Squad Links & Device ]', admRound:'ROUND', admEdited:'EDITED'
 });
 Object.assign(I18N.ar, {
   desc_nour:'الموقف · السلوك · الأثر، مع تغذية أمامية دقيقة: أيّ معامل يتغيّر، وفي أيّ اتجاه، وبأيّ مقدار.',
@@ -2165,7 +2183,8 @@ Object.assign(I18N.ar, {
   desc_ahmed:'النصيحة الدقيقة نفسها التي يقدّمها د. نور — مدفونة تحت النوافذ المنبثقة والوميض والتشويش ومهلة 15 ثانية.',
   pjFinal:'النهائي', pjFirst:'م1', admSwap:'مستشار ج2', pjEmpty:'—',
   pjSwapT:'التبديل', pjProof:'الطلاب أنفسهم. الحفّار نفسه. تبادلنا المستشارين فقط — والنتائج تبعت التغذية الراجعة، لا الفريق.',
-  vDrop:'انخفض', vJump:'قفز', vHold:'ثبت'
+  vDrop:'انخفض', vJump:'قفز', vHold:'ثبت',
+  admReady:'النتائج محمّلة — جاهزة للعرض', admEdit:'[ تعديل الأرقام ]', admSetup:'[ روابط الفرق والجهاز ]', admRound:'الجولة', admEdited:'معدّل'
 });
 
 let tapTimes = [];
@@ -2203,8 +2222,17 @@ function openPin(opts){
    ADMIN (two rounds per squad)
    ========================================================= */
 const ADMIN_ORDER = ['A','B','G','D'];
-const blankRound = ()=> ({depth:0, first:0, attempts:0, logged:false});
-function blankAdmin(){ const o={}; ADMIN_ORDER.forEach(c=> o[c] = {r1:blankRound(), r2:blankRound()}); return o; }
+/* Pre-loaded class results (final depth, attempts used); first-attempt depth not recorded */
+const PRESET = {
+  A:{ r1:[100,4], r2:[41,5] },   // Alpha: Nour -> Qais
+  B:{ r1:[68,5],  r2:[67,5] },   // Beta:  Omar -> Ahmed
+  G:{ r1:[38,5],  r2:[100,4] },  // Gamma: Qais -> Nour
+  D:{ r1:[61,5],  r2:[60,5] }    // Delta: Ahmed -> Omar
+};
+const presetRound = ([depth, attempts])=> ({depth, attempts, first:null, logged:true});
+function blankAdmin(){ const o={}; ADMIN_ORDER.forEach(c=> o[c] = {r1:presetRound(PRESET[c].r1), r2:presetRound(PRESET[c].r2)}); return o; }
+const isPreset = ()=> ADMIN_ORDER.every(c=> [1,2].every(r=>{ const s=A[c]['r'+r], p=PRESET[c]['r'+r]; return s.depth===p[0] && s.attempts===p[1] && s.first===null; }));
+const ADM_OPEN = {edit:false, setup:false};
 function loadAdmin(){ try { const a = JSON.parse(localStorage.getItem(LS.admin)); if (a && a.A && a.A.r1 && a.D && a.D.r2) return a; } catch(e){} return blankAdmin(); }
 let A = loadAdmin();
 function saveAdmin(){ localStorage.setItem(LS.admin, JSON.stringify(A)); }
@@ -2223,7 +2251,7 @@ function viewAdmin(){
       const s = A[c]['r'+r], ty = advOf(c, r);
       const stepper = (field, label, steps)=> `<div class="step"><label>${label}</label><div class="ctl">
         ${steps.filter(x=>x<0).map(x=>`<button type="button" class="stp" data-c="${c}" data-r="${r}" data-f="${field}" data-d="${x}">${x}</button>`).join('')}
-        <output>${s[field]}</output>
+        <output>${s[field] === null ? t('pjEmpty') : s[field]}</output>
         ${steps.filter(x=>x>0).map(x=>`<button type="button" class="stp" data-c="${c}" data-r="${r}" data-f="${field}" data-d="${x}">+${x}</button>`).join('')}
       </div></div>`;
       return `<div class="rsec ${r===2?'b':''}">
@@ -2237,19 +2265,25 @@ function viewAdmin(){
     return `<div class="panel sqcard"><div class="ph"><span><strong>${sq.name[lang]}</strong></span></div>
       <div class="pb">${rsec(1)}${rsec(2)}</div></div>`;
   }).join('');
+  const sumRow = r=> `<div class="prer ${r===2?'b':''}"><div class="rl">${t('pjSec'+(r===1?'A':'B'))}</div>${ADMIN_ORDER.map(c=>({c, s:A[c]['r'+r]})).sort((x,y)=> y.s.depth - x.s.depth).map(({c,s})=>`
+      <div class="pc"><b>${sqByCode(c).name[lang]}</b><span>${ADVISORS[advOf(c,r)][lang]}</span><em>${s.logged ? s.depth+'%' : t('pjEmpty')}</em><small>${s.logged ? `${t('pjAttempts')} ${s.attempts}/5` : ''}</small></div>`).join('')}</div>`;
   return `<section class="admin">
     <div class="admhead"><h1>${t('admTitle')}</h1>
-      <div class="admbtns">
-        <button type="button" class="primary" id="admLaunch">${t('admLaunch')}</button>
-        <button type="button" id="admResetAll">${t('admResetAll')}</button>
-        <button type="button" id="admExit">${t('admExit')}</button>
-      </div></div>
+      <div class="admbtns"><button type="button" id="admExit">${t('admExit')}</button></div></div>
+    <div class="panel corner startp"><div class="ph"><span>■ ${t('admReady')}</span>${isPreset() ? '' : `<span class="badge on">${t('admEdited')}</span>`}</div><div class="pb">
+      ${sumRow(1)}${sumRow(2)}
+      <button type="button" class="primary bigstart" id="admLaunch">${t('admLaunch')}</button>
+    </div></div>
+    <details class="tuck" id="dEdit" ${ADM_OPEN.edit?'open':''}><summary>${t('admEdit')}</summary><div class="tuckb">
+    <div class="admbtns" style="margin-bottom:12px"><button type="button" id="admResetAll">${t('admResetAll')}</button></div>
     <div class="panel corner" style="margin-bottom:14px"><div class="ph"><span>${t('admSync')}</span></div><div class="pb">
       <div class="syncrow"><input id="syncIn" placeholder="${t('admSyncPh')}" autocomplete="off" spellcheck="false"><button type="button" class="gold" id="syncBtn">${t('admLog')}</button></div>
       <div class="syncmsg" id="syncMsg"></div>
       <div class="swapnote">⇄ ${t('admSwapNote')}</div>
     </div></div>
-    <div class="panel" style="margin-bottom:14px"><div class="ph"><span>${t('admLive')}</span></div><div class="pb"><div class="admgrid">${cards}</div></div></div>
+    <div class="panel"><div class="ph"><span>${t('admLive')}</span></div><div class="pb"><div class="admgrid">${cards}</div></div></div>
+    </div></details>
+    <details class="tuck" id="dSetup" ${ADM_OPEN.setup?'open':''}><summary>${t('admSetup')}</summary><div class="tuckb">
     <div class="grid" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">
       <div class="panel"><div class="ph"><span>${t('admLinks')}</span></div><div class="pb links">
         ${[1,2,3,4].map(n=>`<div><span style="min-width:110px">${SQUADS[n].name[lang]}</span><code>${esc(base)}?team=${n}</code><button type="button" class="cpy" data-u="${esc(base)}?team=${n}">${t('copy')}</button></div>`).join('')}
@@ -2260,6 +2294,7 @@ function viewAdmin(){
         <div class="syncmsg" id="devMsg"></div>
       </div></div>
     </div>
+    </div></details>
   </section>`;
 }
 
@@ -2279,15 +2314,16 @@ function bindAdmin(){
     const r = parseSync($('#syncIn').value), msg = $('#syncMsg');
     if (!r){ msg.style.color='var(--red)'; msg.textContent = t('admSyncBad'); return; }
     const s = A[r.code]['r'+r.round];
-    s.depth = r.depth; s.attempts = r.attempts; s.first = r.first !== null ? r.first : (r.attempts===1 ? r.depth : s.first); s.logged = true;
+    s.depth = r.depth; s.attempts = r.attempts; s.first = r.first !== null ? r.first : (r.attempts===1 ? r.depth : null); s.logged = true;
     saveAdmin(); render();
     const m2 = $('#syncMsg'); m2.style.color='var(--green)';
-    m2.textContent = t('admSyncOk',{r:r.round, sq:sqByCode(r.code).name[lang], d:r.depth, a:r.attempts, f:s.first});
+    const okMsg = t('admSyncOk',{r:r.round, sq:sqByCode(r.code).name[lang], d:r.depth, a:r.attempts, f:s.first});
+    m2.textContent = s.first===null ? okMsg.replace(/[,،][^,،]*$/, '') : okMsg;
   };
   $('#syncIn').addEventListener('keydown', e=>{ if (e.key==='Enter') $('#syncBtn').click(); });
   $$('.stp').forEach(b=> b.onclick = ()=>{
     const s = A[b.dataset.c]['r'+b.dataset.r], f = b.dataset.f, d = Number(b.dataset.d);
-    s[f] = f==='attempts' ? clamp(s[f]+d, 0, MAX_ATTEMPTS) : clamp(s[f]+d, 0, 100);
+    s[f] = f==='attempts' ? clamp(s[f]+d, 0, MAX_ATTEMPTS) : clamp((s[f]||0)+d, 0, 100);
     s.logged = true; saveAdmin(); render();
   });
   $$('.cpy').forEach(b=> b.onclick = ()=>{
@@ -2302,6 +2338,8 @@ function bindAdmin(){
   };
   $('#admExit').onclick = exitAdmin;
   $('#admLaunch').onclick = openProjector;
+  $('#dEdit').addEventListener('toggle', e=> ADM_OPEN.edit = e.target.open);
+  $('#dSetup').addEventListener('toggle', e=> ADM_OPEN.setup = e.target.open);
 }
 
 /* =========================================================
@@ -2361,7 +2399,7 @@ function renderProjector(){
   let body = '';
   if (PJ.stage===1){
     const bar = (s, b, dl)=> `<div class="lbar ${b?'b':''}"><i class="${s.depth>=100?'full':''}" style="width:0%;transition-delay:${dl}ms" data-w="${s.depth}"></i><span>${s.logged ? `<span data-count="${s.depth}" data-delay="${dl}" data-suf="%">0%</span>` : t('pjEmpty')}</span></div>
-      <div class="sub">${s.logged ? `${t('pjAttempts')}: <b>${s.attempts}/5</b> · ${t('pjFirst')} ${s.first}% ${ARW()} ${s.depth}%` : ''}</div>`;
+      <div class="sub">${s.logged ? `${t('pjAttempts')}: <b>${s.attempts}/5</b>${s.first===null ? '' : ` · ${t('pjFirst')} ${s.first}% ${ARW()} ${s.depth}%`}` : ''}</div>`;
     const rows = ADMIN_ORDER.map(c=>({c, a:A[c].r1, b:A[c].r2})).sort((x,y)=> (y.a.depth+y.b.depth) - (x.a.depth+x.b.depth));
     body = `<div class="pjtitle">${t('pj1Title')}</div>
       <div class="lb2"><div class="lbhead"><div></div><div>${t('pjSecA')}</div><div>${t('pjSecB')}</div><div>${t('pjSwing')}</div></div>
@@ -2376,7 +2414,7 @@ function renderProjector(){
       const sq = sqByCode(c), t1 = advOf(c,1), t2_ = advOf(c,2), r1 = A[c].r1, r2 = A[c].r2, sw = r2.depth - r1.depth;
       const half = (r, ty, s)=> `<div class="half ${tcls[ty]}"><div class="rl">${t('pjR'+r)} · ${t('hudSector'+(r===1?'A':'B'))}</div>
         <div class="adv">${ADVISORS[ty][lang]}</div><div class="var">${t('var_'+ty)}</div>
-        <div class="res">${s.logged ? `<b>${s.depth}%</b> · ${s.attempts}/5 · ${t('pjFirst')} ${s.first}%` : t('pjEmpty')}</div></div>`;
+        <div class="res">${s.logged ? `<b>${s.depth}%</b> · ${s.attempts}/5${s.first===null ? '' : ` · ${t('pjFirst')} ${s.first}%`}` : t('pjEmpty')}</div></div>`;
       return `<div class="card ${PJ.flipped[c]?'flipped':''}" data-c="${c}"><div class="inner">
         <div class="face front"><div class="nm">${sq.name[lang]}</div><div class="cls">${t('pjClassified')}</div>
           <div class="adv" style="margin-top:26px">${r1.depth}% ${ARW()} ${r2.depth}%</div></div>
