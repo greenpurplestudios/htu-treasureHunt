@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Silkscreen:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&family=Silkscreen:wght@400;700&display=swap">
 <title>HTU Deep Core Challenge</title>
 <style>
 :root{
@@ -537,111 +537,124 @@ input[type=range]::-moz-range-thumb{width:26px;height:36px}
 @media (prefers-reduced-motion:reduce){.remo{animation:none}}
 
 /* =========================================================
-   RESULTS PRESENTATION — slide-deck identity
+   RESULTS PRESENTATION — matched to the course slide deck
    ========================================================= */
-#reveal{--px:'Silkscreen','Press Start 2P',Tahoma,monospace;--sans:'Inter',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
-  --rbg:#0d111a;--rpanel:#151c2c;--rgold:#facc15;--rcoral:#ff5a6e;--rwhite:#e2e8f0;
+#reveal{--px:'Silkscreen','Press Start 2P',Tahoma,monospace;--sans:'Lexend','Segoe UI',system-ui,Tahoma,sans-serif;--title:Arial,'Helvetica Neue',Helvetica,Tahoma,sans-serif;
+  --rbg:#0b0e14;--rpanel:#141a24;--rgold:#facc15;--rcoral:#ff5a6e;--rwhite:#e2e8f0;
   position:fixed;inset:0;z-index:600;display:none;flex-direction:column;background:var(--rbg);color:#fff;font-family:var(--sans);overflow:hidden}
 #reveal.open{display:flex}
-#reveal::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:#c8102e;z-index:3}
+#reveal::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:#c8102e;z-index:3}
 #reveal *{border-radius:0}
 body.rvmode{overflow:hidden}
 body.rvmode .topbar,body.rvmode #app{display:none}
-#reveal .px{font-family:var(--px);letter-spacing:.04em}
-.rvgears{position:absolute;top:16px;inset-inline-end:22px;width:clamp(90px,10vw,150px);height:auto;image-rendering:pixelated;z-index:1;pointer-events:none}
-.rvsky{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(54px,9vh,84px);image-rendering:pixelated;opacity:.95;z-index:0;pointer-events:none}
+#reveal .px{font-family:var(--px);letter-spacing:.02em}
+.rvgears{position:absolute;top:26px;inset-inline-end:clamp(18px,3vw,44px);width:clamp(110px,11vw,170px);height:auto;image-rendering:pixelated;z-index:1;pointer-events:none;filter:drop-shadow(0 3px 0 rgba(0,0,0,.45))}
+.rvsky{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(64px,11vh,104px);image-rendering:pixelated;z-index:0;pointer-events:none}
 
-.rvbody{position:relative;z-index:2;flex:1;min-height:0;display:flex;flex-direction:column;padding:clamp(26px,4.5vh,48px) clamp(22px,5vw,72px) 8px;overflow:hidden;animation:pjfade .5s both}
-.rvhead{margin-bottom:clamp(14px,2.6vh,26px);padding-inline-end:clamp(100px,12vw,170px)}
-.rvhead .kick{display:block;color:var(--rcoral);font-size:clamp(12px,1.15vw,16px);margin-bottom:8px}
-.rvhead h1{font-family:var(--sans);font-weight:800;font-size:clamp(28px,3.6vw,52px);line-height:1.05;letter-spacing:-.01em;color:#fff}
+.rvbody{position:relative;z-index:2;flex:1;min-height:0;display:flex;flex-direction:column;padding:clamp(30px,5.5vh,56px) clamp(24px,5.5vw,80px) 8px;overflow:hidden;animation:pjfade .5s both}
+.rvhead{margin-bottom:clamp(14px,2.6vh,26px);padding-inline-end:clamp(120px,13vw,190px)}
+.rvhead .kick{display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:#cbd5e1;font-family:var(--title);font-size:clamp(13px,1.2vw,17px);margin-bottom:6px;padding-inline-start:4px}
+.rvhead .kick .sbadge{color:var(--rcoral);font-size:clamp(11px,1vw,14px)}
+.rvhead h1{font-family:var(--title);font-weight:700;font-size:clamp(30px,3.9vw,56px);line-height:1.08;color:#f1f5f9}
+.rvhead h1 .hl{display:inline-block;padding:0 .3em;margin-inline-start:-.05em;background-size:100% 100%;background-repeat:no-repeat;image-rendering:pixelated}
 
-.rvfoot{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:0 clamp(22px,5vw,72px) clamp(64px,11vh,96px)}
+.rvfoot{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:0 clamp(24px,5.5vw,80px) clamp(76px,12.5vh,116px)}
 .rvctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .rvctl img{height:30px;width:auto;opacity:.8}
 .rvctl .rvsl{font-size:11px;color:#64748b;margin-inline-end:6px}
-.rvsub{font-family:var(--px);font-size:10px;padding:6px 10px;min-height:0;background:var(--rbg);border:1px solid #2a3550;color:#94a3b8;opacity:.6}
+.rvsub{font-family:var(--px);font-size:10px;padding:6px 10px;min-height:0;background:var(--rbg);border:1px solid #273043;color:#94a3b8;opacity:.6}
 .rvsub:hover{opacity:1;color:#fff}
 .rvsub:disabled{opacity:.15;cursor:default}
-.rvbig{font-family:var(--px);font-size:clamp(14px,1.5vw,20px);padding:16px 30px;letter-spacing:.04em;background:#c8102e;border:3px solid var(--rgold);color:#fff;box-shadow:6px 6px 0 #000;animation:pjfade .6s both,rvbeat 2.2s 1s infinite}
-.rvbig:hover{background:#e11d48}
-@keyframes rvbeat{0%,100%{outline:0 solid rgba(250,204,21,0)}50%{outline:4px solid rgba(250,204,21,.35)}}
+.rvbig{font-family:var(--px);font-size:clamp(14px,1.5vw,20px);padding:16px 30px;background:#c8102e;border:0;color:#fff;box-shadow:inset 0 -5px 0 #8a0b20,inset 0 4px 0 #e5344f,6px 6px 0 #000;animation:pjfade .6s both,rvbeat 2.2s 1s infinite}
+.rvbig:hover{background:#d91636}
+@keyframes rvbeat{0%,100%{outline:0 solid rgba(250,204,21,0)}50%{outline:4px solid rgba(250,204,21,.4)}}
 
-/* pixel-stepped segmented bars */
-.pxbar{position:relative;height:clamp(26px,4.4vh,40px);background:repeating-linear-gradient(90deg,#1e2940 0 14px,transparent 14px 18px);direction:ltr}
-.pxbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:repeating-linear-gradient(90deg,#c8102e 0 14px,transparent 14px 18px);transition-property:width;transition-timing-function:steps(24,end)}
-.pxbar i.full{background:repeating-linear-gradient(90deg,var(--rgold) 0 14px,transparent 14px 18px);filter:drop-shadow(0 0 8px rgba(250,204,21,.55))}
-.pxbar.sm{height:16px;background:repeating-linear-gradient(90deg,#1e2940 0 8px,transparent 8px 11px)}
-.pxbar.sm i{background:repeating-linear-gradient(90deg,#c8102e 0 8px,transparent 8px 11px)}
-.pxbar.sm i.full{background:repeating-linear-gradient(90deg,var(--rgold) 0 8px,transparent 8px 11px)}
-.pxbar.big{height:40px;background:repeating-linear-gradient(90deg,#1e2940 0 18px,transparent 18px 24px)}
-.pxbar.big i{transition:none;background:repeating-linear-gradient(90deg,#c8102e 0 18px,transparent 18px 24px);animation:pxpulse .8s steps(2) infinite}
-@keyframes pxpulse{50%{filter:brightness(1.35) drop-shadow(0 0 6px rgba(250,204,21,.6))}}
+/* segmented bars: lit blocks + outlined empty blocks */
+.seg{--c:var(--rcoral);--cu:rgba(255,90,110,.38);display:flex;gap:5px;height:clamp(24px,4vh,36px);direction:ltr}
+.seg i{flex:1;border:2px solid var(--cu)}
+.seg i.on{background:var(--c);border-color:var(--c)}
+.seg.gold{--c:var(--rgold);--cu:rgba(250,204,21,.38)}
+.seg.gold i.on{box-shadow:0 0 10px rgba(250,204,21,.45)}
+.seg.sm{height:14px;gap:4px}.seg.sm i{border-width:1px}
+.seg.dash{--c:var(--rgold);--cu:var(--rgold);height:12px;gap:12px}.seg.dash i{border-width:1px}
+
+/* panel top "pixel rope" edge, as on the SBII / LCAT blocks */
+.rope{position:relative}
+.rope::before{content:"";position:absolute;left:-2px;right:-2px;top:-6px;height:8px;background:
+  repeating-linear-gradient(90deg,var(--rc,#facc15) 0 22px,#fde68a 22px 26px,var(--rc,#facc15) 26px 44px,#b45309 44px 48px);
+  clip-path:polygon(0 30%,4% 30%,4% 0,9% 0,9% 30%,100% 30%,100% 100%,0 100%)}
 
 /* PIN */
-.rvpin{margin:auto;width:min(380px,90%);display:grid;gap:12px;text-align:center;background:var(--rpanel);border:2px solid #2a3550;padding:30px 26px}
+.rvpin{margin:auto;width:min(380px,90%);display:grid;gap:12px;text-align:center;background:var(--rpanel);padding:30px 26px}
 .rvlock{font-size:34px}.rvpt{color:var(--rgold);font-size:13px}
 .rvpin input{font-size:24px;text-align:center;letter-spacing:.4em;padding:12px}
 .rverr{min-height:16px;color:var(--rcoral);font-size:11px}
 
 /* pre-reveal */
-.step-pre .rvpre{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
-.rvlogo{width:min(360px,50vw);max-height:36vh;height:auto;object-fit:contain;animation:rvglow 3s ease-in-out infinite}
+.step-pre .rvpre{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+.rvlogo{width:min(340px,48vw);max-height:34vh;height:auto;object-fit:contain;animation:rvglow 3s ease-in-out infinite}
 @keyframes rvglow{0%,100%{filter:drop-shadow(0 0 10px rgba(200,16,46,.35))}50%{filter:drop-shadow(0 0 30px rgba(250,204,21,.5))}}
-.rvtl{color:#94a3b8;font-size:clamp(14px,1.3vw,18px)}
+.rvtl{color:#f1f5f9;font-size:clamp(13px,1.35vw,19px);line-height:1.5;text-transform:uppercase;display:flex;gap:10px;align-items:baseline;text-align:start}
+.rvtl .dia{color:var(--rgold);font-family:var(--sans)}
 
-/* loader */
-.step-load .rvload{margin:auto;width:min(760px,90%);background:var(--rpanel);border-inline-start:6px solid var(--rgold);padding:26px 28px;display:grid;gap:16px}
-.rvlt{font-family:var(--px);color:var(--rgold);font-size:clamp(13px,1.3vw,17px);display:flex;justify-content:space-between}
-.rvlt span{color:#fff}
-.rvlm{font-family:var(--px);color:var(--rcoral);font-size:clamp(11px,1.05vw,14px);min-height:1.4em}
-.rvlm.flash{animation:pjfade .35s both}
+/* loader: LCAT-style block + numbered steps */
+.step-load .rvload{margin:auto 0;display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:clamp(24px,4vw,48px);align-items:center;max-width:960px}
+.rvblock{background:var(--rpanel);aspect-ratio:3/3.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:22px}
+.rvblock .big{font-size:clamp(40px,4.6vw,64px);color:var(--rgold);line-height:1}
+.rvblock .seg{width:80%}
+.rvblock .pct{color:#fff;font-size:clamp(16px,1.6vw,22px)}
+.rvsteps{list-style:none;display:grid;gap:clamp(12px,2.4vh,22px)}
+.rvsteps li{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;opacity:.32;transition:opacity .3s}
+.rvsteps li.act,.rvsteps li.done{opacity:1}
+.rvsteps .n{color:var(--rgold);font-size:clamp(20px,2vw,28px);line-height:1}
+.rvsteps li.act .n{animation:blink .7s steps(2) infinite}
+.rvsteps b{font-weight:700;font-size:clamp(17px,1.7vw,24px)}
+.rvsteps p{color:#cbd5e1;font-weight:300;font-size:clamp(14px,1.3vw,18px);margin-top:2px}
+.rvsteps li.done b::after{content:" ✓";color:var(--rgold)}
 
 /* round bars */
 .rvbars{display:grid;gap:clamp(10px,1.8vh,16px)}
-.rvrow{display:grid;grid-template-columns:minmax(170px,250px) 1fr 110px minmax(110px,150px);gap:18px;align-items:center;background:var(--rpanel);padding:12px 18px}
-.rvnm b{display:block;font-weight:800;font-size:clamp(16px,1.6vw,22px)}
-.advn{font-family:var(--sans);font-weight:600;color:#cbd5e1;font-size:clamp(13px,1.2vw,16px)}
+.rvrow{display:grid;grid-template-columns:minmax(170px,250px) 1fr 110px minmax(110px,150px);gap:20px;align-items:center;background:var(--rpanel);padding:12px 20px}
+.rvnm b{display:block;font-weight:700;font-size:clamp(16px,1.6vw,22px)}
+.advn{font-family:var(--sans);font-weight:300;color:#cbd5e1;font-size:clamp(13px,1.2vw,17px)}
 .rvpct{font-family:var(--px);font-size:clamp(20px,2.3vw,32px);color:#fff;text-align:end}
 .rvpct.gold,.px.gold{color:var(--rgold)}
 .rvatt{font-family:var(--px);font-size:clamp(10px,.95vw,13px);color:var(--rcoral);text-align:end}
 
 /* comparison */
-.cmpgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cmpgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .cmpc{background:var(--rpanel);padding:12px 14px;display:grid;gap:8px}
-.cn{font-weight:800;font-size:clamp(15px,1.4vw,19px)}
+.cn{font-weight:700;font-size:clamp(15px,1.4vw,19px)}
 .cmph .cl{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:4px}
 .cmph .cl .px{font-size:10px;color:#64748b}
+.cmph .advn{font-weight:400;color:#e2e8f0}
 .cmph .cb{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
 .cmph .cb b{font-size:clamp(14px,1.4vw,18px);min-width:52px;text-align:end}
-.csw{display:flex;justify-content:space-between;border-top:2px dotted #2a3550;padding-top:6px}
+.csw{display:flex;justify-content:space-between;border-top:2px dotted #273043;padding-top:6px}
 .csw .px{font-size:10px;color:#64748b}.csw b{font-size:14px}
 .csw b.up{color:#34d399}.csw b.down{color:var(--rcoral)}
-.advn.rg{color:var(--rgold)}.advn.rw{color:var(--rwhite)}.advn.rr{color:var(--rcoral)}
+.advn.rg{color:var(--rgold)!important}.advn.rw{color:var(--rwhite)!important}.advn.rr{color:var(--rcoral)!important}
 .rolebtnwrap{display:flex;justify-content:center;margin-top:clamp(18px,4vh,40px)}
 
-/* role reveal */
-.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+/* role reveal — rows like "Three ways feedback can sound" */
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
 .rcard{perspective:1200px;height:clamp(118px,19vh,160px);cursor:pointer}
 .rin{position:relative;width:100%;height:100%;transition:transform .9s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
 .rcard.flipped .rin{transform:rotateY(180deg)}
-.rf{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--rpanel);padding:12px 14px 12px 28px;display:flex;flex-direction:column;gap:4px}
-.rf.front{align-items:center;justify-content:center;text-align:center;padding:12px;background:repeating-linear-gradient(135deg,#151c2c 0 12px,#111726 12px 24px)}
+.rf{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--rpanel);padding:12px 14px;padding-inline-start:30px;display:flex;flex-direction:column;gap:4px}
+.rf.front{align-items:center;justify-content:center;text-align:center;padding:12px;background:repeating-linear-gradient(135deg,#141a24 0 12px,#10151e 12px 24px)}
 .rf.front .lock{font-size:22px}.rf.front b{font-size:18px}.rf.front .px{font-size:10px;color:#64748b}
 .rf.back{transform:rotateY(180deg);--c:var(--rwhite)}
 .rf.back.rg{--c:var(--rgold)}.rf.back.rw{--c:var(--rwhite)}.rf.back.rr{--c:var(--rcoral)}
-.rf.back .brk{position:absolute;left:8px;top:10px;bottom:10px;width:14px;
-  background:linear-gradient(var(--c),var(--c)) left top/14px 5px no-repeat,linear-gradient(var(--c),var(--c)) left bottom/14px 5px no-repeat,repeating-linear-gradient(180deg,var(--c) 0 7px,transparent 7px 11px) left top/5px 100% no-repeat;image-rendering:pixelated}
-[dir="rtl"] .rf.back .brk{transform:scaleX(-1);left:auto;right:8px}
-[dir="rtl"] .rf{padding:12px 28px 12px 14px}
+.rf.back .brk{position:absolute;inset-inline-start:6px;top:8px;bottom:8px;width:16px;height:calc(100% - 16px);color:var(--c);image-rendering:pixelated}
+[dir="rtl"] .rf.back .brk{transform:scaleX(-1)}
 .rf.back .rl{color:var(--c);font-size:clamp(10px,.95vw,13px);line-height:1.35}
-.rf.back b{font-size:clamp(16px,1.5vw,20px)}
-.rf.back p{font-size:clamp(12px,1.05vw,14.5px);line-height:1.4;color:#cbd5e1}
-.rvtk{margin-top:12px;background:var(--rpanel);border-inline-start:6px solid #c8102e;padding:10px 16px;font-weight:600;font-size:clamp(13px,1.2vw,17px);line-height:1.45}
-.step-roles .cmpgrid .pxbar.sm{height:12px}
+.rf.back b{font-size:clamp(16px,1.5vw,20px);font-weight:700}
+.rf.back p{font-size:clamp(12px,1.05vw,14.5px);line-height:1.4;color:#cbd5e1;font-weight:300}
+.rvtk{margin-top:14px;background:var(--rpanel);border-inline-start:6px solid #c8102e;padding:10px 16px;font-weight:400;font-size:clamp(13px,1.2vw,17px);line-height:1.45}
 
-@media(max-width:1000px){.cmpgrid,.roles{grid-template-columns:repeat(2,minmax(0,1fr))}.rvrow{grid-template-columns:1fr 90px;gap:8px}.rvrow .pxbar{grid-column:1/-1;grid-row:2}.rvatt{grid-column:1/-1;text-align:start}.rvbody{overflow:auto}}
-@media (prefers-reduced-motion:reduce){.rvlogo,.rvbig,.pxbar.big i{animation:none}}
+@media(max-width:1000px){.cmpgrid,.roles{grid-template-columns:repeat(2,minmax(0,1fr))}.rvrow{grid-template-columns:1fr 90px;gap:8px}.rvrow .seg{grid-column:1/-1;grid-row:2}.rvatt{grid-column:1/-1;text-align:start}.rvbody{overflow:auto}.step-load .rvload{grid-template-columns:1fr}.rvblock{aspect-ratio:auto}}
+@media (prefers-reduced-motion:reduce){.rvlogo,.rvbig{animation:none}}
 </style>
 </head>
 <body>
@@ -2586,12 +2599,12 @@ function renderProjector(){
 Object.assign(I18N.en, {
   rvPinT:'CLASSIFIED TELEMETRY', rvPinP:'ENTER ACCESS CODE', rvUnlock:'UNLOCK', rvWrong:'ACCESS DENIED',
   rvSlide:'{n} / 3', rvKick1:'SECTOR A', rvKick2:'SECTOR B', rvKick3:'SECTOR A + B', rvKick4:'DECLASSIFIED',
-  rvT1:'Round 1 Results', rvT2:'Round 2 Results', rvT3:'Round 1 vs. Round 2', rvT4:'The Reveal',
+  rvT1:'Round 1 Results', rvT2:'Round 2 Results', rvT3:'Round 1 vs. Round 2', rvT4:'The <span class="hl">Reveal</span>', rvCourse:'Professional Skills · Deep Core Challenge',
   rvSub1:'Sector A drilling telemetry is ready.', rvSub2:'Sector B — North Fault telemetry is ready.', rvSub3:'Same squads. Advisors swapped. Look for the pattern.',
   rvShow1:'[ SHOW ROUND 1 RESULTS ]', rvShow2:'[ SHOW ROUND 2 RESULTS ]', rvShow3:'[ SHOW COMPARISON ]',
   rvRoleBtn:'[ 🔓 REVEAL ADVISOR ROLES ]',
   rvNext:'[ NEXT → ]', rvBack:'[ ← BACK ]', rvExit:'[ ✕ EXIT ]', rvRestart:'[ ↺ Restart Reveal ]',
-  rvLoadT:'TELEMETRY SYNC',
+  rvLoadT:'Telemetry sync', rvLS1:'Connect', rvLS2:'Sync', rvLS3:'Verify', rvLS4:'Compile',
   rvL1:'Connecting to Sector {s} rigs...', rvL2:'Syncing squad telemetry packets...', rvL3:'Verifying depth sensor readings...', rvL4:'Compiling final leaderboard...',
   rvAtt:'ATTEMPT {n}', rvRnd:'ROUND {n}', rvSwing:'SWING',
   role_nour:'CONSTRUCTIVE (SBII)', role_omar:'NO REAL FEEDBACK (EMPTY)', role_ahmed:'DISTRACTION (NOISE / DOOMSCROLLING)', role_qais:'DESTRUCTIVE (SABOTAGE)',
@@ -2603,12 +2616,12 @@ Object.assign(I18N.en, {
 Object.assign(I18N.ar, {
   rvPinT:'بيانات سرّية', rvPinP:'أدخل رمز الدخول', rvUnlock:'فتح', rvWrong:'رُفض الدخول',
   rvSlide:'{n} / 3', rvKick1:'القطاع أ', rvKick2:'القطاع ب', rvKick3:'القطاعان أ + ب', rvKick4:'رُفعت السرّية',
-  rvT1:'نتائج الجولة 1', rvT2:'نتائج الجولة 2', rvT3:'الجولة 1 مقابل الجولة 2', rvT4:'الكشف',
+  rvT1:'نتائج الجولة 1', rvT2:'نتائج الجولة 2', rvT3:'الجولة 1 مقابل الجولة 2', rvT4:'<span class="hl">الكشف</span>', rvCourse:'المهارات المهنية · تحدّي العمق',
   rvSub1:'بيانات حفر القطاع أ جاهزة.', rvSub2:'بيانات القطاع ب — الصدع الشمالي جاهزة.', rvSub3:'الفرق نفسها. المستشارون تبادلوا. ابحثوا عن النمط.',
   rvShow1:'[ اعرض نتائج الجولة 1 ]', rvShow2:'[ اعرض نتائج الجولة 2 ]', rvShow3:'[ اعرض المقارنة ]',
   rvRoleBtn:'[ 🔓 اكشف أدوار المستشارين ]',
   rvNext:'[ ← التالي ]', rvBack:'[ السابق → ]', rvExit:'[ ✕ خروج ]', rvRestart:'[ ↺ إعادة العرض ]',
-  rvLoadT:'مزامنة البيانات',
+  rvLoadT:'مزامنة البيانات', rvLS1:'اتصال', rvLS2:'مزامنة', rvLS3:'تحقّق', rvLS4:'تجميع',
   rvL1:'جارٍ الاتصال بمنصّات القطاع {s}...', rvL2:'مزامنة حزم بيانات الفرق...', rvL3:'التحقق من قراءات حسّاسات العمق...', rvL4:'تجميع لوحة النتائج النهائية...',
   rvAtt:'المحاولة {n}', rvRnd:'الجولة {n}', rvSwing:'الفرق',
   role_nour:'بنّاءة (SBII)', role_omar:'بلا تغذية راجعة حقيقية (فارغة)', role_ahmed:'تشتيت (ضجيج / تصفّح لا ينتهي)', role_qais:'هدّامة (تخريب)',
@@ -2643,7 +2656,7 @@ function rvGo(step){ rvLoading = null; rvStep = step; rvSave(); renderReveal(); 
 function rvBack(){ const i = RV_STEPS.indexOf(rvStep); if (i > 0) rvGo(RV_STEPS[i-1]); }
 function rvRestart(){ rvShown = {}; rvGo('r1'); }
 
-/* ---------- telemetry-sync loader (≈2.8 s, pixel-stepped) ---------- */
+/* ---------- telemetry-sync loader (≈2.8 s) — styled like the LCAT / SBII panels ---------- */
 const RV_LOAD_MS = 2800;
 function rvStartLoad(){
   if (rvLoading) return;
@@ -2654,61 +2667,121 @@ function rvStartLoad(){
   const tick = now=>{
     if (!rvLoading || rvLoading.token !== tok) return;
     const k = clamp((now - rvLoading.t0)/RV_LOAD_MS, 0, 1);
-    const pct = Math.floor(k*25)*4;                         // 25 pixel segments
-    const f = $('#rvLoadFill'), v = $('#rvLoadPct'), s = $('#rvLoadMsg');
-    if (f) f.style.width = pct + '%';
-    if (v) v.textContent = pct + '%';
+    const pct = Math.floor(k*25)*4;
+    const v = $('#rvLoadPct'); if (v) v.textContent = pct + '%';
+    $$('#rvLoadSeg i').forEach((s,i)=> s.classList.toggle('on', i < Math.round(pct/10)));
     const li = Math.min(3, Math.floor(k*4));
-    if (s && s.dataset.i !== String(li)){ s.dataset.i = li; s.textContent = rvLoadLine(li); s.classList.remove('flash'); void s.offsetWidth; s.classList.add('flash'); }
+    $$('#rvLoadList li').forEach((el,i)=>{ el.classList.toggle('done', i < li || k >= 1); el.classList.toggle('act', i === li && k < 1); });
     if (k < 1) requestAnimationFrame(tick);
-    else setTimeout(()=>{ if (!rvLoading || rvLoading.token !== tok) return; rvShown[rvLoading.step] = true; rvLoading = null; rvSave(); renderReveal(); }, 350);
+    else setTimeout(()=>{ if (!rvLoading || rvLoading.token !== tok) return; rvShown[rvLoading.step] = true; rvLoading = null; rvSave(); renderReveal(); }, 380);
   };
   requestAnimationFrame(tick);
 }
 function rvLoadLine(i){ const sec = rvStep==='r1' ? (lang==='ar'?'أ':'A') : rvStep==='r2' ? (lang==='ar'?'ب':'B') : (lang==='ar'?'أ و ب':'A & B'); return t('rvL'+(i+1), {s:sec}); }
 function rvLoaderHTML(){
-  return `<div class="rvload"><div class="rvlt">■ ${t('rvLoadT')} <span id="rvLoadPct">0%</span></div>
-    <div class="pxbar big"><i id="rvLoadFill" style="width:0%"></i></div>
-    <div class="rvlm flash" id="rvLoadMsg" data-i="0">${rvLoadLine(0)}</div></div>`;
+  return `<div class="rvload">
+    <div class="rvblock rope"><div class="px big">SYNC</div><div class="seg dash" id="rvLoadSeg">${'<i></i>'.repeat(10)}</div><div class="px pct" id="rvLoadPct">0%</div></div>
+    <ol class="rvsteps" id="rvLoadList">${[0,1,2,3].map(i=>`<li class="${i===0?'act':''}"><span class="px n">${i+1}</span><div><b>${t('rvLS'+(i+1))}</b><p>${rvLoadLine(i)}</p></div></li>`).join('')}</ol>
+  </div>`;
 }
 
-/* ---------- pixel decorations ---------- */
-function pxGear(cx, cy, R, teeth, fill, cell){
+/* ---------- pixel decorations (gears, campus skyline, brush, brace) ---------- */
+function pxGear(cx, cy, R, teeth, cell, rot){
+  const inShape = (x,y)=>{ const r = Math.hypot(x,y), a = Math.atan2(y,x) + rot;
+    return r <= R*0.76 || (r <= R && Math.cos(a*teeth) > 0.35); };
   let s = '';
-  for (let y=-R; y<=R; y++) for (let x=-R; x<=R; x++){
-    const r = Math.hypot(x, y), a = Math.atan2(y, x);
-    const tooth = Math.cos(a*teeth) > 0.25;
-    const inBody = r <= R*0.72 || (r <= R && tooth);
-    const hole = Math.abs(x) <= R*0.22 && Math.abs(y) <= R*0.22;
-    if (inBody) s += `<rect x="${(cx+x)*cell}" y="${(cy+y)*cell}" width="${cell}" height="${cell}" fill="${hole ? '#0d111a' : fill}"/>`;
+  for (let y=-R-1; y<=R+1; y++) for (let x=-R-1; x<=R+1; x++){
+    if (!inShape(x,y)) continue;
+    const r = Math.hypot(x,y), hole = Math.max(Math.abs(x),Math.abs(y));
+    const edge = !inShape(x+1,y) || !inShape(x-1,y) || !inShape(x,y+1) || !inShape(x,y-1);
+    let c;
+    if (edge) c = '#6b3f02';
+    else if (hole <= R*0.2) c = '#1a1206';
+    else if (hole <= R*0.2 + 1) c = '#7c4a03';
+    else if (r >= R*0.46 && r <= R*0.56) c = '#d48806';
+    else if (x + y < -R*0.5) c = '#fde047';
+    else if (x + y > R*0.55) c = '#e09100';
+    else c = '#f5b301';
+    s += `<rect x="${(cx+x)*cell}" y="${(cy+y)*cell}" width="${cell}" height="${cell}" fill="${c}"/>`;
   }
   return s;
+}
+function pxSkyline(){
+  const U = 4, H = 26, R = mulberry32(2026);
+  const WALL = '#2b3756', LIT = '#3b4a70', DARK = '#1c2540', WIN = '#fbbf24', ROOF = '#b91c1c';
+  let s = '', x = 0;
+  const rect = (gx, gy, w, h, f)=> { s += `<rect x="${gx*U}" y="${gy*U}" width="${w*U}" height="${h*U}" fill="${f}"/>`; };
+  const win = (gx, gy)=> rect(gx, gy, 1, 1, R() < .82 ? WIN : '#a16207');
+  const types = ['low','tower','house','dome','low','hall','tower','house','low','dome','hall'];
+  let k = 0;
+  while (x*U < 1600){
+    const ty = types[k++ % types.length];
+    if (ty==='tower'){ const w = 5, h = 18; rect(x, H-h, w, h, WALL); rect(x, H-h, 1, h, LIT);
+      rect(x+1, H-h-2, 3, 2, WALL); rect(x+2, H-h-4, 1, 2, WALL); win(x+2, H-h+2); rect(x+1, H-h+5, 3, 1, DARK);
+      for (let yy=H-h+8; yy<H-1; yy+=3) win(x+2, yy); x += w + 1; }
+    else if (ty==='house'){ const w = 14, h = 7; rect(x, H-h, w, h, WALL); rect(x, H-h-2, w, 2, ROOF); rect(x+1, H-h-3, w-2, 1, '#dc2626');
+      for (let wx=x+1; wx<x+w-1; wx+=3){ win(wx, H-h+2); win(wx+1, H-h+2); } rect(x, H-1, w, 1, DARK); x += w + 1; }
+    else if (ty==='dome'){ const w = 16, h = 9; rect(x, H-h, w, h, WALL); rect(x+3, H-h-2, w-6, 2, LIT); rect(x+5, H-h-3, w-10, 1, LIT); rect(x+7, H-h-5, 2, 2, WALL);
+      rect(x+5, H-h+2, 6, 5, DARK); for (let yy=H-h+3; yy<H-2; yy+=2) for (let xx=x+6; xx<x+10; xx+=2) win(xx, yy);
+      win(x+2, H-h+3); win(x+13, H-h+3); x += w + 1; }
+    else if (ty==='hall'){ const w = 22, h = 9; rect(x, H-h, w, h, WALL); rect(x, H-h, w, 1, LIT);
+      for (let i=0;i<4;i++) rect(x+2+i, H-h-1-i, w-4-2*i, 1, i===3 ? LIT : WALL);
+      for (let cx2=x+2; cx2<x+w-1; cx2+=3) rect(cx2, H-h+2, 1, h-3, LIT);
+      for (let wx=x+3; wx<x+w-2; wx+=3) win(wx, H-h+4); rect(x+w/2-1, H-4, 2, 3, DARK); x += w + 1; }
+    else { const w = 9 + Math.floor(R()*4), h = 6 + Math.floor(R()*3); rect(x, H-h, w, h, WALL); rect(x, H-h, w, 1, LIT);
+      for (let yy=H-h+2; yy<H-1; yy+=2) for (let wx=x+1; wx<x+w-1; wx+=2) if (R() < .6) win(wx, yy); x += w + 1; }
+  }
+  return `<svg class="rvsky" viewBox="0 0 1600 ${H*U}" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true">${s}</svg>`;
+}
+let RV_BRUSH = null;
+function pxBrush(){                         // crimson pixel highlight like the "Feedback" title slide
+  if (RV_BRUSH) return RV_BRUSH;
+  const R = mulberry32(77), C = ['#c8102e','#d4153a','#b30d27','#e11d48','#bf0f2b'];
+  let s = '';
+  for (let y=0;y<10;y++) for (let x=0;x<40;x++){
+    const edgeY = y===0 || y===9, edgeX = x < 2 || x > 37;
+    if ((edgeY && R() < .45) || (edgeX && R() < .5)) continue;
+    s += `<rect x="${x}" y="${y}" width="1" height="1" fill="${C[Math.floor(R()*C.length)]}"/>`;
+  }
+  return (RV_BRUSH = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10' preserveAspectRatio='none' shape-rendering='crispEdges'>${s.replace(/"/g,"'")}</svg>`)}")`);
+}
+function pxBrace(){                         // pixel curly bracket from the "Three ways feedback can sound" slide
+  const cells = [];
+  const add = (x,y,w,h,o)=> cells.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="currentColor" ${o?`opacity="${o}"`:''}/>`);
+  add(3,0,4,2); add(2,2,3,15); add(0,17,3,2); add(1,19,2,2); add(2,21,3,15); add(3,36,4,2);
+  [4,9,13,24,28,33].forEach(y=> add(2,y,3,1,.55)); add(2,17,1,2,.7);
+  return `<svg class="brk" viewBox="0 0 7 38" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">${cells.join('')}</svg>`;
 }
 let RV_DECOR = null;
 function rvDecor(){
   if (RV_DECOR) return RV_DECOR;
-  const gears = `<svg class="rvgears" viewBox="0 0 168 120" shape-rendering="crispEdges" aria-hidden="true">${pxGear(9,9,8,8,'#eab308',7)}${pxGear(18,11,5,6,'#f59e0b',7)}</svg>`;
-  const R = mulberry32(2007); let b = '', x = 0;
-  while (x < 1600){
-    const w = 30 + Math.floor(R()*7)*10, h = 22 + Math.floor(R()*6)*8;
-    b += `<rect x="${x}" y="${90-h}" width="${w}" height="${h}" fill="#172036"/>`;
-    if (R() < .35) b += `<rect x="${x}" y="${90-h}" width="${w}" height="4" fill="#c8102e"/>`;
-    for (let wy = 90-h+10; wy < 84; wy += 10) for (let wx = x+6; wx < x+w-6; wx += 10) if (R() < .28) b += `<rect x="${wx}" y="${wy}" width="4" height="4" fill="${R()<.8?'#facc15':'#f59e0b'}"/>`;
-    x += w + (R() < .4 ? 10 : 0);
-  }
-  const sky = `<svg class="rvsky" viewBox="0 0 1600 90" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true">${b}<rect x="0" y="86" width="1600" height="4" fill="#c8102e" opacity=".55"/></svg>`;
-  return (RV_DECOR = gears + sky);
+  const gears = `<svg class="rvgears" viewBox="0 0 228 188" shape-rendering="crispEdges" aria-hidden="true">${pxGear(17,17,15,8,4,0.2)}${pxGear(36,31,11,7,4,0.25)}</svg>`;
+  return (RV_DECOR = gears + pxSkyline());
 }
 
-/* ---------- slide content ---------- */
-const rvSegBar = (d, cls, delay, dur)=> `<div class="pxbar ${cls||''}"><i class="${d>=100?'full':''}" style="transition-duration:${dur||2000}ms;transition-delay:${delay}ms" data-w="${d}"></i></div>`;
+/* ---------- segmented bars (lit blocks + outlined empty blocks, stepped fill) ---------- */
+const rvSegBar = (d, cls, delay, dur, n)=> `<div class="seg ${cls||''} ${d>=100?'gold':''}" data-w="${d}" data-delay="${delay||0}" data-dur="${dur||2000}">${'<i></i>'.repeat(n||25)}</div>`;
+function runSegs(root){
+  $$('.seg[data-w]', root).forEach(bar=>{
+    const segs = [...bar.children], n = segs.length, target = Math.round(n * Number(bar.dataset.w) / 100);
+    const delay = Number(bar.dataset.delay), dur = Number(bar.dataset.dur), t0 = performance.now() + delay;
+    const step = now=>{
+      if (!bar.isConnected) return;
+      const k = dur <= 1 ? 1 : clamp((now - t0)/dur, 0, 1), lit = Math.round(target * (1 - Math.pow(1-k, 3)));
+      segs.forEach((s,i)=> s.classList.toggle('on', i < lit));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+
 function rvBars(r){
   const rows = ADMIN_ORDER.map(c=>({c, s:A[c]['r'+r]})).sort((x,y)=> y.s.depth - x.s.depth);
   return `<div class="rvbars">${rows.map(({c,s},i)=>{
     const d0 = 300 + i*420;
     return `<div class="rvrow pjfx" style="animation-delay:${i*120}ms">
       <div class="rvnm"><b>${sqByCode(c).name[lang]}</b><span class="advn">${ADVISORS[advOf(c,r)][lang]}</span></div>
-      ${rvSegBar(s.depth, '', d0)}
+      ${rvSegBar(s.depth, '', d0, 2000, 25)}
       <div class="rvpct ${s.depth>=100?'gold':''}" data-count="${s.depth}" data-delay="${d0}" data-dur="2000" data-suf="%">0%</div>
       <div class="rvatt pjfx" style="animation-delay:${d0+1900}ms">${t('rvAtt',{n:s.attempts})}</div>
     </div>`; }).join('')}</div>`;
@@ -2719,7 +2792,7 @@ function rvCompare(roles){
     const sw = A[c].r2.depth - A[c].r1.depth;
     const half = r=>{ const ty = advOf(c,r), s = A[c]['r'+r];
       return `<div class="cmph"><div class="cl"><span class="px">${t('rvRnd',{n:r})}</span><span class="advn ${roles?ROLE_CLS[ty]:''}">${ADVISORS[ty][lang]}</span></div>
-        <div class="cb">${rvSegBar(s.depth, 'sm', roles ? 0 : 200 + i*150 + (r-1)*500, roles ? 1 : 1400)}<b class="px ${s.depth>=100?'gold':''}">${s.depth}%</b></div></div>`; };
+        <div class="cb">${rvSegBar(s.depth, 'sm', roles ? 0 : 200 + i*150 + (r-1)*500, roles ? 1 : 1400, 12)}<b class="px ${s.depth>=100?'gold':''}">${s.depth}%</b></div></div>`; };
     return `<div class="cmpc ${roles?'':'pjfx'}" style="animation-delay:${i*120}ms"><div class="cn">${sqByCode(c).name[lang]}</div>${half(1)}${half(2)}
       <div class="csw"><span class="px">${t('rvSwing')}</span><b class="px ${sw>=0?'up':'down'}">${sgn(sw)}</b></div></div>`;
   }).join('');
@@ -2731,7 +2804,7 @@ function rvCompare(roles){
       const runs = rvRunsOf(ty), v = runs.every(x=>x===runs[0]) ? runs[0]+'%' : runs.map(x=>x+'%').join(' / ');
       return `<div class="rcard" style="--d:${300+i*550}ms"><div class="rin">
         <div class="rf front"><span class="lock">🔒</span><b>${ADVISORS[ty][lang]}</b><span class="px">${t('rvLocked')}</span></div>
-        <div class="rf back ${ROLE_CLS[ty]}"><i class="brk"></i><span class="px rl">${t('role_'+ty)}</span><b>${ADVISORS[ty][lang]}</b><p>${t('rd_'+ty,{v})}</p></div>
+        <div class="rf back ${ROLE_CLS[ty]}">${pxBrace()}<span class="px rl">${t('role_'+ty)}</span><b>${ADVISORS[ty][lang]}</b><p>${t('rd_'+ty,{v})}</p></div>
       </div></div>`;
     }).join('');
     lower = `<div class="roles">${badges}</div><div class="rvtk pjfx" style="animation-delay:${300+4*550+600}ms">${t('rvTake')}</div>`;
@@ -2752,12 +2825,12 @@ function renderReveal(){
       <div class="rverr px">${rvWrong ? t('rvWrong') : ''}</div><button type="button" class="gold" id="rvPinOk">${t('rvUnlock')}</button></div>`;
   } else {
     const kick = roles ? t('rvKick4') : t('rvKick'+n), title = roles ? t('rvT4') : t('rvT'+n);
-    head = `<header class="rvhead"><span class="px kick">${kick}</span><h1>${title}</h1></header>`;
+    head = `<header class="rvhead"><div class="kick"><span>${t('rvCourse')}</span><span class="px sbadge">${kick}</span></div><h1>${title}</h1></header>`;
     if (rvLoading){ cls = 'load'; body = rvLoaderHTML(); }
     else if (!st){
       cls = 'pre';
       body = `<div class="rvpre"><img class="rvlogo" src="${logo}" alt="HTU Deep Core Challenge" draggable="false">
-        <p class="rvtl">${t('rvSub'+n)}</p><button type="button" class="primary rvbig" id="rvShowBtn">${t('rvShow'+n)}</button></div>`;
+        <p class="rvtl px"><span class="dia">◆</span>${t('rvSub'+n)}</p><button type="button" class="primary rvbig" id="rvShowBtn">${t('rvShow'+n)}</button></div>`;
     }
     else if (rvStep==='cmp'){ cls = roles ? 'roles' : 'cmp'; body = rvCompare(roles); }
     else { cls = rvStep; body = rvBars(rvStep==='r1'?1:2); }
@@ -2790,8 +2863,8 @@ function renderReveal(){
   const rb = $('#rvRoleBtn'); if (rb) rb.onclick = ()=>{ rvShown.roles = true; rvSave(); renderReveal(); };
   const nx = $('#rvNext'); if (nx) nx.onclick = ()=> rvGo(RV_STEPS[n]);
   if (!st || rvLoading) return;
-  requestAnimationFrame(()=> requestAnimationFrame(()=> $$('.pxbar i[data-w]', R).forEach(i=> i.style.width = i.dataset.w+'%')));
-  runCounters(R);
+  runSegs(R); runCounters(R);
+  $$('h1 .hl', R).forEach(h=> h.style.backgroundImage = pxBrush());
   if (roles) $$('.rcard', R).forEach(cd=>{
     setTimeout(()=> cd.classList.add('flipped'), parseInt(cd.style.getPropertyValue('--d')));
     cd.onclick = ()=> cd.classList.toggle('flipped');
