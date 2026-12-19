@@ -721,6 +721,55 @@ body.rvmode .topbar,body.rvmode #app{display:none}
 @media(max-width:600px){.lbrow{flex-direction:column;width:100%}.lbrow input,.lbrow button{width:100%;flex:none}.lbrow button{min-height:46px;white-space:normal}}
 @media(max-width:400px){.hudstrip .dep label,.hudstrip .att label{display:none}}
 @media(max-width:360px){.topbar .sndbtn{min-width:30px;padding:0 3px;font-size:14px}}
+
+/* =========================================================
+   SQUAD IDENTITIES (emblem + accent) and ADVISOR INTRO CARD
+   ========================================================= */
+.sqemb{display:inline-block;flex:none;width:1.25em;height:1.25em;vertical-align:-.22em;image-rendering:pixelated;border-radius:0}
+
+/* game HUD */
+.hudstrip #hudSquad{display:inline-flex;align-items:center;gap:6px;min-width:0;color:var(--sq,#fff);border-inline-start-color:var(--sq,var(--red))}
+.hudstrip #hudSquad .sqemb{width:18px;height:18px}
+.hudstrip #hudSquad span{overflow:hidden;text-overflow:ellipsis;padding:0;border:0}
+.stage{--sq:var(--gold)}
+.stage .hudstrip{box-shadow:inset 0 3px 0 var(--sq)}
+@media(max-width:440px){.hudstrip .sec span#hudSquad{display:inline-flex}.hudstrip #hudSquad span{display:none}.hudstrip #hudSquad{padding-inline-start:5px}}
+
+/* lobby header */
+.lbox{border-color:var(--sq,var(--line2))}
+.lbox::before{background:linear-gradient(90deg,var(--sq,var(--red)) 0 40%,var(--red) 40%)}
+.lbhead .lbemb{width:clamp(64px,17vw,96px);height:auto;aspect-ratio:1;filter:drop-shadow(4px 4px 0 #000)}
+.lbhead h1{color:var(--sq,#fff)}
+.lbrules li{border-inline-start-color:var(--sq,var(--gold))}
+
+/* results presentation: each squad keeps its own colour stripe + emblem */
+.rvrow{border-inline-start:6px solid var(--sq,transparent)}
+.rvnm b{display:flex;align-items:center;gap:10px;color:var(--sq,#fff)}
+.rvnm b .sqemb{width:clamp(22px,2vw,30px);height:clamp(22px,2vw,30px)}
+.rvnm .advn{padding-inline-start:calc(clamp(22px,2vw,30px) + 10px)}
+.cmpc{border-top:5px solid var(--sq,transparent)}
+.cmpc .cn{display:flex;align-items:center;gap:8px;color:var(--sq,#fff);min-width:0}
+.cmpc .cn .sqemb{width:22px;height:22px}
+.cmpc .cn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* advisor intro card */
+.introov{z-index:330;animation:fadein .25s ease-out}
+.intro{--sq:var(--gold);width:100%;max-width:460px;max-height:calc(100dvh - 32px);box-sizing:border-box;overflow:hidden;
+  display:flex;flex-direction:column;gap:clamp(10px,2.2vh,16px);padding:0 clamp(14px,4vw,24px) clamp(14px,3vw,22px);
+  background:var(--panel);border:2px solid var(--line2);box-shadow:8px 8px 0 #000;animation:pop .22s ease-out;min-width:0}
+.intro *{box-sizing:border-box;min-width:0;max-width:100%}
+.intro .intag{max-width:none;margin:0 calc(-1 * clamp(14px,4vw,24px));padding:8px clamp(14px,4vw,24px);background:var(--panel2);border-bottom:1px solid var(--line);
+  font-size:clamp(10px,2.8vw,12px);letter-spacing:.14em;color:var(--gold);white-space:normal;overflow-wrap:break-word}
+.intro.r2 .intag{color:#0b0f17;background:var(--gold);font-weight:700}
+.insq{display:flex;align-items:center;gap:8px;align-self:flex-start;padding:5px 10px 5px 6px;border:1px solid var(--sq);background:#0b0f17;
+  font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--sq)}
+.insq .sqemb{width:24px;height:24px}
+.inadv{display:flex;align-items:center;gap:clamp(12px,3.5vw,18px)}
+.inav{flex:none;width:clamp(64px,19vw,84px);height:auto;aspect-ratio:16/13;border:2px solid #475569;box-shadow:4px 4px 0 #000;image-rendering:pixelated}
+.inwho .mono{display:block;font-size:10px;letter-spacing:.16em;color:var(--mute)}
+.inwho h2{font-size:clamp(24px,7vw,34px);line-height:1.1;color:#fff;letter-spacing:.02em;overflow-wrap:break-word}
+.ingreet{font-size:clamp(14px,3.8vw,17px);line-height:1.55;color:#e2e8f0;background:#0b0f17;border-inline-start:3px solid var(--line2);padding:10px 12px;overflow-wrap:break-word}
+#inGo{width:100%;min-height:48px;white-space:normal;font-size:clamp(13px,3.6vw,15px);letter-spacing:.08em}
 </style>
 </head>
 <body>
@@ -1002,6 +1051,116 @@ const $ = (s, r=document)=> r.querySelector(s);
 const $$ = (s, r=document)=> Array.from(r.querySelectorAll(s));
 const clamp = (v,a,b)=> Math.max(a, Math.min(b, v));
 const esc = s => String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* =========================================================
+   SQUAD IDENTITIES — own colour + pixel emblem, independent of the advisors
+   ========================================================= */
+const SQUAD_STYLE = {
+  1:{ color:'#f59e0b', shape:'shield'  },   // Alpha — amber gold, angular shield + diamond drill
+  2:{ color:'#06b6d4', shape:'hex'     },   // Beta  — cyan, hexagonal core + twin chevrons
+  3:{ color:'#10b981', shape:'radar'   },   // Gamma — emerald, stepped radar / compass
+  4:{ color:'#a855f7', shape:'crystal' }    // Delta — purple, crystal drill + lightning
+};
+const sqColor = team => SQUAD_STYLE[team].color;
+// 16×16 pixel grid: 0 empty, 1 dark fill, 2 accent, 3 light highlight, 4 accent shade
+function emblemGrid(shape){
+  const N = 16, g = [], c = 7.5;
+  for (let y=0;y<N;y++){ g.push([]); for (let x=0;x<N;x++){
+    const dx = x - c, dy = y - c, ax = Math.abs(dx), ay = Math.abs(dy);
+    let inside = false;
+    if (shape==='shield'){ const hw = y <= 8 ? 7.5 : 7.5 - (y-8)*1.07; inside = ax <= hw && !(y===0 && ax > 6); }
+    else if (shape==='hex'){ const hw = ay <= 3.5 ? 7.6 : 7.6 - (ay-3.5)*1.75; inside = ax <= hw; }
+    else if (shape==='radar'){ inside = dx*dx + dy*dy <= 7.7*7.7; }
+    else { inside = ax + ay*0.62 <= 7.6; }
+    g[y].push(inside ? 1 : 0);
+  } }
+  const isIn = (x,y)=> x>=0 && y>=0 && x<N && y<N && g[y][x] > 0;
+  const edge = g.map((r,y)=> r.map((v,x)=> v && (!isIn(x-1,y) || !isIn(x+1,y) || !isIn(x,y-1) || !isIn(x,y+1))));
+  const set = (x,y,v)=>{ if (isIn(x,y) && !edge[y][x]) g[y][x] = v; };
+  for (let y=0;y<N;y++) for (let x=0;x<N;x++){
+    const dx = x - c, dy = y - c, ax = Math.abs(dx), ay = Math.abs(dy);
+    if (shape==='shield'){
+      if (dx < 0) set(x,y,5);
+      const dd = ax + Math.abs(y - 6.5);
+      if (dd <= 3.6) set(x,y, dd <= 1.6 ? 3 : 2);
+      if (ax <= 0.5 && y >= 10 && y <= 12) set(x,y,2);
+      if (dx < 0 && g[y][x] === 1) set(x,y,5);
+    } else if (shape==='hex'){
+      const k1 = (y - 3) - ax, k2 = (y - 8) - ax;
+      if (ax <= 4.6 && k1 >= 0 && k1 < 1.6) set(x,y, ax < 1 ? 3 : 2);
+      if (ax <= 4.6 && k2 >= 0 && k2 < 1.6) set(x,y, ax < 1 ? 3 : 2);
+      if (ay <= 0.5 && ax >= 5.5) set(x,y,4);
+    } else if (shape==='radar'){
+      const r = Math.sqrt(dx*dx + dy*dy);
+      if (r >= 4.2 && r < 5.2) set(x,y,4);
+      if ((ax <= 0.5 || ay <= 0.5) && r < 6.6) set(x,y,4);
+      if (dx > 0 && dy < 0 && Math.abs(dx + dy) <= 1 && r < 6.6) set(x,y, r > 4.6 ? 3 : 2);
+      if (r < 1.3) set(x,y,3);
+    } else {
+      if (dx < 0) set(x,y,5);
+      const bolt = [[9,2],[8,3],[8,4],[7,5],[7,6],[6,7],[7,7],[8,7],[9,7],[9,8],[8,9],[8,10],[7,11],[7,12],[6,13]];
+      bolt.forEach(([bx,by])=> set(bx,by,2));
+      [[8,5],[7,8],[7,13]].forEach(([bx,by])=> set(bx,by,3));
+    }
+  }
+  return g.map((r,y)=> r.map((v,x)=> edge[y][x] ? 2 : v));
+}
+const EMBLEM_CACHE = {};
+function squadEmblem(team, cls){
+  const key = team;
+  if (!EMBLEM_CACHE[key]){
+    const col = sqColor(team), fills = {1:'#0b0f17', 2:col, 3:'#f8fafc', 4:col, 5:col};
+    const g = emblemGrid(SQUAD_STYLE[team].shape), rects = [];
+    g.forEach((r,y)=> r.forEach((v,x)=>{ if (v) rects.push(`<rect x="${x}" y="${y}" width="1" height="1" fill="${fills[v]}"${v===4?' opacity=".5"':v===5?' opacity=".2"':''}/>`); }));
+    EMBLEM_CACHE[key] = `viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-label="${SQUADS[team].name.en} emblem">${rects.join('')}`;
+  }
+  return `<svg class="sqemb ${cls||''}" ${EMBLEM_CACHE[key]}</svg>`;
+}
+const sqVars = team => `--sq:${sqColor(team)}`;
+
+/* =========================================================
+   ADVISOR INTRO CARD — shown at the start of each round, before the first drill
+   ========================================================= */
+Object.assign(I18N.en, {
+  inTag1:'ADVISOR ASSIGNED • SECTOR A', inTag2:'NEW ADVISOR ASSIGNED • SECTOR B', inYour:'YOUR ADVISOR', inGo:'[ GOT IT — START DRILLING ]',
+  inG_nour:'I’m Dr. Nour, your advisor for this sector. I’ll review every drill carefully and give you clear, specific guidance.',
+  inG_omar:'Dr. Omar here. I’m assigned to your team for this sector. Let’s see how you do.',
+  inG_ahmed:'Yo, I’m Dr. Ahmed—your advisor for this round. I’ll be checking in between drills.',
+  inG_qais:'I’m Dr. Qais. I’m overseeing your squad for this sector. Try not to mess this up.'
+});
+Object.assign(I18N.ar, {
+  inTag1:'تم تعيين المستشار • القطاع أ', inTag2:'تم تعيين مستشار جديد • القطاع ب', inYour:'مستشاركم', inGo:'[ فهمت — ابدأ الحفر ]',
+  inG_nour:'أنا د. نور، مستشاركم في هذا القطاع. سأراجع كل عملية حفر بعناية وأقدّم لكم توجيهات واضحة ومحدّدة.',
+  inG_omar:'معكم د. عمر. تم تعييني لفريقكم في هذا القطاع. لنرَ كيف ستبلون.',
+  inG_ahmed:'أهلاً، أنا د. أحمد — مستشاركم في هذه الجولة. سأمرّ عليكم بين محاولات الحفر.',
+  inG_qais:'أنا د. قيس. أشرف على فريقكم في هذا القطاع. حاولوا ألّا تُفسدوا الأمر.'
+});
+// neutral pixel portraits (same frame colour for everyone — nothing hints at the feedback style)
+const AV_PIX = {
+  nour: ['....hhhhhh....','...hhhhhhhh...','..hhssssssshh.','..hhssssssshh.','..hhsessessh..','..hhssssssshh.','..hhsssmmssh..','...hhssssshh..','....hssssh....','...ccccccccc..','..cccccccccc..'],
+  omar: ['....hhhhhh....','...hhhhhhhh...','...hssssssh...','...ssssssss...','...sesssess...','...ssssssss...','...sbbbbbbs...','...sbbmmbbs...','....sbbbbs....','..cccccccccc..','.cccccccccccc.'],
+  ahmed:['...kkkkkkkk...','..kkkkkkkkkkkk','...hssssssh...','...ssssssss...','...sesssess...','...ssssssss...','...sssmmsss...','....ssssss....','.....ssss.....','..cccccccccc..','.cccccccccccc.'],
+  qais: ['...hhhhhhhh...','..hhhhhhhhhh..','...hssssssh...','...ssssssss...','..gggggggggg..','...sgsssgss...','...ssssssss...','...sssmmsss...','....ssssss....','..cccccccccc..','.cccccccccccc.']
+};
+const AV_COL = { h:'#1f2937', s:'#d6a27c', e:'#0b0f17', m:'#7a3e2e', b:'#3f2a20', k:'#334155', g:'#cbd5e1', c:'#475569' };
+function advAvatar(ty){
+  const rows = AV_PIX[ty], rects = [];
+  rows.forEach((r,y)=> [...r].forEach((ch,x)=>{ if (AV_COL[ch]) rects.push(`<rect x="${x}" y="${y}" width="1" height="1" fill="${AV_COL[ch]}"/>`); }));
+  return `<svg class="inav" viewBox="-1 -1 16 13" shape-rendering="crispEdges" aria-hidden="true"><rect x="-1" y="-1" width="16" height="13" fill="#111827"/>${rects.join('')}</svg>`;
+}
+function openIntro(){
+  const R = CR(), ty = curAdv(), team = G.team, r2 = G.round === 2;
+  let ov = $('#introOverlay');
+  if (!ov){ ov = document.createElement('div'); ov.className = 'overlay introov'; ov.id = 'introOverlay'; $('#modalLayer').appendChild(ov); }
+  ov.innerHTML = `<div class="intro ${r2?'r2':''}" style="${sqVars(team)}" role="dialog" aria-modal="true" aria-labelledby="inName">
+    <div class="intag mono">${r2 ? '◆ ' : '■ '}${t(r2 ? 'inTag2' : 'inTag1')}</div>
+    <div class="insq">${squadEmblem(team)}<b>${SQUADS[team].name[lang]}</b></div>
+    <div class="inadv">${advAvatar(ty)}<div class="inwho"><span class="mono">${t('inYour')}</span><h2 id="inName">${ADVISORS[ty][lang]}</h2></div></div>
+    <p class="ingreet">“${t('inG_'+ty)}”</p>
+    <button type="button" class="gold" id="inGo">${t('inGo')}</button>
+  </div>`;
+  $('#inGo').onclick = ()=>{ R.introSeen = true; saveGame(); ov.remove(); SFX.ok(); };
+}
 
 /* =========================================================
    SOUND EFFECTS — synthesized with the Web Audio API (no audio files)
@@ -1416,6 +1575,7 @@ function render(){
   let info = '';
   const playing = route==='game' && G && G.started && !(CR().complete && !holdLock);
   document.body.classList.toggle('playing', !!playing);
+  if (!playing){ const io = $('#introOverlay'); if (io) io.remove(); }
   $('#rulesBtn').style.display = playing ? '' : 'none';
   if (route === 'neutral'){ engineStop(); app.innerHTML = viewNeutral(); }
   else if (route === 'admin'){ engineStop(); app.innerHTML = viewAdmin(); bindAdmin(); info = 'FACILITATOR'; }
@@ -1433,6 +1593,7 @@ function render(){
       renderStage(); renderDeck(); gameTimerTick();
       info = `${sq.name[lang]} · ${ADVISORS[curAdv()][lang].toUpperCase()} · ${t('hudSector'+SECTOR())}`;
       const R = CR();
+      if (!R.introSeen && !R.history.length && !isDrilling) openIntro();      // advisor intro card before the first drill of each round
       if (R.tx && !R.tx.start && !isDrilling && !$('#advOverlay')) openAdvisor();
       else if ($('#advOverlay')) openAdvisor({rebuild:true});
     }
@@ -1476,7 +1637,8 @@ function lastRes(){ const h = CR().history; return h.length ? h[h.length-1].res 
 function renderStage(){
   const R = CR();
   $('#hudSector').textContent = t('hudSector'+SECTOR());
-  $('#hudSquad').textContent = SQUADS[G.team].name[lang];
+  $('#hudSquad').innerHTML = `${squadEmblem(G.team)}<span>${SQUADS[G.team].name[lang]}</span>`;
+  $('#stage').style.setProperty('--sq', sqColor(G.team));
   $('#hudDepthL').textContent = t('depth');
   $('#hudAttL').textContent = t('attempt');
   $('#hudHeatL').textContent = t('heat');
@@ -2940,8 +3102,8 @@ function rvBars(r){
   const rows = ADMIN_ORDER.map(c=>({c, s:A[c]['r'+r]})).sort((x,y)=> y.s.depth - x.s.depth);
   return `<div class="rvbars">${rows.map(({c,s},i)=>{
     const d0 = 300 + i*420;
-    return `<div class="rvrow pjfx" style="animation-delay:${i*120}ms">
-      <div class="rvnm"><b>${sqByCode(c).name[lang]}</b><span class="advn">${ADVISORS[advOf(c,r)][lang]}</span></div>
+    return `<div class="rvrow pjfx" style="animation-delay:${i*120}ms;${sqVars(teamOf(c))}">
+      <div class="rvnm"><b>${squadEmblem(teamOf(c))}${sqByCode(c).name[lang]}</b><span class="advn">${ADVISORS[advOf(c,r)][lang]}</span></div>
       ${rvSegBar(s.depth, '', d0, 2000, 25)}
       <div class="rvpct ${s.depth>=100?'gold':''}" data-count="${s.depth}" data-delay="${d0}" data-dur="2000" data-suf="%">0%</div>
       <div class="rvatt pjfx" style="animation-delay:${d0+1900}ms">${t('rvAtt',{n:s.attempts})}</div>
@@ -2954,7 +3116,7 @@ function rvCompare(roles){
     const half = r=>{ const ty = advOf(c,r), s = A[c]['r'+r];
       return `<div class="cmph"><div class="cl"><span class="px">${t('rvRnd',{n:r})}</span><span class="advn ${roles?ROLE_CLS[ty]:''}">${ADVISORS[ty][lang]}</span></div>
         <div class="cb">${rvSegBar(s.depth, 'sm', roles ? 0 : 200 + i*150 + (r-1)*500, roles ? 1 : 1400, 12)}<b class="px ${s.depth>=100?'gold':''}">${s.depth}%</b></div></div>`; };
-    return `<div class="cmpc ${roles?'':'pjfx'}" style="animation-delay:${i*120}ms"><div class="cn">${sqByCode(c).name[lang]}</div>${half(1)}${half(2)}
+    return `<div class="cmpc ${roles?'':'pjfx'}" style="animation-delay:${i*120}ms;${sqVars(teamOf(c))}"><div class="cn">${squadEmblem(teamOf(c))}<span>${sqByCode(c).name[lang]}</span></div>${half(1)}${half(2)}
       <div class="csw"><span class="px">${t('rvSwing')}</span><b class="px ${sw>=0?'up':'down'}">${sgn(sw)}</b></div></div>`;
   }).join('');
   let lower;
@@ -3071,10 +3233,10 @@ Object.assign(I18N.ar, {
 function viewLobby(){
   const sq = SQUADS[G.team];
   const rule = (i, ic)=> `<li><span class="lic">${ic}</span><div><b>${t('lbR'+i+'h')}</b><p>${t('lbR'+i)}</p></div></li>`;
-  return `<section class="lobby"><div class="lbox">
+  return `<section class="lobby"><div class="lbox" style="${sqVars(G.team)}">
     <div class="lbtop"><span class="mono">■ ${t('lbKick')}</span>
       <div class="lblang" role="group" aria-label="Language"><button type="button" data-l="en" class="${lang==='en'?'on':''}">English</button><button type="button" data-l="ar" class="${lang==='ar'?'on':''}">العربية</button></div></div>
-    <div class="lbhead"><img src="${$('#logoImg').src}" alt="HTU Deep Core Challenge" draggable="false">
+    <div class="lbhead">${squadEmblem(G.team, 'lbemb')}
       <div><span class="mono">${t('lbSquad')}</span><h1>${sq.name[lang]}</h1><h2>${t('lbTitle')}</h2></div></div>
     <ol class="lbrules">${rule(1,'◆')}${rule(2,'5')}${rule(3,'✉')}${rule(4,'⏱')}</ol>
     <div class="lbgate">
