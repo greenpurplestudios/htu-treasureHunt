@@ -1029,7 +1029,7 @@ ar:{
     'عندما نصحكم د. قيس، كيف قرّرتم الوثوق به أم لا؟ ما الدليل — القواعد، عدّاد الحرارة، أعلام العمق — الذي ساعدكم على تصفيتها؟',
     'الصخور نفسها والقواعد نفسها ومعايرة جديدة: أرقامكم في الجولة 1 لم تنجح في الجولة 2. كيف أثّرت جودة مستشاركم في سرعة إيجادكم للتوازن من جديد؟',
     'عند حدث المحاولة 4 تغيّرت القواعد. أيّ المستشارين ساعدكم على التكيّف — وأيّهم صعّب الأمر؟',
-    'د. نور أعطاكم مقادير دقيقة؛ ود. عمر لم يعطِكم شيئاً. أيّهما جعلكم تشعرون بتحسّن — وأيّهما جعلكم أفضل فعلاً؟'
+    'د. نور أعطتكم مقادير دقيقة؛ ود. عمر لم يعطِكم شيئاً. أيّهما جعلكم تشعرون بتحسّن — وأيّهما جعلكم أفضل فعلاً؟'
   ],
   fw:[
     ['استمع — LISTEN','استقبل الرسالة كاملة قبل أن تتفاعل. افصل المضمون عن النبرة والضجيج.'],
@@ -1130,19 +1130,20 @@ Object.assign(I18N.en, {
 });
 Object.assign(I18N.ar, {
   inTag1:'تم تعيين المستشار • القطاع أ', inTag2:'تم تعيين مستشار جديد • القطاع ب', inYour:'مستشاركم', inGo:'[ فهمت — ابدأ الحفر ]',
-  inG_nour:'أنا د. نور، مستشاركم في هذا القطاع. سأراجع كل عملية حفر بعناية وأقدّم لكم توجيهات واضحة ومحدّدة.',
+  inG_nour:'أنا د. نور، مستشارتكم في هذا القطاع. سأراجع كل عملية حفر بعناية وأقدّم لكم توجيهات واضحة ومحدّدة.',
   inG_omar:'معكم د. عمر. تم تعييني لفريقكم في هذا القطاع. لنرَ كيف ستبلون.',
   inG_ahmed:'أهلاً، أنا د. أحمد — مستشاركم في هذه الجولة. سأمرّ عليكم بين محاولات الحفر.',
   inG_qais:'أنا د. قيس. أشرف على فريقكم في هذا القطاع. حاولوا ألّا تُفسدوا الأمر.'
 });
 // neutral pixel portraits (same frame colour for everyone — nothing hints at the feedback style)
 const AV_PIX = {
-  nour: ['....hhhhhh....','...hhhhhhhh...','..hhssssssshh.','..hhssssssshh.','..hhsessessh..','..hhssssssshh.','..hhsssmmssh..','...hhssssshh..','....hssssh....','...ccccccccc..','..cccccccccc..'],
-  omar: ['....hhhhhh....','...hhhhhhhh...','...hssssssh...','...ssssssss...','...sesssess...','...ssssssss...','...sbbbbbbs...','...sbbmmbbs...','....sbbbbs....','..cccccccccc..','.cccccccccccc.'],
-  ahmed:['...kkkkkkkk...','..kkkkkkkkkkkk','...hssssssh...','...ssssssss...','...sesssess...','...ssssssss...','...sssmmsss...','....ssssss....','.....ssss.....','..cccccccccc..','.cccccccccccc.'],
-  qais: ['...hhhhhhhh...','..hhhhhhhhhh..','...hssssssh...','...ssssssss...','..gggggggggg..','...sgsssgss...','...ssssssss...','...sssmmsss...','....ssssss....','..cccccccccc..','.cccccccccccc.']
+  nour:['....nnnnnn....', '...nnnnnnnn...', '..nnnnnnnnnn..', '..nnssssssnn..', '..nnsessesnn..', '..nnssssssnn..', '..nnssrrssnn..', '..nnnssssnnn..', '.nnnncsscnnnn.', '.nnnpppppppnnn', '.nnppppppppppn'],
+  omar:['....hhhhhh....', '...hhhhhhhh...', '...hssssssh...', '...ssssssss...', '...sesssess...', '...ssssssss...', '...sbbbbbbs...', '...sbbmmbbs...', '....sbbbbs....', '..cccccccccc..', '.cccccccccccc.'],
+  ahmed:['....KKKKKK....', '...KKKKKKKK...', '...KKKKKKKK...', '..KKssssssKK..', '..KGGGssGGGK..', '..KGeGGGGeGK..', '..KGGGssGGGK..', '..KKssmmssKK..', '..KKKssssKKK..', '.KKccccccccKK.', '.cccccccccccc.'],
+  qais:['...qQqQqQqq...', '..qqQqqQqqQq..', '..qQqQqQqqQq..', '...qssssssq...', '...gggssggg...', '...geggggeg...', '...gggssggg...', '....ssmmss....', '.....ssss.....', '..cccccccccc..', '.cccccccccccc.']
 };
-const AV_COL = { h:'#1f2937', s:'#d6a27c', e:'#0b0f17', m:'#7a3e2e', b:'#3f2a20', k:'#334155', g:'#cbd5e1', c:'#475569' };
+// h Omar hair · n Nour long hair · K Ahmed black mullet · q/Q Qais short curls · g/G glasses frames · r lips · p/c tops
+const AV_COL = { h:'#1f2937', n:'#3b2416', K:'#050505', q:'#2b1d14', Q:'#6b4630', s:'#d6a27c', e:'#0b0f17', m:'#7a3e2e', r:'#b4535a', b:'#3f2a20', g:'#a0673a', G:'#aab2bd', l:'#93c5fd', p:'#6d5a87', c:'#475569' };
 function advAvatar(ty){
   const rows = AV_PIX[ty], rects = [];
   rows.forEach((r,y)=> [...r].forEach((ch,x)=>{ if (AV_COL[ch]) rects.push(`<rect x="${x}" y="${y}" width="1" height="1" fill="${AV_COL[ch]}"/>`); }));
@@ -2624,7 +2625,7 @@ Object.assign(I18N.ar, {
   desc_nour:'الموقف · السلوك · الأثر، مع تغذية أمامية دقيقة: أيّ معامل يتغيّر، وفي أيّ اتجاه، وبأيّ مقدار.',
   desc_omar:'دافئ ومتحمّس ولطيف — لكن بلا أي معلومة. لا شيء يمكن تنفيذه.',
   desc_qais:'هجوم شخصي مع تخريب: كل توصية في الاتجاه الخاطئ، ودفع نحو الحدود القصوى.',
-  desc_ahmed:'النصيحة الدقيقة نفسها التي يقدّمها د. نور — لكن هاتفاً مليئاً بمقاطع لا تنتهي يعود ليغطّيها.',
+  desc_ahmed:'النصيحة الدقيقة نفسها التي تقدّمها د. نور — لكن هاتفاً مليئاً بمقاطع لا تنتهي يعود ليغطّيها.',
   pjFinal:'النهائي', pjFirst:'م1', admSwap:'مستشار ج2', pjEmpty:'—',
   pjSwapT:'التبديل', pjProof:'الطلاب أنفسهم. الحفّار نفسه. تبادلنا المستشارين فقط — والنتائج تبعت التغذية الراجعة، لا الفريق.',
   vDrop:'انخفض', vJump:'قفز', vHold:'ثبت',
@@ -2945,7 +2946,7 @@ Object.assign(I18N.ar, {
   rvL1:'جارٍ الاتصال بمنصّات القطاع {s}...', rvL2:'مزامنة حزم بيانات الفرق...', rvL3:'التحقق من قراءات حسّاسات العمق...', rvL4:'تجميع لوحة النتائج النهائية...',
   rvAtt:'المحاولة {n}', rvRnd:'الجولة {n}', rvSwing:'الفرق',
   role_nour:'بنّاءة (SBII)', role_omar:'بلا تغذية راجعة حقيقية (فارغة)', role_ahmed:'تشتيت (ضجيج / تصفّح لا ينتهي)', role_qais:'هدّامة (تخريب)',
-  rd_nour:'وصل إلى {v} في الجولتين — أيًّا كان الفريق.', rd_omar:'بقي في المنتصف ({v}).',
+  rd_nour:'وصلت إلى {v} في الجولتين — أيًّا كان الفريق.', rd_omar:'بقي في المنتصف ({v}).',
   rd_ahmed:'شبه مطابق لغياب التغذية الراجعة ({v}).', rd_qais:'أسقط الفرق إلى القاع باستمرار ({v}).',
   rvLocked:'الدور سرّي',
   rvTake:'الفرق نفسها، والحفّار نفسه، والمستشارون تبادلوا — النتائج تبعت التغذية الراجعة لا الفريق. والتغذية الضائعة في الضجيج لم تساوِ شيئاً تقريباً.'
