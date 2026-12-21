@@ -662,6 +662,8 @@ body.rvmode .topbar,body.rvmode #app{display:none}
 #deckLayer.on{opacity:1;pointer-events:auto}
 #deckLayer.ctl{cursor:pointer}
 #deckLayer video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:#0d0e13}
+#deckLayer video.dkloop{opacity:0;background:transparent}
+#deckLayer video.dkloop.vis{opacity:1}
 #deckLayer .dkmsg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:80%;text-align:center;font-family:'Silkscreen',Tahoma,monospace;font-size:14px;color:#ff5a6e}
 #deckLayer .dkmsg:empty{display:none}
 #deckLayer .dkctl{position:absolute;bottom:14px;inset-inline-end:14px;display:flex;gap:6px;align-items:center;opacity:0;transition:opacity .3s}
@@ -3143,21 +3145,28 @@ function rvNextStep(){
 }
 function rvRestart(){ rvShown = {}; [1,2].forEach(n=> sessionStorage.removeItem(SH_SS(n))); rvGo('c1', 'enter'); }
 
-/* ---------- Canva slides (one video; each press plays to the next hold point) ---------- */
+/* ---------- Canva slides (one video; each press plays to the next slide) ----------
+   While a slide is finished and you are talking, a seamless loop of that slide
+   (slides/loopNN.mp4) plays on top, so the gears and effects keep moving. */
 const DECK = {
   src: 'slides/deck.mp4',
-  hold: [4.85, 10.6, 17.4, 23.2, 28.95, 35.7, 40.75, 47.5, 54.3, 59.95, 65.65, 69.3],  // finished-slide frame of each page
+  sw:   [4.294, 10.088, 16.676, 22.676, 28.412, 35.0, 39.971, 46.882, 53.794, 59.412, 65.147, 68.971],  // where each slide's loop takes over
+  hold: [4.85, 10.6, 17.4, 23.2, 28.95, 35.7, 40.75, 47.5, 54.3, 59.95, 65.65, 69.3],                  // where each slide's exit begins
   entry: {1: 0, 10: 55.45}     // where a slide starts when entered from a non-Canva page (skips the previous slide's exit)
 };
-let dkV = null, dkTarget = null, dkRaf = 0, dkCur = 0;
+const loopSrc = k => 'slides/loop' + String(k).padStart(2,'0') + '.mp4';
+let dkV = null, dkTarget = null, dkRaf = 0, dkCur = 0, dkLoopK = 0;
+const dkLoops = {};
 function deckLayer(){
   let L = $('#deckLayer'); if (L) return L;
   L = document.createElement('div'); L.id = 'deckLayer';
   L.innerHTML = `<video id="deckVid" src="${DECK.src}" muted playsinline preload="auto" disablepictureinpicture></video>
+    ${DECK.sw.map((_,i)=>`<video class="dkloop" data-k="${i+1}" src="${loopSrc(i+1)}" muted loop playsinline preload="auto" disablepictureinpicture></video>`).join('')}
     <div class="dkmsg" id="dkMsg"></div>
     <div class="dkctl"><span id="dkNum"></span><button type="button" id="dkBack" aria-label="Back">◀</button><button type="button" id="dkNext" aria-label="Next">▶</button><button type="button" id="dkExit" aria-label="Exit">✕</button></div>`;
   document.body.appendChild(L);
   dkV = $('#deckVid');
+  $$('.dkloop', L).forEach(v=> dkLoops[v.dataset.k] = v);
   dkV.addEventListener('error', ()=>{ $('#dkMsg').textContent = t('dkMissing'); });
   L.addEventListener('click', e=>{ if (!e.target.closest('.dkctl')) deckForward(); });
   $('#dkBack').onclick = rvBack; $('#dkNext').onclick = deckForward; $('#dkExit').onclick = exitResults;
@@ -3166,22 +3175,42 @@ function deckLayer(){
   return L;
 }
 function deckStop(){ cancelAnimationFrame(dkRaf); dkTarget = null; }
+function deckLoopsOff(except){ Object.keys(dkLoops).forEach(k=>{ if (Number(k) === except) return; const v = dkLoops[k]; v.classList.remove('vis'); if (!v.paused) v.pause(); }); }
+function deckLoop(k){                       // slide k is finished: hand over to its seamless loop
+  dkLoopK = k;
+  const L = dkLoops[k]; if (!L) return;
+  const hold = DECK.hold[k-1];
+  const reveal = ()=>{
+    if (dkLoopK !== k || dkCur !== k) return;
+    L.classList.add('vis'); deckLoopsOff(k); deckStop();
+    dkV.pause(); dkV.currentTime = hold;    // the main video waits underneath at the start of this slide's exit
+  };
+  try { L.currentTime = 0; } catch(e){}
+  const p = L.play();
+  if (L.requestVideoFrameCallback) L.requestVideoFrameCallback(reveal); else L.addEventListener('playing', reveal, {once:true});
+  if (p && p.catch) p.catch(()=>{});     // loop missing or blocked: the main video simply holds on the finished slide
+}
 function deckShow(k, how){
-  const L = deckLayer(); L.classList.add('on');
+  const Ly = deckLayer(); Ly.classList.add('on');
   $('#dkNum').textContent = t('rvSlide', {n: RV_STEPS.indexOf(rvStep)+1, t: RV_STEPS.length});
   if (!how && dkCur === k) return;              // already showing this slide (e.g. a re-render) — leave it alone
-  dkCur = k; deckStop();
-  const hold = DECK.hold[k-1];
+  dkCur = k; dkLoopK = 0; deckStop();
+  const sw = DECK.sw[k-1], hold = DECK.hold[k-1];
   const go = ()=>{
     if (dkCur !== k) return;
-    if (!how){ dkV.pause(); dkV.currentTime = hold; return; }
+    if (!how){ deckLoopsOff(); dkV.pause(); dkV.currentTime = hold; deckLoop(k); return; }
     const from = how==='enter' && DECK.entry[k] !== undefined ? DECK.entry[k] : (k > 1 ? DECK.hold[k-2] : 0);
     if (how==='enter' || Math.abs(dkV.currentTime - from) > 0.4) dkV.currentTime = from;
     dkTarget = hold;
-    const p = dkV.play(); if (p && p.catch) p.catch(()=>{ deckStop(); dkV.currentTime = hold; });
+    const p = dkV.play();
+    deckLoopsOff();                           // the main video now shows the transition
+    if (p && p.catch) p.catch(()=>{ deckStop(); dkV.currentTime = hold; deckLoop(k); });
+    let looped = false;
     const watch = ()=>{
-      if (dkTarget === null) return;
-      if (dkV.currentTime >= dkTarget - 0.02 || dkV.ended){ dkV.pause(); dkTarget = null; return; }
+      if (dkTarget === null || dkCur !== k) return;
+      const tt = dkV.currentTime;
+      if (!looped && tt >= sw - 0.02){ looped = true; deckLoop(k); }
+      if (tt >= hold - 0.02 || dkV.ended){ dkV.pause(); dkTarget = null; return; }   // backstop if the loop is not ready
       dkRaf = requestAnimationFrame(watch);
     };
     dkRaf = requestAnimationFrame(watch);
@@ -3189,10 +3218,12 @@ function deckShow(k, how){
   if (dkV.readyState >= 1) go(); else dkV.addEventListener('loadedmetadata', go, {once:true});
 }
 function deckForward(){
-  if (dkTarget !== null){ const h = dkTarget; deckStop(); dkV.pause(); dkV.currentTime = h; return; }   // press during an animation = finish it
+  if (dkTarget !== null){                     // press during an animation = finish it
+    deckStop(); dkV.pause(); dkV.currentTime = DECK.hold[dkCur-1]; deckLoop(dkCur); return;
+  }
   rvNextStep();
 }
-function deckHide(){ const L = $('#deckLayer'); if (!L) return; L.classList.remove('on'); deckStop(); dkCur = 0; if (dkV) dkV.pause(); }
+function deckHide(){ const L = $('#deckLayer'); if (!L) return; L.classList.remove('on'); deckStop(); dkCur = 0; dkLoopK = 0; deckLoopsOff(); if (dkV) dkV.pause(); }
 
 /* ---------- round timer pages (projector countdown + start code) ---------- */
 const SH_SS = n => 'htu_show_timer_' + n;
