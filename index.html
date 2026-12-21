@@ -657,6 +657,33 @@ body.rvmode .topbar,body.rvmode #app{display:none}
 @media(max-width:1000px){.cmpgrid,.roles{grid-template-columns:repeat(2,minmax(0,1fr))}.rvrow{grid-template-columns:1fr 90px;gap:8px}.rvrow .seg{grid-column:1/-1;grid-row:2}.rvatt{grid-column:1/-1;text-align:start}.rvbody{overflow:auto}.step-load .rvload{grid-template-columns:1fr}.rvblock{aspect-ratio:auto}}
 @media (prefers-reduced-motion:reduce){.rvlogo,.rvbig{animation:none}}
 
+/* ---------- Canva slide player ---------- */
+#deckLayer{position:fixed;inset:0;z-index:700;background:#0d0e13;opacity:0;pointer-events:none;transition:opacity .35s;cursor:none}
+#deckLayer.on{opacity:1;pointer-events:auto}
+#deckLayer.ctl{cursor:pointer}
+#deckLayer video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:#0d0e13}
+#deckLayer .dkmsg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:80%;text-align:center;font-family:'Silkscreen',Tahoma,monospace;font-size:14px;color:#ff5a6e}
+#deckLayer .dkmsg:empty{display:none}
+#deckLayer .dkctl{position:absolute;bottom:14px;inset-inline-end:14px;display:flex;gap:6px;align-items:center;opacity:0;transition:opacity .3s}
+#deckLayer.ctl .dkctl,#deckLayer .dkctl:hover{opacity:1}
+#deckLayer .dkctl span{font-family:'Silkscreen',Tahoma,monospace;font-size:11px;color:#64748b;margin-inline-end:6px}
+#deckLayer .dkctl button{font-family:'Silkscreen',Tahoma,monospace;font-size:12px;padding:6px 12px;min-height:0;background:rgba(11,14,20,.85);border:1px solid #273043;color:#cbd5e1;border-radius:0;cursor:pointer}
+#deckLayer .dkctl button:hover{color:#fff;border-color:#facc15}
+
+/* ---------- round timer pages ---------- */
+.step-tmr .shgrid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,44px);align-items:center;width:100%;max-width:1300px;margin:0 auto;padding-bottom:8px}
+.shcard{background:var(--rpanel);padding:clamp(22px,4.5vh,48px) 24px;text-align:center;display:grid;gap:clamp(10px,2.2vh,22px);justify-items:center;animation:pjfade .6s both}
+.shcard + .shcard{animation-delay:.15s}
+.shlab{color:#94a3b8;font-size:clamp(12px,1.2vw,16px)}
+.shcode,.shclock{font-size:clamp(60px,9.5vw,150px);line-height:1;text-shadow:6px 6px 0 #000;direction:ltr;font-variant-numeric:tabular-nums}
+.shcode{color:var(--rgold);letter-spacing:.08em}
+.shclock{color:#fff}
+.shclock.low{color:var(--rcoral);animation:blink 1s steps(2) infinite}
+.shclock.up{color:var(--rcoral)}
+.shcard p{color:#cbd5e1;font-size:clamp(14px,1.4vw,20px);line-height:1.45;max-width:34ch}
+.shcard p.shstate{color:var(--rgold);font-size:clamp(11px,1.05vw,15px);text-transform:uppercase}
+@media(max-width:760px){.step-tmr .shgrid{grid-template-columns:1fr;align-content:start}}
+
 /* ---------- sound toggle ---------- */
 .sndbtn{min-height:40px;min-width:40px;padding:0 8px;font-size:17px;line-height:1;border-color:var(--line2);background:transparent}
 #reveal .sndbtn{min-width:0;font-size:12px;padding:4px 8px}
@@ -803,6 +830,7 @@ const LS = { lock:'htu_locked_team', game:'htu_game_state_v4', admin:'htu_admin_
 const SS_AUTH = 'htu_admin_auth';
 const PIN = '2026';            // facilitator admin PIN
 const RESULTS_PIN = '2007';    // Results Presentation password (logo triple-tap or ?mode=results) — change it here
+const ROUND2_CODE = '2008';     // Round 2 start code — shown on the projector's Round 2 timer page. Change it here.
 const HOST_START_CODE = '1234'; // Pre-game lobby start code — the host announces it live once every squad has scanned in. Change it here.
 const ROUND_MS = 4 * 60 * 1000;  // 04:00 per sector (Round 1 = Sector A, Round 2 = Sector B)
 const MAX_ATTEMPTS = 5;
@@ -889,7 +917,7 @@ en:{
   finalDepth:'FINAL DEPTH', attemptsUsed:'ATTEMPTS USED', syncCode:'ROUND 1 SYNC CODE',
   r1Hint:'Show this code to the facilitator and wait for instructions.',
   startR2:'START ROUND 2 (SWAP)',
-  pinR2Title:'FACILITATOR · START ROUND 2',
+  pinR2Title:'START ROUND 2', pinR2Prompt:'ENTER THE ROUND 2 CODE',
   doneTitle:'MISSION COMPLETE', doneSub:'AWAITING DEBRIEF',
   codeR1:'ROUND 1 · SECTOR A', codeR2:'ROUND 2 · SECTOR B',
   doneHint:'Both sync codes are locked on this terminal. Eyes on the main projector.',
@@ -1001,7 +1029,7 @@ ar:{
   finalDepth:'العمق النهائي', attemptsUsed:'المحاولات المستخدمة', syncCode:'رمز مزامنة الجولة 1',
   r1Hint:'اعرضوا هذا الرمز على الميسّر وانتظروا التعليمات.',
   startR2:'بدء الجولة 2 (تبديل)',
-  pinR2Title:'الميسّر · بدء الجولة 2',
+  pinR2Title:'بدء الجولة 2', pinR2Prompt:'أدخل رمز الجولة 2',
   doneTitle:'اكتملت المهمة', doneSub:'بانتظار النقاش',
   codeR1:'الجولة 1 · القطاع A', codeR2:'الجولة 2 · القطاع B',
   doneHint:'رمزا المزامنة مقفلان على هذا الجهاز. انظروا إلى شاشة العرض الرئيسية.',
@@ -1635,7 +1663,7 @@ function render(){
     if (!playing){
       engineStop(); closeAdvisor();
       app.innerHTML = G.round === 1 ? viewRound1Done() : viewDebrief();
-      const b = $('#r2Btn'); if (b) b.onclick = ()=> openPin({title:t('pinR2Title'), onOk: startRound2});
+      const b = $('#r2Btn'); if (b) b.onclick = ()=> openPin({title:t('pinR2Title'), prompt:t('pinR2Prompt'), code: ROUND2_CODE, onOk: startRound2});
       info = sq.name[lang];
     } else {
       if (!$('#stage') || ENG.sector !== SECTOR()){ app.innerHTML = viewGameShell(); $('#lastBtn').onclick = ()=> openAdvisor({respawn:true}); $('#gTimerBtn').onclick = openHostTimer; engineInit(); }
@@ -2822,7 +2850,7 @@ function openPin(opts){
   pinOpts = opts || null;
   const ov = document.createElement('div'); ov.className='overlay'; ov.id='pinOverlay';
   ov.innerHTML = `<div class="modal"><div class="ph" style="display:flex;padding:8px 12px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--gold);background:var(--panel2)">■ ${pinOpts && pinOpts.title ? pinOpts.title : t('pinTitle')}</div>
-    <div class="pb"><label class="mono" style="font-size:11px;color:var(--mute);letter-spacing:.14em">${t('pinPrompt')}</label>
+    <div class="pb"><label class="mono" style="font-size:11px;color:var(--mute);letter-spacing:.14em">${pinOpts && pinOpts.prompt ? pinOpts.prompt : t('pinPrompt')}</label>
     <input type="password" inputmode="numeric" maxlength="4" id="pinIn" autocomplete="off">
     <div class="err" id="pinErr"></div>
     <div class="row"><button type="button" id="pinCancel">${t('cancel')}</button><button type="button" class="gold" id="pinOk">${t('enter')}</button></div></div></div>`;
@@ -2830,7 +2858,7 @@ function openPin(opts){
   const inp = $('#pinIn'); setTimeout(()=>inp.focus(), 30);
   const submit = ()=>{
     if (!pinOpts && inp.value === RESULTS_PIN){ ov.remove(); pinOpts = null; goResults(); }
-    else if (inp.value === PIN){ ov.remove(); const o = pinOpts; pinOpts = null; if (o && o.onOk) o.onOk(); else goAdmin(); }
+    else if (pinOpts && pinOpts.code ? inp.value === pinOpts.code : inp.value === PIN){ ov.remove(); const o = pinOpts; pinOpts = null; if (o && o.onOk) o.onOk(); else goAdmin(); }
     else { $('#pinErr').textContent = t('pinWrong'); const m=$('.modal',ov); m.classList.remove('shakeit'); void m.offsetWidth; m.classList.add('shakeit'); inp.value=''; }
   };
   const cancel = ()=>{
@@ -3024,13 +3052,22 @@ function renderProjector(){
 
 
 /* =========================================================
-   RESULTS PRESENTATION (logo triple-tap + RESULTS_PIN, or ?mode=results)
-   Slides: R1 → R2 → comparison → advisor-role reveal. No admin controls.
-   Each SHOW button plays a telemetry-sync loader first.
+   PRESENTATION (logo triple-tap + RESULTS_PIN, or ?mode=results)
+   Order: Canva slides 1–9 → Round 1 timer + code → Round 1 results →
+          Round 2 timer + code → Round 2 results → comparison (+ advisor reveal) →
+          Canva slides 10–12.
+   Canva slides come from slides/deck.mp4 (keep the "slides" folder next to index.html).
+   Each press plays one slide's transition + animations, then holds on the finished slide.
+   Each SHOW button plays a telemetry-sync loader first. No admin controls.
    ========================================================= */
 Object.assign(I18N.en, {
   rvPinT:'CLASSIFIED TELEMETRY', rvPinP:'ENTER ACCESS CODE', rvUnlock:'UNLOCK', rvWrong:'ACCESS DENIED',
-  rvSlide:'{n} / 3', rvKick1:'SECTOR A', rvKick2:'SECTOR B', rvKick3:'SECTOR A + B', rvKick4:'DECLASSIFIED',
+  shT1:'Round 1 — Start Drilling', shT2:'Round 2 — Start Drilling', shR1:'ROUND 1', shR2:'ROUND 2',
+  shCodeL:'START CODE', shCodeP1:'Enter this code on your squad terminal to begin Round 1.', shCodeP2:'Enter this code on your squad terminal to begin Round 2.',
+  shTimeL:'ROUND TIMER', shReady:'Press START when squads enter the code', shRun:'Drilling in progress', shUp:'Time up — drills stop',
+  shStart:'[ ▶ START 4:00 TIMER ]', shReset:'[ ↺ Reset timer ]',
+  dkMissing:'Slides video not found — keep the "slides" folder (deck.mp4) next to index.html.',
+  rvSlide:'{n} / {t}', rvKick1:'SECTOR A', rvKick2:'SECTOR B', rvKick3:'SECTOR A + B', rvKick4:'DECLASSIFIED',
   rvT1:'Round 1 Results', rvT2:'Round 2 Results', rvT3:'Round 1 vs. Round 2', rvT4:'The <span class="hl">Reveal</span>', rvCourse:'Professional Skills · Deep Core Challenge',
   rvSub1:'Sector A drilling telemetry is ready.', rvSub2:'Sector B — North Fault telemetry is ready.', rvSub3:'Same squads. Advisors swapped. Look for the pattern.',
   rvShow1:'[ SHOW ROUND 1 RESULTS ]', rvShow2:'[ SHOW ROUND 2 RESULTS ]', rvShow3:'[ SHOW COMPARISON ]',
@@ -3047,7 +3084,12 @@ Object.assign(I18N.en, {
 });
 Object.assign(I18N.ar, {
   rvPinT:'بيانات سرّية', rvPinP:'أدخل رمز الدخول', rvUnlock:'فتح', rvWrong:'رُفض الدخول',
-  rvSlide:'{n} / 3', rvKick1:'القطاع أ', rvKick2:'القطاع ب', rvKick3:'القطاعان أ + ب', rvKick4:'رُفعت السرّية',
+  shT1:'الجولة 1 — ابدؤوا الحفر', shT2:'الجولة 2 — ابدؤوا الحفر', shR1:'الجولة 1', shR2:'الجولة 2',
+  shCodeL:'رمز البدء', shCodeP1:'أدخلوا هذا الرمز على جهاز فريقكم لبدء الجولة 1.', shCodeP2:'أدخلوا هذا الرمز على جهاز فريقكم لبدء الجولة 2.',
+  shTimeL:'مؤقّت الجولة', shReady:'اضغط ابدأ عندما تُدخل الفرق الرمز', shRun:'الحفر جارٍ', shUp:'انتهى الوقت — توقّف الحفر',
+  shStart:'[ ▶ ابدأ مؤقّت 4:00 ]', shReset:'[ ↺ إعادة المؤقّت ]',
+  dkMissing:'لم يُعثر على فيديو الشرائح — أبقِ مجلّد slides (deck.mp4) بجانب index.html.',
+  rvSlide:'{n} / {t}', rvKick1:'القطاع أ', rvKick2:'القطاع ب', rvKick3:'القطاعان أ + ب', rvKick4:'رُفعت السرّية',
   rvT1:'نتائج الجولة 1', rvT2:'نتائج الجولة 2', rvT3:'الجولة 1 مقابل الجولة 2', rvT4:'<span class="hl">الكشف</span>', rvCourse:'المهارات المهنية · تحدّي العمق',
   rvSub1:'بيانات حفر القطاع أ جاهزة.', rvSub2:'بيانات القطاع ب — الصدع الشمالي جاهزة.', rvSub3:'الفرق نفسها. المستشارون تبادلوا. ابحثوا عن النمط.',
   rvShow1:'[ اعرض نتائج الجولة 1 ]', rvShow2:'[ اعرض نتائج الجولة 2 ]', rvShow3:'[ اعرض المقارنة ]',
@@ -3064,29 +3106,126 @@ Object.assign(I18N.ar, {
 });
 
 const RV_SS = { auth:'htu_results_auth', step:'htu_results_step', shown:'htu_results_shown' };
-const RV_STEPS = ['r1','r2','cmp'];
+const RV_STEPS = ['c1','c2','c3','c4','c5','c6','c7','c8','c9','t1','r1','t2','r2','cmp','c10','c11','c12'];
+const rvKind = s => (s[0]==='c' && s!=='cmp') ? 'c' : s[0]==='t' ? 't' : 'r';   // canva slide / timer page / results
+const rvRI = s => s==='r1' ? 1 : s==='r2' ? 2 : 3;
+let rvPlay = null;    // how the next Canva slide is entered: 'play' (continue from the previous slide), 'enter' (from another page), null = show finished
 const ROLE_ORDER = ['nour','omar','ahmed','qais'];
 const ROLE_CLS = {nour:'rg', omar:'rw', ahmed:'rw', qais:'rr'};
-let rvStep = sessionStorage.getItem(RV_SS.step) || 'r1';
+let rvStep = sessionStorage.getItem(RV_SS.step) || 'c1';
 let rvShown = (()=>{ try { return JSON.parse(sessionStorage.getItem(RV_SS.shown)) || {}; } catch(e){ return {}; } })();
 let rvWrong = false, rvLoading = null;     // {step, t0, token}
 const rvSave = ()=>{ sessionStorage.setItem(RV_SS.step, rvStep); sessionStorage.setItem(RV_SS.shown, JSON.stringify(rvShown)); };
 function rvFull(){ try { if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{}); } catch(e){} }
 
+function rvEnter(){     // after the access code: resume where this tab left off, or start at slide 1
+  sessionStorage.setItem(RV_SS.auth, '1'); rvLoading = null;
+  if (!RV_STEPS.includes(rvStep)) rvStep = 'c1';
+  rvPlay = rvStep==='c1' ? 'enter' : null; rvSave();
+}
 function goResults(){
-  sessionStorage.setItem(RV_SS.auth, '1'); rvStep = 'r1'; rvShown = {}; rvLoading = null; rvSave();
+  rvEnter();
   history.replaceState(null, '', location.pathname + '?mode=results');
   clearNoise(); closeAdvisor(); route = 'results'; rvFull(); render();
 }
 function exitResults(){
-  sessionStorage.removeItem(RV_SS.auth); rvLoading = null;
+  sessionStorage.removeItem(RV_SS.auth); rvLoading = null; deckHide();
   try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(()=>{}); } catch(e){}
   const R = $('#reveal'); R.classList.remove('open'); R.innerHTML = ''; document.body.classList.remove('rvmode');
   history.replaceState(null, '', location.pathname); setBaseRoute(); render();
 }
-function rvGo(step){ rvLoading = null; rvStep = step; rvSave(); renderReveal(); }
+function rvGo(step, how){ rvLoading = null; rvStep = step; rvPlay = how || null; rvSave(); renderReveal(); }
 function rvBack(){ const i = RV_STEPS.indexOf(rvStep); if (i > 0) rvGo(RV_STEPS[i-1]); }
-function rvRestart(){ rvShown = {}; rvGo('r1'); }
+function rvNextStep(){
+  const i = RV_STEPS.indexOf(rvStep); if (i < 0 || i >= RV_STEPS.length-1) return;
+  const nx = RV_STEPS[i+1];
+  rvGo(nx, rvKind(rvStep)==='c' && rvKind(nx)==='c' ? 'play' : 'enter');
+}
+function rvRestart(){ rvShown = {}; [1,2].forEach(n=> sessionStorage.removeItem(SH_SS(n))); rvGo('c1', 'enter'); }
+
+/* ---------- Canva slides (one video; each press plays to the next hold point) ---------- */
+const DECK = {
+  src: 'slides/deck.mp4',
+  hold: [4.85, 10.6, 17.4, 23.2, 28.95, 35.7, 40.75, 47.5, 54.3, 59.95, 65.65, 69.3],  // finished-slide frame of each page
+  entry: {1: 0, 10: 55.45}     // where a slide starts when entered from a non-Canva page (skips the previous slide's exit)
+};
+let dkV = null, dkTarget = null, dkRaf = 0, dkCur = 0;
+function deckLayer(){
+  let L = $('#deckLayer'); if (L) return L;
+  L = document.createElement('div'); L.id = 'deckLayer';
+  L.innerHTML = `<video id="deckVid" src="${DECK.src}" muted playsinline preload="auto" disablepictureinpicture></video>
+    <div class="dkmsg" id="dkMsg"></div>
+    <div class="dkctl"><span id="dkNum"></span><button type="button" id="dkBack" aria-label="Back">◀</button><button type="button" id="dkNext" aria-label="Next">▶</button><button type="button" id="dkExit" aria-label="Exit">✕</button></div>`;
+  document.body.appendChild(L);
+  dkV = $('#deckVid');
+  dkV.addEventListener('error', ()=>{ $('#dkMsg').textContent = t('dkMissing'); });
+  L.addEventListener('click', e=>{ if (!e.target.closest('.dkctl')) deckForward(); });
+  $('#dkBack').onclick = rvBack; $('#dkNext').onclick = deckForward; $('#dkExit').onclick = exitResults;
+  let hideT = 0;
+  L.addEventListener('mousemove', ()=>{ L.classList.add('ctl'); clearTimeout(hideT); hideT = setTimeout(()=> L.classList.remove('ctl'), 2200); });
+  return L;
+}
+function deckStop(){ cancelAnimationFrame(dkRaf); dkTarget = null; }
+function deckShow(k, how){
+  const L = deckLayer(); L.classList.add('on');
+  $('#dkNum').textContent = t('rvSlide', {n: RV_STEPS.indexOf(rvStep)+1, t: RV_STEPS.length});
+  if (!how && dkCur === k) return;              // already showing this slide (e.g. a re-render) — leave it alone
+  dkCur = k; deckStop();
+  const hold = DECK.hold[k-1];
+  const go = ()=>{
+    if (dkCur !== k) return;
+    if (!how){ dkV.pause(); dkV.currentTime = hold; return; }
+    const from = how==='enter' && DECK.entry[k] !== undefined ? DECK.entry[k] : (k > 1 ? DECK.hold[k-2] : 0);
+    if (how==='enter' || Math.abs(dkV.currentTime - from) > 0.4) dkV.currentTime = from;
+    dkTarget = hold;
+    const p = dkV.play(); if (p && p.catch) p.catch(()=>{ deckStop(); dkV.currentTime = hold; });
+    const watch = ()=>{
+      if (dkTarget === null) return;
+      if (dkV.currentTime >= dkTarget - 0.02 || dkV.ended){ dkV.pause(); dkTarget = null; return; }
+      dkRaf = requestAnimationFrame(watch);
+    };
+    dkRaf = requestAnimationFrame(watch);
+  };
+  if (dkV.readyState >= 1) go(); else dkV.addEventListener('loadedmetadata', go, {once:true});
+}
+function deckForward(){
+  if (dkTarget !== null){ const h = dkTarget; deckStop(); dkV.pause(); dkV.currentTime = h; return; }   // press during an animation = finish it
+  rvNextStep();
+}
+function deckHide(){ const L = $('#deckLayer'); if (!L) return; L.classList.remove('on'); deckStop(); dkCur = 0; if (dkV) dkV.pause(); }
+
+/* ---------- round timer pages (projector countdown + start code) ---------- */
+const SH_SS = n => 'htu_show_timer_' + n;
+function shLeft(n){ const s = Number(sessionStorage.getItem(SH_SS(n))); return s ? Math.max(0, ROUND_MS - (Date.now() - s)) : null; }
+function shStart(n){ sessionStorage.setItem(SH_SS(n), String(Date.now())); SFX.ok(); renderReveal(); }
+function shReset(n){ sessionStorage.removeItem(SH_SS(n)); shLastSec[n] = null; renderReveal(); }
+const shLastSec = {};
+setInterval(()=>{
+  if (route !== 'results') return;
+  [1,2].forEach(n=>{
+    const left = shLeft(n); if (left === null){ shLastSec[n] = null; return; }
+    const sec = Math.ceil(left/1000);
+    if (shLastSec[n] != null && shLastSec[n] !== sec){ if (sec === 0) SFX.buzzer(); else if (sec <= 10) SFX.tick(sec % 2); }
+    shLastSec[n] = sec;
+  });
+  if (rvKind(rvStep) === 't'){
+    const n = Number(rvStep[1]), left = shLeft(n), el = $('#shClock'), st = $('#shState');
+    if (el && left !== null){
+      el.textContent = fmtMMSS(left);
+      el.classList.toggle('low', left > 0 && left <= 30000); el.classList.toggle('up', left === 0);
+      if (st) st.textContent = left === 0 ? t('shUp') : t('shRun');
+    }
+  }
+}, 200);
+function shPage(n){
+  const left = shLeft(n), code = n === 1 ? HOST_START_CODE : ROUND2_CODE;
+  return `<div class="shgrid">
+    <div class="shcard rope"><div class="px shlab">${t('shCodeL')}</div><div class="px shcode">${code}</div><p>${t('shCodeP'+n)}</p></div>
+    <div class="shcard rope" style="--rc:#ff5a6e"><div class="px shlab">${t('shTimeL')}</div>
+      <div class="px shclock ${left===0?'up':''} ${left!==null && left>0 && left<=30000?'low':''}" id="shClock">${fmtMMSS(left===null ? ROUND_MS : left)}</div>
+      <p class="px shstate" id="shState">${left===null ? t('shReady') : left===0 ? t('shUp') : t('shRun')}</p></div>
+  </div>`;
+}
 
 /* ---------- telemetry-sync loader (≈2.8 s) — styled like the LCAT / SBII panels ---------- */
 const RV_LOAD_MS = 2800;
@@ -3250,8 +3389,12 @@ function rvCompare(roles){
 function renderReveal(){
   const R = $('#reveal'); R.classList.add('open'); document.body.classList.add('rvmode');
   const logo = $('#logoImg').src, authed = sessionStorage.getItem(RV_SS.auth) === '1';
-  if (!RV_STEPS.includes(rvStep)) rvStep = 'r1';
-  const n = RV_STEPS.indexOf(rvStep) + 1, st = rvShown[rvStep];
+  if (!RV_STEPS.includes(rvStep)) rvStep = 'c1';
+  const kind = rvKind(rvStep);
+  if (authed && kind === 'c'){ R.innerHTML = ''; const how = rvPlay; rvPlay = null; deckShow(Number(rvStep.slice(1)), how); return; }
+  deckHide();
+  const idx = RV_STEPS.indexOf(rvStep) + 1, n = rvRI(rvStep), tn = kind==='t' ? Number(rvStep[1]) : 0;
+  const st = kind==='t' ? shLeft(tn) !== null : rvShown[rvStep];
   const roles = rvStep==='cmp' && rvShown.roles;
   let head = '', body = '', cls = 'pin';
   if (!authed){
@@ -3259,9 +3402,10 @@ function renderReveal(){
       <input type="password" inputmode="numeric" id="rvPinIn" autocomplete="off" placeholder="${t('rvPinP')}" aria-label="${t('rvPinP')}">
       <div class="rverr px">${rvWrong ? t('rvWrong') : ''}</div><button type="button" class="gold" id="rvPinOk">${t('rvUnlock')}</button></div>`;
   } else {
-    const kick = roles ? t('rvKick4') : t('rvKick'+n), title = roles ? t('rvT4') : t('rvT'+n);
+    const kick = kind==='t' ? t('rvKick'+tn) : roles ? t('rvKick4') : t('rvKick'+n), title = kind==='t' ? t('shT'+tn) : roles ? t('rvT4') : t('rvT'+n);
     head = `<header class="rvhead"><div class="kick"><span>${t('rvCourse')}</span><span class="px sbadge">${kick}</span></div><h1>${title}</h1></header>`;
-    if (rvLoading){ cls = 'load'; body = rvLoaderHTML(); }
+    if (kind==='t'){ cls = 'tmr'; body = shPage(tn); }
+    else if (rvLoading){ cls = 'load'; body = rvLoaderHTML(); }
     else if (!st){
       cls = 'pre';
       body = `<div class="rvpre"><img class="rvlogo" src="${logo}" alt="HTU Deep Core Challenge" draggable="false">
@@ -3270,33 +3414,37 @@ function renderReveal(){
     else if (rvStep==='cmp'){ cls = roles ? 'roles' : 'cmp'; body = rvCompare(roles); }
     else { cls = rvStep; body = rvBars(rvStep==='r1'?1:2); }
   }
-  const showNext = authed && st && !rvLoading && rvStep !== 'cmp';
+  const showNext = authed && st && !rvLoading && (rvStep !== 'cmp' || roles);
   R.innerHTML = `${rvDecor()}
     <div class="rvbody step-${cls}">${head}${body}</div>
     <div class="rvfoot">
       <div class="rvctl">
-        <img src="${logo}" alt="" draggable="false">${authed ? `<span class="px rvsl">${t('rvSlide',{n})}</span>` : ''}
+        <img src="${logo}" alt="" draggable="false">${authed ? `<span class="px rvsl">${t('rvSlide',{n:idx, t:RV_STEPS.length})}</span>` : ''}
         <button type="button" class="rvsub" id="rvLang">EN / عربي</button><button type="button" class="rvsub sndbtn" id="rvSnd"></button>
-        ${authed ? `<button type="button" class="rvsub" id="rvBack" ${n===1?'disabled':''}>${t('rvBack')}</button>` : ''}
+        ${authed ? `<button type="button" class="rvsub" id="rvBack" ${idx===1?'disabled':''}>${t('rvBack')}</button>` : ''}
         <button type="button" class="rvsub" id="rvExit">${t('rvExit')}</button>
         ${roles ? `<button type="button" class="rvsub" id="rvRestart">${t('rvRestart')}</button>` : ''}
+        ${kind==='t' && st ? `<button type="button" class="rvsub" id="shReset">${t('shReset')}</button>` : ''}
       </div>
-      ${showNext ? `<button type="button" class="primary rvbig rvnext pjfx" id="rvNext" style="animation-delay:3300ms">${t('rvNext')}</button>` : ''}
+      ${kind==='t' && !st ? `<button type="button" class="primary rvbig" id="rvShowBtn">${t('shStart')}</button>` : ''}
+      ${showNext ? `<button type="button" class="primary rvbig rvnext pjfx" id="rvNext" style="animation-delay:${kind==='t' ? 0 : 3300}ms">${t('rvNext')}</button>` : ''}
     </div>`;
   $('#rvLang').onclick = toggleLang; bindSnd($('#rvSnd'));
   $('#rvExit').onclick = exitResults;
   if (!authed){
     const inp = $('#rvPinIn'); setTimeout(()=> inp.focus(), 30);
-    const ok = ()=>{ if (inp.value === RESULTS_PIN){ sessionStorage.setItem(RV_SS.auth,'1'); rvWrong = false; rvStep = 'r1'; rvShown = {}; rvSave(); renderReveal(); }
+    const ok = ()=>{ if (inp.value === RESULTS_PIN){ rvWrong = false; rvFull(); rvEnter(); renderReveal(); }
       else { rvWrong = true; renderReveal(); } };
     $('#rvPinOk').onclick = ok; inp.addEventListener('keydown', e=>{ if (e.key==='Enter') ok(); });
     return;
   }
   $('#rvBack').onclick = rvBack;
   const rs = $('#rvRestart'); if (rs) rs.onclick = rvRestart;
-  const sb = $('#rvShowBtn'); if (sb) sb.onclick = rvStartLoad;
+  const sb = $('#rvShowBtn'); if (sb) sb.onclick = kind==='t' ? ()=> shStart(tn) : rvStartLoad;
+  const sr = $('#shReset'); if (sr) sr.onclick = ()=> shReset(tn);
   const rb = $('#rvRoleBtn'); if (rb) rb.onclick = ()=>{ rvShown.roles = true; rvSave(); SFX.sting(); renderReveal(); };
-  const nx = $('#rvNext'); if (nx) nx.onclick = ()=> rvGo(RV_STEPS[n]);
+  const nx = $('#rvNext'); if (nx) nx.onclick = rvNextStep;
+  if (kind==='t') return;
   if (!st || rvLoading) return;
   runSegs(R); runCounters(R);
   $$('h1 .hl', R).forEach(h=> h.style.backgroundImage = pxBrush());
@@ -3309,6 +3457,11 @@ function renderReveal(){
 document.addEventListener('keydown', e=>{
   if (route!=='results' || e.target.tagName==='INPUT' || sessionStorage.getItem(RV_SS.auth) !== '1' || rvLoading) return;
   const fwd = lang==='ar' ? 'ArrowLeft' : 'ArrowRight', back = lang==='ar' ? 'ArrowRight' : 'ArrowLeft';
+  if (rvKind(rvStep)==='c'){
+    if ([fwd,' ','PageDown','Enter','ArrowDown'].includes(e.key)){ e.preventDefault(); deckForward(); }
+    else if ([back,'PageUp','ArrowUp'].includes(e.key)){ e.preventDefault(); rvBack(); }
+    return;
+  }
   if ([fwd,' ','PageDown','Enter'].includes(e.key)){ e.preventDefault(); const b = $('#rvShowBtn') || $('#rvRoleBtn') || $('#rvNext'); if (b) b.click(); }
   else if ([back,'PageUp'].includes(e.key)){ e.preventDefault(); rvBack(); }
 });
