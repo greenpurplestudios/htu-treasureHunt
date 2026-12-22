@@ -732,6 +732,17 @@ body.rvmode .topbar,body.rvmode #app{display:none}
 #reveal.quiet .rvgears{display:none}
 .shown .rw.arw{font-family:var(--title);font-weight:700;font-size:clamp(22px,2.4vw,40px);letter-spacing:0}
 
+/* ---------- comparison: build-up line before the reveal ---------- */
+.cmpwhy{margin-top:clamp(18px,4.5vh,46px);display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.4vh,14px);text-align:center}
+.cmpwhy .w1{font-family:var(--title);color:#94a3b8;font-size:clamp(15px,1.5vw,22px);letter-spacing:.04em}
+.cmpwhy .w2{display:inline-flex;align-items:center;gap:6px;font-family:var(--title);font-weight:700;color:#f1f5f9;font-size:clamp(26px,3.3vw,52px);line-height:1.15}
+.cmpwhy .tw{display:inline-block;white-space:nowrap;overflow:hidden;clip-path:inset(0 100% 0 0);animation:whytype 1.6s 3.4s steps(30,end) forwards}
+[dir="rtl"] .cmpwhy .tw{clip-path:inset(0 0 0 100%);animation-name:whytypertl;animation-timing-function:ease-out}
+@keyframes whytype{to{clip-path:inset(0 0 0 0)}}
+@keyframes whytypertl{to{clip-path:inset(0 0 0 0)}}
+.cmpwhy .cur{display:inline-block;width:.45em;height:.9em;background:#c8102e;opacity:0;animation:pjfade .01s 3.3s forwards,blink .8s 3.3s steps(2) infinite}
+.cmpwhy .w2 .tw{text-shadow:0 0 22px rgba(200,16,46,.35)}
+
 /* ---------- sound toggle ---------- */
 .sndbtn{min-height:40px;min-width:40px;padding:0 8px;font-size:17px;line-height:1;border-color:var(--line2);background:transparent}
 #reveal .sndbtn{min-width:0;font-size:12px;padding:4px 8px}
@@ -3115,6 +3126,7 @@ Object.assign(I18N.en, {
   shTimeL:'ROUND TIMER', shReady:'Press START when squads enter the code', shRun:'Drilling in progress', shUp:'Time up — drills stop',
   shStart:'[ ▶ START 4:00 TIMER ]', shReset:'[ ↺ Reset timer ]',
   dkMissing:'Slides video not found — keep the "slides" folder (deck.mp4) next to index.html.',
+  whyA:'Same squads. Same drill. Same rock.', whyB:'So why did the results change?',
   rw_nour:'CONSTRUCTIVE', rw_qais:'DESTRUCTIVE', rw_omar:'NO FEEDBACK', rw_ahmed:'DISTRACTION',
   rvSlide:'{n} / {t}', rvKick1:'SECTOR A', rvKick2:'SECTOR B', rvKick3:'SECTOR A + B', rvKick4:'DECLASSIFIED',
   rvT1:'Round 1 Results', rvT2:'Round 2 Results', rvT3:'Round 1 vs. Round 2', rvT4:'The <span class="hl">Reveal</span>', rvCourse:'Professional Skills · Deep Core Challenge',
@@ -3138,6 +3150,7 @@ Object.assign(I18N.ar, {
   shTimeL:'مؤقّت الجولة', shReady:'اضغط ابدأ عندما تُدخل الفرق الرمز', shRun:'الحفر جارٍ', shUp:'انتهى الوقت — توقّف الحفر',
   shStart:'[ ▶ ابدأ مؤقّت 4:00 ]', shReset:'[ ↺ إعادة المؤقّت ]',
   dkMissing:'لم يُعثر على فيديو الشرائح — أبقِ مجلّد slides (deck.mp4) بجانب index.html.',
+  whyA:'الفرق نفسها. الحفّار نفسه. الصخور نفسها.', whyB:'فلماذا تغيّرت النتائج؟',
   rw_nour:'بنّاءة', rw_qais:'هدّامة', rw_omar:'بلا تغذية راجعة', rw_ahmed:'تشتيت',
   rvSlide:'{n} / {t}', rvKick1:'القطاع أ', rvKick2:'القطاع ب', rvKick3:'القطاعان أ + ب', rvKick4:'رُفعت السرّية',
   rvT1:'نتائج الجولة 1', rvT2:'نتائج الجولة 2', rvT3:'الجولة 1 مقابل الجولة 2', rvT4:'<span class="hl">الكشف</span>', rvCourse:'المهارات المهنية · تحدّي العمق',
@@ -3179,12 +3192,14 @@ function goResults(){
   clearNoise(); closeAdvisor(); route = 'results'; rvFull(); render();
 }
 function exitResults(){
-  sessionStorage.removeItem(RV_SS.auth); rvLoading = null; deckHide();
+  sessionStorage.removeItem(RV_SS.auth); rvLoading = null; deckHide(); shKill(1); shKill(2);
   try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(()=>{}); } catch(e){}
   const R = $('#reveal'); R.classList.remove('open'); R.innerHTML = ''; document.body.classList.remove('rvmode');
   history.replaceState(null, '', location.pathname); setBaseRoute(); render();
 }
-function rvGo(step, how){ rvLoading = null; rvStep = step; rvPlay = how || null; rvSave(); renderReveal(); }
+function shKill(n){ sessionStorage.removeItem(SH_SS(n)); shLastSec[n] = null; }
+function rvGo(step, how){ if (rvKind(rvStep) === 't' && step !== rvStep) shKill(Number(rvStep[1]));   // leaving a timer page stops its timer: no ticks, no buzzer
+  rvLoading = null; rvStep = step; rvPlay = how || null; rvSave(); renderReveal(); }
 function rvBack(){ const i = RV_STEPS.indexOf(rvStep); if (i > 0) rvGo(RV_STEPS[i-1]); }
 function rvNextStep(){
   const i = RV_STEPS.indexOf(rvStep); if (i < 0 || i >= RV_STEPS.length-1) return;
@@ -3322,17 +3337,20 @@ function rolesForward(){
 const SH_SS = n => 'htu_show_timer_' + n;
 function shLeft(n){ const s = Number(sessionStorage.getItem(SH_SS(n))); return s ? Math.max(0, ROUND_MS - (Date.now() - s)) : null; }
 function shStart(n){ sessionStorage.setItem(SH_SS(n), String(Date.now())); SFX.ok(); renderReveal(); }
-function shReset(n){ sessionStorage.removeItem(SH_SS(n)); shLastSec[n] = null; renderReveal(); }
+function shReset(n){ shKill(n); renderReveal(); }
 const shLastSec = {};
 setInterval(()=>{
-  if (route !== 'results') return;
-  [1,2].forEach(n=>{
-    const left = shLeft(n); if (left === null){ shLastSec[n] = null; return; }
-    const sec = Math.ceil(left/1000);
-    if (shLastSec[n] != null && shLastSec[n] !== sec){ if (sec === 0) SFX.buzzer(); else if (sec <= 10) SFX.tick(sec % 2); }
-    shLastSec[n] = sec;
-  });
-  if (rvKind(rvStep) === 't'){
+  if (route !== 'results' || sessionStorage.getItem(RV_SS.auth) !== '1' || rvKind(rvStep) !== 't') return;   // only the timer on screen runs
+  {
+    const n = Number(rvStep[1]), left = shLeft(n);
+    if (left === null) shLastSec[n] = null;
+    else {
+      const sec = Math.ceil(left/1000);
+      if (shLastSec[n] != null && shLastSec[n] !== sec){ if (sec === 0) SFX.buzzer(); else if (sec <= 10) SFX.tick(sec % 2); }
+      shLastSec[n] = sec;
+    }
+  }
+  {
     const n = Number(rvStep[1]), left = shLeft(n), el = $('#shClock'), st = $('#shState');
     if (el && left !== null){
       el.textContent = fmtMMSS(left);
@@ -3494,7 +3512,7 @@ function rvCompare(roles){
     return `<div class="cmpc ${roles?'':'pjfx'}" style="animation-delay:${i*120}ms;${sqVars(teamOf(c))}"><div class="cn">${squadEmblem(teamOf(c))}<span>${sqByCode(c).name[lang]}</span></div>${half(1)}${half(2)}
       <div class="csw"><span class="px">${t('rvSwing')}</span><b class="px ${sw>=0?'up':'down'}">${sgn(sw)}</b></div></div>`;
   }).join('');
-  const lower = '';
+  const lower = `<div class="cmpwhy"><span class="w1 pjfx" style="animation-delay:2700ms">${t('whyA')}</span><b class="w2"><span class="tw">${t('whyB')}</span><i class="cur"></i></b></div>`;
   return `<div class="cmpgrid">${cards}</div>${lower}`;
 }
 
