@@ -3270,6 +3270,7 @@ function deckLoop(k, onShown){                // slide k is finished: its seamle
     if (k < DECK.entry.length) deckSeek(DECK.entry[k], ()=>{});   // park the main video, hidden, at the next slide's entrance
   };
   try { L.currentTime = 0; } catch(e){}
+  setTimeout(()=>{ if (!done && dkLoopK === k && dkCur === k) fallback(); }, 900);   // slow loop: show the finished slide now; the loop still takes over when it arrives
   const p = L.play();
   if (L.requestVideoFrameCallback) L.requestVideoFrameCallback(reveal); else L.addEventListener('playing', reveal, {once:true});
   if (p && p.catch) p.catch(fallback);
@@ -3312,7 +3313,7 @@ function deckHide(){ const L = $('#deckLayer'); if (!L) return; L.classList.remo
 /* ---------- advisor reveal (its own slide; one press = one advisor) ---------- */
 const REVEAL_ORDER = ['omar','ahmed','qais','nour'];     // constructive is saved for last
 const REVEAL_COL = {omar:'#94a3b8', ahmed:'#a855f7', qais:'#ef4444', nour:'#10b981'};
-const rolesN = ()=> { const v = Number(rvShown.roles); return v > 0 ? Math.min(4, Math.floor(v)) : 0; };
+const rolesN = ()=> { const v = Number(rvShown.rv4); return v > 0 ? Math.min(4, Math.floor(v)) : 0; };
 function rvRolesHTML(){
   const n = rolesN();
   return `<div class="rvroles ${n>=4?'all':''}" id="rvRoles">${REVEAL_ORDER.map((ty,i)=>`
@@ -3325,7 +3326,7 @@ function rvRolesHTML(){
 function rolesForward(){
   const n = rolesN();
   if (n >= 4){ rvNextStep(); return; }
-  rvShown.roles = n + 1; rvSave();
+  rvShown.rv4 = n + 1; rvSave();
   const card = $$('#rvRoles .rr')[n]; if (!card){ renderReveal(); return; }
   card.classList.add('open', 'just');
   const R = $('#reveal'); R.classList.remove('flash'); void R.offsetWidth; R.classList.add('flash');
