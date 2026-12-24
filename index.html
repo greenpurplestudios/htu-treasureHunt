@@ -3222,7 +3222,8 @@ const DECK = {
   src: 'slides/deck.mp4',
   entry: [0, 6.15, 11.82, 17.94, 23.7, 29.47, 35.35, 41.12, 47.2, 54.06, 59.56, 65.26],                // each slide's entrance starts here
   sw:    [4.294, 10.088, 16.5, 22, 27.736, 34.147, 38.383, 45.294, 52.206, 57.824, 63.559, 67.383],  // its seamless loop takes over here
-  hold:  [4.85, 10.6, 17.88, 22.52, 28.27, 35.28, 39.16, 45.91, 52.71, 58.36, 64.06, 67.71]                    // backstop: Canva's exit begins here
+  hold:  [4.85, 10.6, 17.88, 22.52, 28.27, 35.28, 39.16, 45.91, 52.71, 58.36, 64.06, 67.71],                   // backstop: Canva's exit begins here
+  built: [1.44, 7.39, 13.21, 19.24, 24.97, 30.83, 36.62, 42.62, 48.59, 55.39, 60.91, 65.44],   // the slide looks complete from here: a press moves on
 };
 const loopSrc = k => 'slides/loop' + String(k).padStart(2,'0') + '.mp4';
 let dkV = null, dkTarget = null, dkRaf = 0, dkCur = 0, dkLoopK = 0, dkSeekTok = 0;
@@ -3270,8 +3271,8 @@ function deckLoop(k, onShown){                // slide k is finished: its seamle
     if (done || dkLoopK !== k || dkCur !== k) return; done = true;
     L.classList.add('vis'); deckStop(); dkV.pause();
     deckLoopsOff(k);
-    if (onShown) onShown();
     if (k < DECK.entry.length) deckSeek(DECK.entry[k], ()=>{});   // park the main video, hidden, at the next slide's entrance
+    if (onShown) onShown();                                          // after parking, so a move straight on is not cancelled
   };
   try { L.currentTime = 0; } catch(e){}
   setTimeout(()=>{ if (!done && dkLoopK === k && dkCur === k) fallback(); }, 900);   // slow loop: show the finished slide now; the loop still takes over when it arrives
@@ -3287,10 +3288,12 @@ function deckShow(k, how){
   const ready = ()=>{
     if (dkCur !== k) return;
     if (!how){ deckLoop(k, ()=> Ly.classList.add('on')); return; }   // Back / reload: show the finished slide, moving
+    dkBusy = true; clearTimeout(dkBusyT); dkBusyT = setTimeout(()=>{ dkBusy = false; }, 1500);
     deckSeek(DECK.entry[k-1], ()=>{
+      dkBusy = false;
       if (dkCur !== k) return;
       Ly.classList.add('on');
-      dkTarget = DECK.hold[k-1];
+      dkTarget = DECK.hold[k-1]; dkStartAt = performance.now();
       const p = dkV.play();
       deckLoopsOff();                         // the previous slide dissolves into this entrance
       if (p && p.catch) p.catch(()=> deckLoop(k));
@@ -3308,11 +3311,23 @@ function deckShow(k, how){
   };
   if (dkV.readyState >= 1) ready(); else dkV.addEventListener('loadedmetadata', ready, {once:true});
 }
+let dkAdv = false, dkBusy = false, dkBusyT = 0, dkStartAt = 0;   // a move to the next slide is pending / the next entrance is being cued
 function deckForward(){
-  if (dkTarget !== null){ deckStop(); dkV.pause(); deckLoop(dkCur); return; }   // press during an entrance = finish it
+  if (dkAdv || dkBusy) return;                                // ignore extra presses while moving on
+  if (dkTarget !== null && performance.now() - dkStartAt < 350) return;   // a double click / clicker bounce must not cut the new slide short
+  if (dkTarget !== null){
+    const k = dkCur;
+    deckStop(); dkV.pause();
+    if (dkV.currentTime < DECK.built[k-1] - 0.02){ deckLoop(k); return; }   // still building: this press finishes the build
+    dkAdv = true;                                             // already looks complete: go straight on
+    let once = false;
+    deckLoop(k, ()=>{ if (once) return; once = true; dkAdv = false; if (dkCur === k && rvStep === 'c'+k) rvNextStep(); });
+    setTimeout(()=>{ dkAdv = false; }, 1500);
+    return;
+  }
   rvNextStep();
 }
-function deckHide(){ const L = $('#deckLayer'); if (!L) return; L.classList.remove('on'); deckStop(); dkCur = 0; dkLoopK = 0; deckLoopsOff(); if (dkV) dkV.pause(); }
+function deckHide(){ dkAdv = false; dkBusy = false; const L = $('#deckLayer'); if (!L) return; L.classList.remove('on'); deckStop(); dkCur = 0; dkLoopK = 0; deckLoopsOff(); if (dkV) dkV.pause(); }
 
 /* ---------- advisor reveal (its own slide; one press = one advisor) ---------- */
 const REVEAL_ORDER = ['omar','ahmed','qais','nour'];     // constructive is saved for last
