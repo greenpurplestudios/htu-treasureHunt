@@ -3193,17 +3193,21 @@ function goResults(){
 }
 function exitResults(){
   sessionStorage.removeItem(RV_SS.auth); rvLoading = null; deckHide(); shKill(1); shKill(2);
+  rvStep = 'c1'; rvShown = {}; rvSave();                     // exiting ends the run: next time it starts fresh from slide 1
   try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(()=>{}); } catch(e){}
   const R = $('#reveal'); R.classList.remove('open'); R.innerHTML = ''; document.body.classList.remove('rvmode');
   history.replaceState(null, '', location.pathname); setBaseRoute(); render();
 }
 function shKill(n){ sessionStorage.removeItem(SH_SS(n)); shLastSec[n] = null; }
 function rvGo(step, how){ if (rvKind(rvStep) === 't' && step !== rvStep) shKill(Number(rvStep[1]));   // leaving a timer page stops its timer: no ticks, no buzzer
+  if (step === 'c1') rvShown = {};                            // back at slide 1 = a fresh presentation: every reveal resets
   rvLoading = null; rvStep = step; rvPlay = how || null; rvSave(); renderReveal(); }
 function rvBack(){ const i = RV_STEPS.indexOf(rvStep); if (i > 0) rvGo(RV_STEPS[i-1]); }
 function rvNextStep(){
   const i = RV_STEPS.indexOf(rvStep); if (i < 0 || i >= RV_STEPS.length-1) return;
   const nx = RV_STEPS[i+1];
+  if (nx === 'roles') rvShown.rv4 = 0;                       // moving forward into a reveal always starts it fresh
+  else if (rvKind(nx) === 'r') delete rvShown[nx];
   rvGo(nx, rvKind(rvStep)==='c' && rvKind(nx)==='c' ? 'play' : 'enter');
 }
 function rvRestart(){ rvShown = {}; [1,2].forEach(n=> sessionStorage.removeItem(SH_SS(n))); rvGo('c1', 'enter'); }
@@ -3216,9 +3220,9 @@ function rvRestart(){ rvShown = {}; [1,2].forEach(n=> sessionStorage.removeItem(
    Present mode), so the screen never goes blank between slides. */
 const DECK = {
   src: 'slides/deck.mp4',
-  entry: [0, 6.15, 11.82, 17.94, 23.7, 29.47, 36.26, 42.03, 48.11, 54.97, 60.47, 66.17],                // each slide's entrance starts here
-  sw:    [4.294, 10.088, 16.5, 22, 27.736, 34.324, 39.295, 46.206, 53.118, 58.736, 64.471, 68.295],  // its seamless loop takes over here
-  hold:  [4.85, 10.6, 17.88, 22.52, 28.27, 35.02, 40.07, 46.82, 53.62, 59.27, 64.97, 68.62]                    // backstop: Canva's exit begins here
+  entry: [0, 6.15, 11.82, 17.94, 23.7, 29.47, 35.35, 41.12, 47.2, 54.06, 59.56, 65.26],                // each slide's entrance starts here
+  sw:    [4.294, 10.088, 16.5, 22, 27.736, 34.147, 38.383, 45.294, 52.206, 57.824, 63.559, 67.383],  // its seamless loop takes over here
+  hold:  [4.85, 10.6, 17.88, 22.52, 28.27, 35.28, 39.16, 45.91, 52.71, 58.36, 64.06, 67.71]                    // backstop: Canva's exit begins here
 };
 const loopSrc = k => 'slides/loop' + String(k).padStart(2,'0') + '.mp4';
 let dkV = null, dkTarget = null, dkRaf = 0, dkCur = 0, dkLoopK = 0, dkSeekTok = 0;
