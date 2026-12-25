@@ -1242,9 +1242,13 @@ const AV_PIX = {
 };
 // h Omar hair · n Nour long hair · K Ahmed black mullet · q/Q Qais short curls · g/G glasses frames · r lips · p/c tops
 const AV_COL = { h:'#1f2937', n:'#3b2416', K:'#050505', q:'#2b1d14', Q:'#6b4630', s:'#d6a27c', e:'#0b0f17', m:'#7a3e2e', r:'#b4535a', b:'#3f2a20', g:'#a0673a', G:'#aab2bd', l:'#93c5fd', p:'#6d5a87', c:'#475569' };
+// a small tortoiseshell cat (half-size pixels) perched on Dr. Ahmed's shoulder
+const AV_CAT = ['w....w..','kw..wk..','kkookk..','okkkko..','gkkgkk..','kkpkko..','.kkkk...','.kookk..','kkookkk.','okkkoko.','kkokkko.','ckkcko..'];
+const AV_CAT_COL = { k:'#241a15', o:'#e07a22', c:'#f3dcc0', g:'#b5e35a', p:'#f0a0a8', w:'#3a2a20' };
 function advAvatar(ty){
   const rows = AV_PIX[ty], rects = [];
   rows.forEach((r,y)=> [...r].forEach((ch,x)=>{ if (AV_COL[ch]) rects.push(`<rect x="${x}" y="${y}" width="1" height="1" fill="${AV_COL[ch]}"/>`); }));
+  if (ty === 'ahmed') AV_CAT.forEach((r,y)=> [...r].forEach((ch,x)=>{ if (AV_CAT_COL[ch]) rects.push(`<rect x="${11.5+x*.5}" y="${3.5+y*.5}" width=".5" height=".5" fill="${AV_CAT_COL[ch]}"/>`); }));   // his tortoiseshell cat, on his shoulder
   return `<svg class="inav" viewBox="-1 -1 16 13" shape-rendering="crispEdges" aria-hidden="true"><rect x="-1" y="-1" width="16" height="13" fill="#111827"/>${rects.join('')}</svg>`;
 }
 function openIntro(){
@@ -2656,6 +2660,26 @@ function engineTick(now){
   drawScene(now, evP, tipY);
 }
 
+
+/* ---------- in memory: a tortoiseshell cat keeps the crew company ---------- */
+const TORTIE = {
+  body: ['K...K....','KK.KK....','KOKKK....','OGKGK....','KKPKO....','.KKK.....','KOOKK....','KKOKKK...','OKKKOK...','KKOKKK...','CK.CKK...'],
+  tail: [[[6,10,'K'],[7,10,'O'],[8,9,'K'],[8,8,'K'],[8,7,'O']], [[6,10,'K'],[7,10,'O'],[8,10,'K'],[9,9,'K'],[9,8,'O']]],
+  col: { K:'#211915', O:'#e07a22', C:'#f3dcc0', G:'#b5e35a', P:'#f0a0a8', g:'#211915', E:'#3a2c24' }
+};
+function drawTortie(x, left, feet, t){
+  const s = 2, rows = TORTIE.body, top = feet - rows.length*s;
+  const blink = (t % 4200) < 160, tf = Math.floor(t/650) % 2;
+  // soft rim so the dark coat reads against the night skyline
+  x.fillStyle = 'rgba(255,214,170,.16)';
+  rows.forEach((r,y)=> [...r].forEach((ch,c)=>{ if (ch !== '.') x.fillRect(left + c*s - 1, top + y*s - 1, s+2, s+2); }));
+  TORTIE.tail[tf].forEach(([c,y])=> x.fillRect(left + c*s - 1, top + y*s - 1, s+2, s+2));
+  rows.forEach((r,y)=> [...r].forEach((ch,c)=>{
+    if (ch === '.') return;
+    x.fillStyle = TORTIE.col[(blink && ch === 'G') ? 'E' : ch]; x.fillRect(left + c*s, top + y*s, s, s);
+  }));
+  TORTIE.tail[tf].forEach(([c,y,ch])=>{ x.fillStyle = TORTIE.col[ch]; x.fillRect(left + c*s, top + y*s, s, s); });
+}
 function drawScene(now, evP, tipY){
   const x = ENG.ctx, g = ENG.geo, {W,H} = g, dpr = ENG.dpr, D = ENG.drill;
   x.setTransform(dpr,0,0,dpr,0,0);
@@ -2678,6 +2702,7 @@ function drawScene(now, evP, tipY){
   x.fillStyle = '#062b20'; x.fillRect(kx+8, b-34 + (Math.floor(t/150)%6), 14, 1);
 
   if (ENG.sector==='B') drawSectorB(x, g, t, evP); else drawSectorA(x, g, t, evP);
+  drawTortie(x, g.cx + 50, g.y0 - 5, t);   // beside the rig, both rounds
 
   // treasure chest: aura brightens as the drill approaches; lid opens on a breach
   const prox = clamp((Math.max(0,D.d) - 55)/45, 0, 1);
